@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --c-ink: #0d0e0d;
+  --c-anthracite: #1f1f1b;
+  --c-ivory: #f4f0e8;
+  --c-bronze: #9c7a5a;
+  --c-stone: #d8d0c3;
+}
+
+@theme inline {
+  --color-ink: var(--c-ink);
+  --color-anthracite: var(--c-anthracite);
+  --color-ivory: var(--c-ivory);
+  --color-bronze: var(--c-bronze);
+  --color-stone: var(--c-stone);
+  --font-display: var(--font-bodoni);
+  --font-sans: var(--font-inter);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--c-ink);
+  scroll-behavior: auto;
+}
+
+body {
+  background: var(--c-ivory);
+  color: var(--c-ink);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--c-bronze);
+  color: var(--c-ivory);
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
