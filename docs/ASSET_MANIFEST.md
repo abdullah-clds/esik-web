@@ -16,8 +16,17 @@
 - esik-og-1200x630.jpg
 - esik-instagram-1080x1350.jpg
 
-## ESIK_Web_v2/public/brand/ (v2 — LOCKED hero)
-- esik-hero-reference-LOCKED.png — anasayfa hero'sunun kilitli referans görseli;
-  değiştirilmez (bkz. `docs/HERO_MOTION_SPEC.md`, `docs/DECISIONS.md` ADR-002)
+## ESIK_Web_v2/public/brand/ (v2 — LOCKED hero, REV-002 ile emekli edildi)
+- esik-hero-reference-LOCKED.png — v2'nin kilitli referans görseliydi; REV-002 ile
+  `esik-hero-clean-4k.png` tarafından değiştirildi (bkz. `docs/DECISIONS.md` ADR-004),
+  dosya `public/brand/` içinde arşiv olarak duruyor ama artık koddan referans edilmiyor
 - esik-hero-focus-man.png — aynı sahnenin temiz merkez odak kırpımı; `/esik` sayfasında
-  kullanılıyor
+  hâlâ kullanılıyor
+
+## public/brand/ (REV-002 — aktif hero)
+- **esik-hero-clean-4k.png** — anasayfa `HeroThreshold`'un aktif kaynağı.
+  - Boyut: **3840 × 2160** (4K, PNG, ~5.2 MB)
+  - Amaç: yazısız/textless hero sahnesi — tüm tipografi live HTML/CSS overlay
+  - Odak: kapı/eşik açıklığı ve insan figürü (`transform-origin: 50% 73%`)
+  - Kaynak: `__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/03_REFERENCE_ASSETS/esik-hero-clean-4k.png`
+  - Kural: değiştirilmez / yeniden üretilmez (bkz. REV-002 manifest, ADR-004)

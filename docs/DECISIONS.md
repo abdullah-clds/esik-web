@@ -52,3 +52,54 @@
   çözünürlüklü temiz bir versiyon sağlarsa yalnızca `public/brand/esik-hero-reference-LOCKED.png`
   kaynağı değişecek, animasyon API'si ve layout aynı kalacak (addendum madde 4).
   Odak asseti `esik-hero-focus-man.png` `/esik` sayfasında kullanıldı.
+
+## ADR-004 — Textless 4K source hero + extended cinematic 440vh scroll (REV-002)
+- **Date:** 2026-09-19
+- **Status:** Accepted — ADR-003'ü (LOCKED baked-text hero) override eder
+- **Context:** `__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/` paketi, ADR-003'teki hero'nun iki
+  sorununu tespit etti: (1) görsele gömülü tipografi erişilebilirlik/SEO açısından
+  zayıftı, (2) scroll/zoom deneyimi (280vh masaüstü) fazla kısa kalıyordu. Kullanıcı
+  yeni bir 4K, tamamen yazısız kaynak görsel sağladı ve `HERO_4K_LONG_SCROLL_SPEC.md`
+  ile uzatılmış bir sinematik timeline talep etti.
+- **Decision:** `HeroThreshold`, `public/brand/esik-hero-clean-4k.png` (3840×2160,
+  yazısız) kaynağını kullanacak şekilde yeniden yazıldı; mask sistemi tamamen
+  kaldırıldı çünkü artık bastırılacak baked-in metin yok. Scroll container masaüstünde
+  440vh, tablette 360vh, mobilde 280vh; `ScrollTrigger scrub:1.6`; zoom 0–14% arası
+  beklemeli (scale 1.00 sabit, kullanıcı sahneyi önce görsün), ardından scale
+  1.06 → 1.62 checkpoint'leriyle kademeli büyüyor (`transform-origin: 50% 73%`,
+  insan/eşik odağı). Mobilde büyüme oranı ~1.34 max'a sıkıştırıldı (`gsap.matchMedia`)
+  çünkü spec "daha düşük zoom" istiyor ama referans kod bunu sayısallaştırmamıştı.
+- **Why:** Kullanıcının REV-002 talimatı açık ve kesin: "Bu görsel yazısızdır... Görselin
+  üzerine baked-in copy maskesi kurma... Desktop scroll alanını yaklaşık 440vh yap."
+- **Alternatives considered:** ADR-003'teki LOCKED görseli korumak — reddedildi, REV-002
+  paketi bunu açıkça override ediyor ve kullanıcı yeni asset'i onayladı.
+- **Consequences:** Eski `esik-hero-reference-LOCKED.png` artık kullanılmıyor (arşivde
+  duruyor, bkz. ASSET_MANIFEST). `styles/hero-threshold.module.css` mask kuralları
+  kaldırıldığı için önemli ölçüde sadeleşti. Hero artık daha uzun bir sayfa alanı
+  kaplıyor; bu Lighthouse CLS/LCP ölçümlerinde ayrıca doğrulanmalı.
+
+## ADR-005 — Persistent global navigation (REV-002)
+- **Date:** 2026-09-19
+- **Status:** Accepted
+- **Context:** v1/v2'de `Header` her sayfada ayrı ayrı render ediliyordu ve
+  `position: absolute` olduğu için yalnızca sayfa en tepesindeyken görünüyor, scroll
+  edildiğinde belgeyle birlikte kayboluyordu. Kullanıcı navbar'ın tüm route'larda ve
+  scroll boyunca sürekli erişilebilir olmasını istedi; auto-hide istemiyor.
+- **Decision:** Yeni `components/layout/GlobalHeader.tsx`, `app/layout.tsx` (root
+  layout) içine tek noktadan render ediliyor; `position: fixed`, `z-index: 100`.
+  Anasayfa en üstünde (`pathname === "/" && !scrolled`) transparent; `scrollY > 56`
+  sonrası veya iç route'larda `rgba(13,14,13,.80)` + `backdrop-filter: blur(16px)` dark
+  glass state. Mobilde tam ekran sheet menü; `Esc` ile kapanır, focus trap var, route
+  değişiminde otomatik kapanır (render-time state adjustment, `useEffect` içinde
+  senkron `setState` kullanılmadı — `react-hooks/set-state-in-effect` kuralına uymak
+  için). Eski `components/layout/Header.tsx` (variant prop'lu, sayfa başına render)
+  silindi.
+- **Why:** Kullanıcının açık isteği: "Navbar bütün sayfalarda ve aşağı scroll
+  edildiğinde sürekli görünmeli... auto-hide YOK."
+- **Alternatives considered:** Her sayfada `Header`'ı `position: sticky` yapmak —
+  reddedildi çünkü hâlâ duplike render gerektirirdi ve `GLOBAL_NAV_SPEC.md` açıkça tek
+  bir global bileşen istiyor.
+- **Consequences:** Tüm iç sayfaların `<main>` üst padding'i (`pt-36`) fixed header
+  yüksekliğinden (76px masaüstü / 64px mobil) fazla olduğu için içerik header'ın
+  altında kalmıyor; ekstra bir değişiklik gerekmedi. Anasayfada hero kendi z-index
+  katmanlarını yönetiyor, GlobalHeader onların üzerinde (z-index:100) kalıyor.
