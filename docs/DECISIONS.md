@@ -31,3 +31,24 @@
   eklenebilir, v1 için reddedildi.
 - **Consequences:** Görsel daha soyut/minimal; ileride daha figüratif bir kapı/ışık
   illüstrasyonu ile değiştirilebilir.
+
+## ADR-003 — Locked photographic hero composition (v2)
+- **Date:** 2026-09-19
+- **Status:** Accepted — ADR-002'yi (soyut CSS doorway hero) override eder
+- **Context:** Kullanıcı `ESIK_Web_v2/` paketiyle hero için kesin bir fotoğrafik
+  referans (`esik-hero-reference-LOCKED.png`) sağladı ve bunu değiştirilemez olarak
+  işaretledi (`docs/CLAUDE_CODE_ADDENDUM_V2.md`, `docs/HERO_MOTION_SPEC.md`).
+- **Decision:** HeroThreshold, kilitli referans görseli `next/image` ile `fill` arka
+  plan olarak kullanacak şekilde yeniden yazıldı. Görseldeki baked-in tipografi soft
+  wall mask'lerle bastırılıp aynı metinler erişilebilir HTML olarak GSAP ile üstüne
+  bindirildi. Scroll timeline `docs/HERO_MOTION_SPEC.md`'deki 280vh / 100svh sticky,
+  scale 1 → 1.62 (masaüstü) checkpoint'lerini birebir uyguluyor; mobilde aynı oranlar
+  max scale 1.24'e sıkıştırılıyor (`gsap.matchMedia`).
+- **Why:** Kullanıcı görseli kesin olarak onayladı; talimat görselin değiştirilmesini,
+  alternatif stok fotoğraf seçilmesini veya yeniden üretilmesini açıkça yasaklıyor.
+- **Alternatives considered:** ADR-002'deki CSS/DOM doorway'i korumak — reddedildi,
+  çünkü v2 addendum'u bunu doğrudan override ediyor.
+- **Consequences:** Hero artık kilitli bir raster görsele bağımlı; kullanıcı yüksek
+  çözünürlüklü temiz bir versiyon sağlarsa yalnızca `public/brand/esik-hero-reference-LOCKED.png`
+  kaynağı değişecek, animasyon API'si ve layout aynı kalacak (addendum madde 4).
+  Odak asseti `esik-hero-focus-man.png` `/esik` sayfasında kullanıldı.

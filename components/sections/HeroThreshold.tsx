@@ -1,29 +1,43 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import styles from "@/styles/hero-threshold.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/**
+ * Desktop scale checkpoints per docs/HERO_MOTION_SPEC.md (1 -> 1.08 -> 1.15 -> 1.30 -> 1.46 -> 1.62).
+ * Mobile checkpoints are the same growth compressed to the spec's max scale of 1.24.
+ */
+const DESKTOP_SCALES = [1.08, 1.15, 1.3, 1.46, 1.62];
+const MOBILE_MAX_SCALE = 1.24;
+const MOBILE_SCALES = DESKTOP_SCALES.map(
+  (s) => 1 + (s - 1) * ((MOBILE_MAX_SCALE - 1) / (DESKTOP_SCALES[DESKTOP_SCALES.length - 1] - 1))
+);
+
 export default function HeroThreshold() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const doorwayRef = useRef<HTMLDivElement>(null);
-  const slitRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const subRef = useRef<HTMLParagraphElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const cueRef = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  const copyLeft = useRef<HTMLDivElement>(null);
+  const copyTopRight = useRef<HTMLDivElement>(null);
+  const copyStack = useRef<HTMLDivElement>(null);
+  const mainCopy = useRef<HTMLDivElement>(null);
+  const ctas = useRef<HTMLDivElement>(null);
+  const wash = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!root.current || !scene.current) return;
+
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       mm.add(
         {
-          isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-          isMobile: "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+          isDesktop: "(min-width: 821px) and (prefers-reduced-motion: no-preference)",
+          isMobile: "(max-width: 820px) and (prefers-reduced-motion: no-preference)",
           reduced: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
@@ -33,96 +47,121 @@ export default function HeroThreshold() {
             reduced: boolean;
           };
 
-          if (reduced) {
-            gsap.set(doorwayRef.current, { scale: 1 });
-            gsap.set(overlayRef.current, { opacity: 0 });
-            return;
-          }
+          if (reduced) return;
 
-          const pinDistance = isMobile ? "+=120%" : "+=180%";
-          const midScale = isMobile ? 1.06 : 1.08;
-          const lateScale = isMobile ? 1.1 : 1.22;
-          const finalScale = isMobile ? 1.14 : 1.42;
+          const [s1, s2, s3, s4, s5] = isMobile ? MOBILE_SCALES : DESKTOP_SCALES;
+
+          gsap.set(
+            [copyLeft.current, copyTopRight.current, copyStack.current, mainCopy.current, ctas.current],
+            { autoAlpha: 0 }
+          );
+          gsap.set(mainCopy.current, { y: 30 });
+          gsap.set(ctas.current, { y: 18 });
+          gsap.set(wash.current, { autoAlpha: 0 });
 
           const tl = gsap.timeline({
-            defaults: { ease: "none" },
             scrollTrigger: {
-              trigger: sectionRef.current,
+              trigger: root.current,
               start: "top top",
-              end: pinDistance,
+              end: "bottom bottom",
               scrub: 1,
-              pin: pinRef.current,
-              anticipatePin: 1,
+              invalidateOnRefresh: true,
             },
           });
 
-          tl.to(cueRef.current, { opacity: 0, duration: 0.08 }, 0);
-          tl.to(doorwayRef.current, { scale: midScale, duration: 0.35 }, 0);
-
-          tl.to(doorwayRef.current, { scale: lateScale, duration: 0.4 }, 0.35);
-          tl.to(headlineRef.current, { opacity: 0.15, duration: 0.4 }, 0.35);
-          tl.to(
-            slitRef.current,
-            { opacity: 1, filter: "brightness(1.7)", duration: 0.4 },
-            0.35
-          );
-
-          tl.to(doorwayRef.current, { scale: finalScale, duration: 0.25 }, 0.75);
-          tl.to(headlineRef.current, { opacity: 0, duration: 0.2 }, 0.75);
-          tl.to(subRef.current, { opacity: 0, duration: 0.2 }, 0.75);
-          tl.to(overlayRef.current, { opacity: 1, duration: 0.25 }, 0.75);
+          tl.to(scene.current, {
+            scale: s1,
+            transformOrigin: "44% 76%",
+            ease: "none",
+            duration: 0.16,
+          })
+            .to(copyLeft.current, { autoAlpha: 1, duration: 0.1 }, 0.12)
+            .to(scene.current, { scale: s2, ease: "none", duration: 0.16 }, 0.28)
+            .to(copyTopRight.current, { autoAlpha: 1, duration: 0.1 }, 0.28)
+            .to(copyStack.current, { autoAlpha: 1, duration: 0.1 }, 0.4)
+            .to(scene.current, { scale: s3, ease: "none", duration: 0.17 }, 0.5)
+            .to(
+              [copyLeft.current, copyTopRight.current, copyStack.current],
+              { autoAlpha: 0.12, duration: 0.1 },
+              0.55
+            )
+            .to(mainCopy.current, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.56)
+            .to(scene.current, { scale: s4, ease: "none", duration: 0.16 }, 0.68)
+            .to(ctas.current, { autoAlpha: 1, y: 0, duration: 0.1 }, 0.7)
+            .to(scene.current, { scale: s5, ease: "none", duration: 0.14 }, 0.84)
+            .to(wash.current, { autoAlpha: 1, duration: 0.14 }, 0.86)
+            .to([mainCopy.current, ctas.current], { autoAlpha: 0, duration: 0.08 }, 0.91);
         }
       );
 
       return () => mm.revert();
-    }, sectionRef);
+    }, root);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative bg-ink" aria-label="Eşiği Geç">
-      <div
-        ref={pinRef}
-        className="relative flex h-[100svh] w-full items-center justify-center overflow-hidden bg-ink"
-      >
-        <div
-          ref={doorwayRef}
-          className="relative flex h-[min(72vh,640px)] w-[clamp(220px,28vw,420px)] items-center justify-center border border-stone/20 bg-gradient-to-b from-anthracite to-ink shadow-[0_0_140px_rgba(0,0,0,0.6)]"
-          style={{ transformOrigin: "center center" }}
-        >
-          <div
-            ref={slitRef}
-            className="absolute top-[6%] bottom-[6%] left-1/2 w-[10px] -translate-x-1/2 opacity-70"
-            style={{
-              background:
-                "linear-gradient(180deg, transparent, #9C7A5A 20%, #F4F0E8 50%, #9C7A5A 80%, transparent)",
-              boxShadow: "0 0 48px 12px rgba(156,122,90,0.5)",
-              filter: "blur(1px)",
-            }}
+    <section ref={root} className={styles.root} aria-label="EŞİK giriş">
+      <div className={styles.sticky}>
+        <div ref={scene} className={styles.scene} aria-hidden="true">
+          <Image
+            src="/brand/esik-hero-reference-LOCKED.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className={styles.image}
           />
+
+          {/* Approved image contains baked-in typography.
+              These soft wall masks suppress it so the same copy can animate as live HTML. */}
+          <div className={`${styles.imageMask} ${styles.maskLeft}`} />
+          <div className={`${styles.imageMask} ${styles.maskTopRight}`} />
+          <div className={`${styles.imageMask} ${styles.maskRight}`} />
         </div>
 
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <p ref={subRef} className="label mb-6 text-bronze">
-            Zorluktan doğan yeni başlangıçlar
+        <div className={styles.vignette} aria-hidden="true" />
+
+        <div ref={copyLeft} className={styles.copyLeft}>
+          <span>DAHA</span>
+          <span>FAZLASININ</span>
+          <span>EŞİĞİNDE.</span>
+          <i />
+        </div>
+
+        <div ref={copyTopRight} className={styles.copyTopRight}>
+          DİJİTALDE
+          <br />
+          DAHA İLERİYE.
+        </div>
+
+        <div ref={copyStack} className={styles.copyStack}>
+          <span>FİKİR</span>
+          <span>VERİ</span>
+          <span>TASARIM</span>
+          <span>DENEYİM</span>
+          <span>YENİ BAŞLANGIÇLAR</span>
+        </div>
+
+        <div ref={mainCopy} className={styles.mainCopy}>
+          <p className={styles.eyebrow}>STRATEJİ • TASARIM • TEKNOLOJİ</p>
+          <h1>Eşiği Geç.</h1>
+          <p className={styles.lead}>
+            Markanızı daha anlaşılır, daha güçlü ve daha ölçülebilir bir dijital yapıya
+            taşıyoruz.
           </p>
-          <h1
-            ref={headlineRef}
-            className="font-display text-[clamp(3.5rem,10vw,9rem)] font-semibold leading-[0.92] text-ivory"
-          >
-            Eşiği Geç.
-          </h1>
         </div>
 
-        <div
-          ref={cueRef}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-stone/70"
-        >
-          <span className="label">Kaydır</span>
+        <div ref={ctas} className={styles.ctas}>
+          <a className={styles.primary} href="/iletisim">
+            Bir proje konuşalım
+          </a>
+          <a className={styles.secondary} href="/isler">
+            Çalışmaları gör
+          </a>
         </div>
 
-        <div ref={overlayRef} className="absolute inset-0 bg-ivory opacity-0" />
+        <div ref={wash} className={styles.wash} aria-hidden="true" />
       </div>
     </section>
   );

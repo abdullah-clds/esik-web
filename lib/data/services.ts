@@ -1,26 +1,38 @@
 export type Service = {
   index: string;
+  slug: "web" | "veri" | "icerik";
   title: string;
+  headline: string;
   description: string;
+  cta: string;
 };
 
 export const services: Service[] = [
   {
     index: "01",
-    title: "Web",
+    slug: "web",
+    title: "Web & Dijital Ürünler",
+    headline: "Bir sayfa değil, çalışan bir dijital yapı.",
     description:
-      "Sade, hızlı ve dönüştüren kurumsal siteler. Marka sisteminden koda, tasarımdan performansa tek elden üretim.",
+      "Kurumsal web sitelerinden kampanya sayfalarına, özel panellerden dijital araçlara kadar; içeriği, deneyimi ve geliştirmeyi birbirinden koparmadan çalışıyoruz.",
+    cta: "Web yaklaşımını incele",
   },
   {
     index: "02",
-    title: "Veri",
+    slug: "veri",
+    title: "Veri & İçgörü",
+    headline: "Veriyi rapordan karara taşıyoruz.",
     description:
-      "Görünürlüğü ölçülebilir hâle getiren analiz altyapısı. Doğru sinyali bulup doğru kararı hızlandırıyoruz.",
+      "Veri toplamak tek başına değer üretmez. Doğru soruyu sorar, veriyi temizler, analiz eder ve karar vermeyi kolaylaştıran bir anlatıya dönüştürürüz.",
+    cta: "Veri yaklaşımını incele",
   },
   {
     index: "03",
-    title: "Dijital Üretim",
+    slug: "icerik",
+    title: "İçerik & Sosyal",
+    headline: "Daha fazla içerik değil. Daha net bir sistem.",
     description:
-      "Sosyal medya ve yaratıcı içerik üretiminde tutarlı, sistemli ve markaya sadık bir üretim hattı.",
+      "Instagram ve TikTok başta olmak üzere sosyal kanallar için markanın dilini, içerik sistemini ve üretim düzenini kuruyoruz. Amaç yalnızca paylaşım yapmak değil; hatırlanmak, anlaşılmak ve ölçülebilir biçimde ilerlemek.",
+    cta: "İçerik yaklaşımını incele",
   },
 ];

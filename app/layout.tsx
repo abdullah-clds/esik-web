@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     template: "%s — EŞİK",
   },
   description:
-    "Web, veri ve dijital üretimi tek bir sade sistemde birleştiren butik dijital ajans. Zorluktan doğan yeni başlangıçlar.",
+    "Markanızı daha anlaşılır, daha güçlü ve daha ölçülebilir bir dijital yapıya taşıyoruz. Strateji, tasarım ve teknoloji.",
   openGraph: {
     title: "EŞİK — Eşiği Geç.",
     description:
-      "Web, veri ve dijital üretimi tek bir sade sistemde birleştiren butik dijital ajans.",
+      "Markanızı daha anlaşılır, daha güçlü ve daha ölçülebilir bir dijital yapıya taşıyoruz.",
     url: siteUrl,
     siteName: "EŞİK",
     images: [{ url: "/images/esik-og-1200x630.jpg", width: 1200, height: 630 }],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "EŞİK — Eşiği Geç.",
     description:
-      "Web, veri ve dijital üretimi tek bir sade sistemde birleştiren butik dijital ajans.",
+      "Markanızı daha anlaşılır, daha güçlü ve daha ölçülebilir bir dijital yapıya taşıyoruz.",
     images: ["/images/esik-og-1200x630.jpg"],
   },
   alternates: {
@@ -53,7 +53,7 @@ const organizationJsonLd = {
   slogan: "Eşiği Geç.",
   url: siteUrl,
   description:
-    "Web, veri ve dijital üretimi tek bir sade sistemde birleştiren butik dijital ajans.",
+    "Markanızı daha anlaşılır, daha güçlü ve daha ölçülebilir bir dijital yapıya taşıyoruz.",
   image: `${siteUrl}/images/esik-og-1200x630.jpg`,
   logo: `${siteUrl}/brand/esik-logo-dark.png`,
 };

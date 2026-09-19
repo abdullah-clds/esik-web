@@ -6,18 +6,25 @@ import { work } from "@/lib/data/work";
 
 export const metadata: Metadata = {
   title: "İşler",
-  description: "EŞİK'in seçili proje ve iş birlikleri.",
+  description: "Güzel ekranların arkasındaki kararlar — EŞİK'in seçili proje ve iş birlikleri.",
 };
 
-export default function WorkPage() {
+export default function IslerPage() {
   return (
     <>
       <Header variant="light" />
       <main className="bg-ivory px-6 pb-28 pt-36 md:px-10">
         <div className="mx-auto max-w-6xl">
-          <h1 className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] text-ink">
-            İşler
+          <p className="label mb-4 text-bronze">İşler</p>
+          <h1 className="font-display max-w-3xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] text-ink">
+            Güzel ekranların arkasındaki kararlar.
           </h1>
+          <p className="mt-6 max-w-xl text-lg leading-7 text-anthracite/70">
+            Bir projeyi değerlendirirken yalnızca nasıl göründüğüne değil; hangi
+            problemi çözdüğüne, hangi kısıtlarla üretildiğine ve sonunda nasıl bir
+            sistem oluşturduğuna bakıyoruz.
+          </p>
+
           <div className="mt-16 grid gap-16 md:grid-cols-2">
             {work.map((item) => (
               <div key={item.slug} id={item.slug} className="scroll-mt-32">
