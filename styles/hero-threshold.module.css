@@ -88,21 +88,22 @@
 
 .eyebrow {
   margin: 0 0 18px;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--c-stone);
 }
 
 .main h1 {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: clamp(70px, 8.4vw, 154px);
-  font-weight: 600;
-  line-height: 0.89;
-  letter-spacing: -0.045em;
+  font-weight: 520;
+  line-height: 0.84;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
 }
 
 .lead {
