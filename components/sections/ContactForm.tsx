@@ -40,32 +40,32 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-14 grid max-w-2xl gap-8">
+    <form onSubmit={handleSubmit} className="grid max-w-2xl gap-8">
       <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
-          <span className="label mb-2 block text-anthracite/60">Ad / Soyad</span>
+          <span className="ui-label mb-2 block text-anthracite/60">Ad / Soyad</span>
           <input name="name" type="text" required className={fieldClass} />
         </label>
         <label className="block">
-          <span className="label mb-2 block text-anthracite/60">Şirket / marka</span>
+          <span className="ui-label mb-2 block text-anthracite/60">Şirket / marka</span>
           <input name="company" type="text" className={fieldClass} />
         </label>
       </div>
 
       <label className="block">
-        <span className="label mb-2 block text-anthracite/60">E-posta</span>
+        <span className="ui-label mb-2 block text-anthracite/60">E-posta</span>
         <input name="email" type="email" required className={fieldClass} />
       </label>
 
       <fieldset>
-        <legend className="label mb-3 text-anthracite/60">Hangi konuda konuşuyoruz?</legend>
+        <legend className="ui-label mb-3 text-anthracite/60">Hangi konuda konuşuyoruz?</legend>
         <div className="flex flex-wrap gap-3">
           {topics.map((item) => (
             <button
               type="button"
               key={item}
               onClick={() => setTopic(item)}
-              className={`label border px-4 py-2 transition-colors ${
+              className={`ui-label border px-4 py-2 transition-colors ${
                 topic === item
                   ? "border-ink bg-ink text-ivory"
                   : "border-ink/20 text-anthracite/70 hover:border-ink"
@@ -78,23 +78,23 @@ export default function ContactForm() {
       </fieldset>
 
       <label className="block">
-        <span className="label mb-2 block text-anthracite/60">Projeyi 3–5 cümleyle anlatın</span>
+        <span className="ui-label mb-2 block text-anthracite/60">Projeyi 3–5 cümleyle anlatın</span>
         <textarea name="project" required rows={4} className={fieldClass} />
       </label>
 
       <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
-          <span className="label mb-2 block text-anthracite/60">Tahmini zamanlama</span>
+          <span className="ui-label mb-2 block text-anthracite/60">Tahmini zamanlama</span>
           <input name="timeline" type="text" placeholder="örn. 2–3 ay" className={fieldClass} />
         </label>
         <label className="block">
-          <span className="label mb-2 block text-anthracite/60">Bütçe aralığı (varsa)</span>
+          <span className="ui-label mb-2 block text-anthracite/60">Bütçe aralığı (varsa)</span>
           <input name="budget" type="text" className={fieldClass} />
         </label>
       </div>
 
       <label className="block">
-        <span className="label mb-2 block text-anthracite/60">
+        <span className="ui-label mb-2 block text-anthracite/60">
           Dosya / brief linki (varsa)
         </span>
         <input
@@ -107,12 +107,12 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="label mt-2 inline-flex w-fit items-center border border-ink px-8 py-4 text-ink transition-colors hover:bg-ink hover:text-ivory"
+        className="ui-label mt-2 inline-flex w-fit items-center border border-ink px-8 py-4 text-ink transition-colors hover:bg-ink hover:text-ivory"
       >
         Gönder
       </button>
 
-      <p className="label text-anthracite/50">
+      <p className="ui-label text-anthracite/50">
         İhtiyacı anlamadan paket veya çözüm önermiyoruz. Önce problemi konuşuyoruz.
       </p>
     </form>

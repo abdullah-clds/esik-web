@@ -10,17 +10,29 @@ export const metadata: Metadata = {
 export default function IletisimPage() {
   return (
     <>
-      <main id="main-content" className="bg-ivory px-6 pb-28 pt-36 md:px-10">
-        <div className="mx-auto max-w-3xl">
-          <p className="label mb-4 text-bronze">Bir Proje Konuşalım</p>
-          <h1 className="font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.08] text-ink">
-            Nerede olduğunuzu anlatın. Bir sonraki eşiği birlikte tanımlayalım.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-anthracite/80">
-            Yeni bir web sitesi, dijital ürün, veri analizi veya içerik sistemi için
-            bize kısa bir özet bırakın. İlk mesajda uzun bir dokümana ihtiyacımız yok,
-            aşağıdaki bilgiler yeterli.
-          </p>
+      <main id="main-content" className="bg-ivory px-6 pb-32 pt-44 md:px-10 md:pt-56">
+        <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-[5fr_6fr] md:gap-20">
+          <div>
+            <p className="label mb-4 text-bronze">BİR PROJE KONUŞALIM</p>
+            <h1 className="text-page-title text-ink">
+              Nerede olduğunuzu anlatın. Bir sonraki eşiği birlikte tanımlayalım.
+            </h1>
+            <p className="text-body mt-8 text-anthracite/80">
+              Yeni bir web sitesi, dijital ürün, veri analizi veya içerik sistemi için
+              bize kısa bir özet bırakın. İlk mesajda uzun bir dokümana ihtiyacımız yok,
+              aşağıdaki bilgiler yeterli.
+            </p>
+
+            <div className="mt-14 border-t border-ink/10 pt-8">
+              <p className="label text-anthracite/50">E-posta</p>
+              <a
+                href="mailto:merhaba@esik.com"
+                className="text-h3 mt-2 inline-block text-ink transition-colors hover:text-bronze"
+              >
+                merhaba@esik.com
+              </a>
+            </div>
+          </div>
 
           <ContactForm />
         </div>
