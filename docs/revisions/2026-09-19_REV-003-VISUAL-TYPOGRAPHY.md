@@ -101,6 +101,16 @@ Bkz. `docs/CHANGELOG.md` REV-003 girişi (tam dosya listesi).
   referans alınarak `git revert` ile REV-003 commit'lerine geri dönülebilir (yalnızca
   kullanıcı onayıyla)
 
+## Temp folder cleanup
+- `__REVISION__ESIK_003_VISUAL_TYPOGRAPHY/` kaldırıldı — tüm içerik (audit, requirements,
+  code reference) uygulandı ve bu arşiv dosyasına/ADR-006–010'a taşındı.
+- `__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/` da bu oturumda kaldırıldı (REV-002 zaten
+  tamamlanmıştı; kalan tek benzersiz içerik olan `esik-hero-clean-4k.png` referans
+  kopyasının `public/brand/esik-hero-clean-4k.png` ile checksum'ı birebir aynı olduğu
+  doğrulandı — production bu klasöre bağımlı değildi).
+- Her iki klasör de hiçbir zaman git'e commit edilmemişti (`??` untracked), bu yüzden
+  kaldırılmaları için ayrı bir "revert edilebilir" commit gerekmiyor.
+
 ## Remaining TODO
 - Production'da gerçek cihaz/Lighthouse ile hero quality (90 vs 95) ve LCP doğrulaması
 - Reduced-motion'ın gerçek OS/DevTools emülasyonuyla doğrulanması
