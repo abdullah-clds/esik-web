@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Temporary revision package — reference-only, deleted after REV-002 lands.
+    "__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/**",
   ]),
 ]);
 

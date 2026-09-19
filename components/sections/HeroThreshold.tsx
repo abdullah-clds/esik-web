@@ -9,133 +9,136 @@ import styles from "@/styles/hero-threshold.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Desktop scale checkpoints per docs/HERO_MOTION_SPEC.md (1 -> 1.08 -> 1.15 -> 1.30 -> 1.46 -> 1.62).
- * Mobile checkpoints are the same growth compressed to the spec's max scale of 1.24.
+ * Scale checkpoints per REV-002 HERO_4K_LONG_SCROLL_SPEC.md.
+ * Desktop/tablet share the same relative zoom (container height differs via CSS —
+ * 440vh / 360vh); mobile compresses the growth so the zoom stays gentle on small screens.
  */
-const DESKTOP_SCALES = [1.08, 1.15, 1.3, 1.46, 1.62];
-const MOBILE_MAX_SCALE = 1.24;
-const MOBILE_SCALES = DESKTOP_SCALES.map(
-  (s) => 1 + (s - 1) * ((MOBILE_MAX_SCALE - 1) / (DESKTOP_SCALES[DESKTOP_SCALES.length - 1] - 1))
+const SCALES = [1.06, 1.12, 1.19, 1.3, 1.43, 1.62];
+const MOBILE_MAX_SCALE = 1.34;
+const MOBILE_SCALES = SCALES.map(
+  (s) => 1 + (s - 1) * ((MOBILE_MAX_SCALE - 1) / (SCALES[SCALES.length - 1] - 1))
 );
 
 export default function HeroThreshold() {
-  const root = useRef<HTMLElement>(null);
+  const section = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const copyLeft = useRef<HTMLDivElement>(null);
-  const copyTopRight = useRef<HTMLDivElement>(null);
-  const copyStack = useRef<HTMLDivElement>(null);
-  const mainCopy = useRef<HTMLDivElement>(null);
-  const ctas = useRef<HTMLDivElement>(null);
+  const earlyLeft = useRef<HTMLDivElement>(null);
+  const earlyRight = useRef<HTMLDivElement>(null);
+  const concepts = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLDivElement>(null);
+  const actions = useRef<HTMLDivElement>(null);
   const wash = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!root.current || !scene.current) return;
+    if (!section.current || !scene.current) return;
 
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
       mm.add(
         {
-          isDesktop: "(min-width: 821px) and (prefers-reduced-motion: no-preference)",
-          isMobile: "(max-width: 820px) and (prefers-reduced-motion: no-preference)",
+          isMobile: "(max-width: 760px) and (prefers-reduced-motion: no-preference)",
+          isLarge: "(min-width: 761px) and (prefers-reduced-motion: no-preference)",
           reduced: "(prefers-reduced-motion: reduce)",
         },
         (context) => {
           const { isMobile, reduced } = context.conditions as {
-            isDesktop: boolean;
             isMobile: boolean;
+            isLarge: boolean;
             reduced: boolean;
           };
 
           if (reduced) return;
 
-          const [s1, s2, s3, s4, s5] = isMobile ? MOBILE_SCALES : DESKTOP_SCALES;
+          const [s1, s2, s3, s4, s5, s6] = isMobile ? MOBILE_SCALES : SCALES;
 
           gsap.set(
-            [copyLeft.current, copyTopRight.current, copyStack.current, mainCopy.current, ctas.current],
+            [earlyLeft.current, earlyRight.current, concepts.current, main.current, actions.current],
             { autoAlpha: 0 }
           );
-          gsap.set(mainCopy.current, { y: 30 });
-          gsap.set(ctas.current, { y: 18 });
+          gsap.set(main.current, { y: 32 });
+          gsap.set(actions.current, { y: 18 });
           gsap.set(wash.current, { autoAlpha: 0 });
 
           const tl = gsap.timeline({
+            defaults: { ease: "none" },
             scrollTrigger: {
-              trigger: root.current,
+              trigger: section.current,
               start: "top top",
               end: "bottom bottom",
-              scrub: 1,
+              scrub: 1.6,
               invalidateOnRefresh: true,
             },
           });
 
-          tl.to(scene.current, {
-            scale: s1,
-            transformOrigin: "44% 76%",
-            ease: "none",
-            duration: 0.16,
-          })
-            .to(copyLeft.current, { autoAlpha: 1, duration: 0.1 }, 0.12)
-            .to(scene.current, { scale: s2, ease: "none", duration: 0.16 }, 0.28)
-            .to(copyTopRight.current, { autoAlpha: 1, duration: 0.1 }, 0.28)
-            .to(copyStack.current, { autoAlpha: 1, duration: 0.1 }, 0.4)
-            .to(scene.current, { scale: s3, ease: "none", duration: 0.17 }, 0.5)
+          // Deliberately slow: the first ~14% holds still so the user can read the scene.
+          tl.to(
+            scene.current,
+            { scale: s1, transformOrigin: "50% 73%", duration: 0.16 },
+            0.14
+          )
+            .to(earlyLeft.current, { autoAlpha: 1, duration: 0.09 }, 0.16)
+
+            .to(scene.current, { scale: s2, duration: 0.15 }, 0.29)
+            .to(earlyRight.current, { autoAlpha: 1, duration: 0.09 }, 0.3)
+
+            .to(scene.current, { scale: s3, duration: 0.15 }, 0.42)
+            .to(concepts.current, { autoAlpha: 1, duration: 0.1 }, 0.42)
+
+            .to(scene.current, { scale: s4, duration: 0.16 }, 0.56)
             .to(
-              [copyLeft.current, copyTopRight.current, copyStack.current],
-              { autoAlpha: 0.12, duration: 0.1 },
-              0.55
+              [earlyLeft.current, earlyRight.current, concepts.current],
+              { autoAlpha: 0.14, duration: 0.1 },
+              0.57
             )
-            .to(mainCopy.current, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.56)
-            .to(scene.current, { scale: s4, ease: "none", duration: 0.16 }, 0.68)
-            .to(ctas.current, { autoAlpha: 1, y: 0, duration: 0.1 }, 0.7)
-            .to(scene.current, { scale: s5, ease: "none", duration: 0.14 }, 0.84)
-            .to(wash.current, { autoAlpha: 1, duration: 0.14 }, 0.86)
-            .to([mainCopy.current, ctas.current], { autoAlpha: 0, duration: 0.08 }, 0.91);
+            .to(main.current, { autoAlpha: 1, y: 0, duration: 0.12 }, 0.58)
+
+            .to(scene.current, { scale: s5, duration: 0.15 }, 0.7)
+            .to(actions.current, { autoAlpha: 1, y: 0, duration: 0.1 }, 0.72)
+
+            .to(scene.current, { scale: s6, duration: 0.17 }, 0.83)
+            .to(wash.current, { autoAlpha: 1, duration: 0.15 }, 0.86)
+            .to([main.current, actions.current], { autoAlpha: 0, duration: 0.09 }, 0.91);
         }
       );
 
       return () => mm.revert();
-    }, root);
+    }, section);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={root} className={styles.root} aria-label="EŞİK giriş">
+    <section ref={section} className={styles.root} aria-labelledby="home-hero-title">
       <div className={styles.sticky}>
         <div ref={scene} className={styles.scene} aria-hidden="true">
           <Image
-            src="/brand/esik-hero-reference-LOCKED.png"
+            src="/brand/esik-hero-clean-4k.png"
             alt=""
             fill
             priority
+            quality={95}
             sizes="100vw"
             className={styles.image}
           />
-
-          {/* Approved image contains baked-in typography.
-              These soft wall masks suppress it so the same copy can animate as live HTML. */}
-          <div className={`${styles.imageMask} ${styles.maskLeft}`} />
-          <div className={`${styles.imageMask} ${styles.maskTopRight}`} />
-          <div className={`${styles.imageMask} ${styles.maskRight}`} />
         </div>
 
         <div className={styles.vignette} aria-hidden="true" />
 
-        <div ref={copyLeft} className={styles.copyLeft}>
+        <div ref={earlyLeft} className={styles.earlyLeft}>
           <span>DAHA</span>
           <span>FAZLASININ</span>
           <span>EŞİĞİNDE.</span>
           <i />
         </div>
 
-        <div ref={copyTopRight} className={styles.copyTopRight}>
+        <div ref={earlyRight} className={styles.earlyRight}>
           DİJİTALDE
           <br />
           DAHA İLERİYE.
         </div>
 
-        <div ref={copyStack} className={styles.copyStack}>
+        <div ref={concepts} className={styles.concepts}>
           <span>FİKİR</span>
           <span>VERİ</span>
           <span>TASARIM</span>
@@ -143,16 +146,16 @@ export default function HeroThreshold() {
           <span>YENİ BAŞLANGIÇLAR</span>
         </div>
 
-        <div ref={mainCopy} className={styles.mainCopy}>
+        <div ref={main} className={styles.main}>
           <p className={styles.eyebrow}>STRATEJİ • TASARIM • TEKNOLOJİ</p>
-          <h1>Eşiği Geç.</h1>
+          <h1 id="home-hero-title">Eşiği Geç.</h1>
           <p className={styles.lead}>
             Markanızı daha anlaşılır, daha güçlü ve daha ölçülebilir bir dijital yapıya
             taşıyoruz.
           </p>
         </div>
 
-        <div ref={ctas} className={styles.ctas}>
+        <div ref={actions} className={styles.actions}>
           <a className={styles.primary} href="/iletisim">
             Bir proje konuşalım
           </a>
