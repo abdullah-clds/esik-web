@@ -9,9 +9,48 @@ const menu = [
 ];
 
 const social = [
-  { label: "Instagram", href: "#" },
-  { label: "TikTok", href: "#" },
-  { label: "LinkedIn", href: "#" },
+  {
+    label: "Instagram",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="12" cy="12" r="4.2" stroke="currentColor" strokeWidth="1.5" />
+        <circle cx="17.4" cy="6.6" r="1" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    label: "TikTok",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M14 3v10.6a3.1 3.1 0 1 1-2.6-3.06M14 3c.4 2.3 2 4 4.6 4.2"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: "#",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.5" />
+        <path
+          d="M7.5 10.2v6.3M7.5 7.6v.01M11.4 16.5v-3.7c0-1.4.9-2.3 2.1-2.3 1.2 0 1.9.8 1.9 2.3v3.7"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
 ];
 
 const legal = ["Gizlilik", "Çerezler", "KVKK", `© EŞİK ${new Date().getFullYear()}`];
@@ -34,10 +73,15 @@ export default function Footer() {
             ))}
           </nav>
 
-          <div className="flex gap-6">
+          <div className="flex gap-5">
             {social.map((item) => (
-              <a key={item.label} href={item.href} className="label text-stone/70 hover:text-bronze">
-                {item.label}
+              <a
+                key={item.label}
+                href={item.href}
+                aria-label={item.label}
+                className="text-stone/70 transition-colors hover:text-bronze [&_svg]:h-5 [&_svg]:w-5"
+              >
+                {item.icon}
               </a>
             ))}
           </div>

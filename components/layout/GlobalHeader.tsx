@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -81,7 +82,7 @@ export default function GlobalHeader() {
 
       <div className={styles.inner}>
         <Link className={styles.logo} href="/" aria-label="EŞİK ana sayfa">
-          EŞİK
+          <Image src="/brand/esik-logo-light.png" alt="EŞİK" width={76} height={38} priority />
         </Link>
 
         <nav className={styles.desktopNav} aria-label="Ana navigasyon">
