@@ -103,3 +103,138 @@
   yüksekliğinden (76px masaüstü / 64px mobil) fazla olduğu için içerik header'ın
   altında kalmıyor; ekstra bir değişiklik gerekmedi. Anasayfada hero kendi z-index
   katmanlarını yönetiyor, GlobalHeader onların üzerinde (z-index:100) kalıyor.
+
+## ADR-006 — Deployment provider: Vercel
+- **Date:** 2026-09-19
+- **Status:** Accepted
+- **Context:** REV-002 arşivi bu ADR slotunu "deploy adımından sonra doldurulacak" olarak
+  ayırmıştı ama `docs/DEPLOYMENT.md` hiç yazılmamıştı. Proje kökünde `.vercel/project.json`
+  (`esik.com-website-templates`, org `team_6Fs89ZvO2SU832kg4EoMDE2U`) zaten mevcuttu ve
+  production URL (`https://esikcom-website-templates.vercel.app/`) REV-003 talimatında
+  aktif olarak referans veriliyordu — yani deploy fiilen daha önce yapılmış ama
+  dokümante edilmemişti.
+- **Decision:** Vercel, bu projenin kalıcı hosting/deploy sağlayıcısı olarak dokümante
+  edildi. `docs/DEPLOYMENT.md` ilk kez yazıldı; git remote (`abdullah-clds/esik-web`) ve
+  `.vercel/project.json` bağlantısı kayıt altına alındı. Deploy akışı: `npm run lint` →
+  `next build` → preview deploy → browser QA → production deploy.
+- **Why:** Mevcut altyapıyı (zaten linkli Vercel projesi) yeniden kurmak yerine
+  dokümante etmek en düşük riskli seçenekti.
+- **Alternatives considered:** Yeni bir hosting sağlayıcısına geçmek — reddedildi,
+  gereksiz ve talep edilmedi.
+- **Consequences:** Gelecekteki oturumlar `docs/DEPLOYMENT.md`'den production URL,
+  proje adı ve deploy komutlarını doğrudan okuyabilir.
+
+## ADR-007 — Sans-only typography system: Geist Sans + Geist Mono (REV-003)
+- **Date:** 2026-09-19
+- **Status:** Accepted — editorial serif (Bodoni Moda) + Inter ikilisini override eder
+- **Context:** `01_AUDIT/CURRENT_SITE_AUDIT.md`, mevcut serif ağırlıklı başlık dilinin
+  "gereğinden fazla editorial/lüks-mimari" hissi verdiğini ve EŞİK'in web/veri/dijital
+  ürün kimliğine yeterince çağdaş bağ kurmadığını tespit etti.
+  `TYPOGRAPHY_SYSTEM_V2.md`, Geist Sans (headline/body/nav/form) + Geist Mono
+  (yalnızca index/meta/kısa teknik label) ikilisini zorunlu kıldı.
+- **Decision:** `next/font/google` üzerinden Bodoni Moda + Inter kaldırıldı; `geist` npm
+  paketi (`geist/font/sans`, `geist/font/mono`) `app/layout.tsx`'e eklendi. `app/globals.css`
+  içinde `--font-display`/`--font-sans` → Geist Sans, `--font-mono` → Geist Mono olacak
+  şekilde `@theme inline` güncellendi. Yeni bir type hierarchy (`.text-hero`,
+  `.text-page-title`, `.text-section-title`, `.text-h3`, `.text-lead`, `.text-body`)
+  `TYPOGRAPHY_SYSTEM_V2.md`'deki clamp/weight/line-height/letter-spacing değerleriyle
+  birebir tanımlandı. `.label` (eski genel amaçlı sans mikro-etiket) Geist Mono'ya
+  taşındı ve yalnızca index/meta/kategori/yıl için kullanılacak şekilde daraltıldı; nav,
+  buton ve form etiketleri için yeni `.ui-label` (Geist Sans) class'ı eklendi.
+- **Why:** Kullanıcının REV-003 talimatı kesin: "Mevcut website serif başlık fontunu
+  kaldır... geist npm paketi... kullan. Font dosyalarını elle repo'ya doldurma."
+- **Alternatives considered:** `next/font/google` üzerinden bir Google Sans-serif
+  (ör. Inter tek başına) kullanmak — reddedildi, talimat özellikle Geist Sans + Geist
+  Mono ikilisini adlandırdı ve `geist` paketi self-hosted/optimize font dosyaları
+  sağlıyor.
+- **Consequences:** Logo asseti (`esik-logo-*.png`, `esik-logo-editable.svg`) bu
+  değişiklikten etkilenmedi — kendi wordmark'ı olarak kalıyor. Tüm heading/body/label
+  kullanım noktaları (bkz. `docs/CHANGELOG.md` REV-003 girişi) tek tek yeni class'lara
+  taşındı; ayrık `font-display`/ad hoc `clamp()` kullanımı kalmadı.
+
+## ADR-008 — Portfolio authenticity rule + work data model (REV-003)
+- **Date:** 2026-09-19
+- **Status:** Accepted
+- **Context:** Production'daki `/isler` ve anasayfa "Seçili İşler", EŞİK'in genel
+  slider/banner stok görsellerini (`esik-slider-01`, `esik-slider-02`) "Kapadokya Eğitim
+  Platformu" ve "Anadolu Perakende Kimliği" gibi kurgusal, doğrulanmamış proje adları
+  altında gösteriyordu. `docs/SITE_COPY.md` ("İçerik kuralı: Gerçek veri yoksa sahte
+  yüzde, kullanıcı sayısı, dönüşüm oranı veya müşteri yorumu yazma.") ve REV-003
+  talimatı ("Farklı müşteri/proje adı altında EŞİK slider/banner görsellerini
+  gösterme") bunu açıkça yasaklıyor.
+- **Decision:** `lib/data/work.ts` yeniden yazıldı: her `WorkItem` artık zorunlu bir
+  `status: "internal" | "in-development" | "concept"` ve insan-okunur `statusLabel`
+  taşıyor; `image` alanı yalnızca gerçek/doğrulanmış bir görsel varsa dolduruluyor.
+  Kurgusal "Kapadokya Eğitim Platformu" ve "Anadolu Perakende Kimliği" kayıtları
+  tamamen kaldırıldı. Geriye: EŞİK'in kendi kurumsal lansmanı (`status: "internal"`,
+  gerçek `esik-banner-1920x640.jpg` asseti, `/isler`'da tıklanabilir) ve iki açıkça
+  etiketlenmiş, görselsiz placeholder (`in-development`, `concept`) kaldı.
+  `components/sections/WorkCard.tsx` (yeni, homepage + `/isler` ortak), `status !==
+  "internal"` olan kartları tıklanamaz yapıyor ve görsel yerine `statusLabel` +
+  kategori gösteren typographic bir kompozisyon render ediyor.
+- **Why:** Kullanıcının REV-003 talimatı: doğrulanmamış içerik "client project gibi
+  sunulamaz... sahte metric yok... sahte testimonial yok... Internal/Owned
+  Project/Concept/In Development gibi doğru label kullan veya kartı yayından kaldır."
+- **Alternatives considered:** Kartları tamamen kaldırıp yalnızca tek bir "Internal"
+  işle bırakmak — reddedildi; iki dürüst "in development"/"concept" placeholder,
+  `VISUAL_SYSTEM_V2.md`'nin "göz alıcı sadelik, ama boş görünmeyen" hedefiyle daha
+  uyumlu ve asimetrik grid kompozisyonunu (8/4 kolon) doğal olarak dolduruyor.
+- **Consequences:** Gerçek bir müşteri işi/veri sistemi tamamlandığında yalnızca
+  `lib/data/work.ts`'e yeni bir `internal`/gerçek client kaydı eklemek yeterli;
+  `WorkCard` ve `/isler` otomatik olarak günceller. Bkz. backlog: `docs/PROJECT_MEMORY.md`.
+
+## ADR-009 — Visual section architecture: no generic card grids (REV-003)
+- **Date:** 2026-09-19
+- **Status:** Accepted
+- **Context:** Audit, sitenin "hero'dan sonra görsel enerji çöküyor" ve tüm section'ların
+  "tek tip card/padding pattern"ine sıkıştığını tespit etti (`CURRENT_SITE_AUDIT.md`,
+  `HOMEPAGE_REDESIGN_V2.md`).
+- **Decision:** Her ana homepage section'a kendine özgü bir kompozisyon verildi:
+  Manifesto (12-kolon asimetrik grid + bronz threshold-line reveal),
+  Capabilities/`Services.tsx` (3 büyük sticky chapter — sol metin `md:sticky`, sağ
+  code-generated görsel: `WebVisual`/`DataVisual`/`DigitalVisual` — generic 3-card grid
+  değil), Selected Work (8/4 kolon image-first asimetri), Philosophy/`WhyEsik.tsx`
+  (kart değil, 4 kolon typographic + ince dikey rule), Process (sol sticky heading +
+  sağ adımlar, IntersectionObserver ile aktif adım bronz/opak), Final CTA
+  (code-generated iki panel + ivory light-slit sahne, tekrar fotoğraf değil). Tekrar
+  eden bronz "threshold line" motifi (`​.threshold-line`) section girişlerinde ve
+  hover'da kullanıldı. Scroll reveal, yeni `components/motion/Reveal.tsx` ile
+  (IntersectionObserver + transform/opacity) sağlandı.
+- **Why:** Kullanıcının REV-003 talimatı: "Bütün section'ları tek tip card/padding
+  pattern'i ile üretme... capabilities normal 3-card grid olmasın... process
+  motion/sticky composition olsun... final CTA görsel bir scene olsun."
+- **Alternatives considered:** Mevcut GSAP/ScrollTrigger altyapısını her yeni section'a
+  da uygulamak — reddedildi; `IntersectionObserver` tabanlı hafif `Reveal` bileşeni ve
+  CSS `position: sticky` aynı "scroll storytelling" hissini önemli ölçüde daha az
+  karmaşıklıkla veriyor, `VISUAL_SYSTEM_V2.md`'nin "no gratuitous parallax" kuralına
+  daha uygun.
+- **Consequences:** `lib/data/why.ts` kaldırıldı (Philosophy artık `/esik` sayfasıyla
+  paylaşılan `lib/data/values.ts`'i kullanıyor — bkz. `docs/PROJECT_MEMORY.md`
+  Backlog/Known issues). Yeni `components/visuals/*` bileşenleri hiçbir stok/placeholder
+  görsel kullanmıyor; tamamen CSS/SVG.
+
+## ADR-010 — Hero image quality: qualities allowlist + quality=90 (REV-003)
+- **Date:** 2026-09-19
+- **Status:** Accepted
+- **Context:** Next.js 16, `images.qualities` için varsayılan olarak yalnızca `[75]`
+  izin veriyor. Production hero'su (`esik-hero-clean-4k.png`, 3840×2160) derin scroll-zoom
+  (masaüstünde scale 1→1.62) sırasında q=75'te yeterince keskin kalmıyordu.
+  `NEXT_IMAGE_QUALITY.md`, 90/95 test edilmesini ve "kaliteyi yükseltirken performansı
+  bozma... final değer ölçümle seçilsin" talimatını veriyordu.
+- **Decision:** `next.config.ts`'e `images.qualities: [75, 90, 95]` eklendi. Local dev
+  optimizer üzerinden `esik-hero-clean-4k.png` (3840w) için ölçülen dosya boyutları:
+  q75 ≈ 1587 KB, q90 ≈ 2271 KB (+43%), q95 ≈ 2842 KB (+79% / q90'a göre +25%). q90 ile
+  q95 arasındaki görsel fark bu ölçekte marjinal, ancak dosya boyutu farkı belirgin;
+  `HeroThreshold.tsx` ve `/esik` sayfasındaki 4K crop, **`quality={90}`** olarak
+  ayarlandı (öncesi: 95).
+  ⚠️ Bu ölçüm yalnızca local `next dev` image optimizer üzerinden `fetch()` ile
+  alındı (gerçek tarayıcı AVIF/WebP content-negotiation'ı içermiyor); production'da
+  gerçek cihaz/Lighthouse LCP ölçümü backlog'da (bkz. `docs/PROJECT_MEMORY.md`).
+- **Why:** Kullanıcının talimatı: "Kaliteyi yükseltirken performansı bozma. Final değer
+  ölçümle seçilsin... 100 kullanma."
+- **Alternatives considered:** q95 — reddedildi, ölçülen +25% ek payload'a karşılık
+  algısal kazanç bu çözünürlükte düşük; q75 (mevcut varsayılan) — reddedildi, derin
+  zoom checkpoint'lerinde (1.62x) belirgin şekilde yumuşak kalıyordu.
+- **Consequences:** Gerçek LCP/Lighthouse ölçümü production'da yapıldığında bu değer
+  90'dan 95'e veya tekrar 75'e revize edilebilir; `qualities` allowlist üçünü de
+  kapsadığı için kod değişikliği yalnızca `quality={}` prop'unu güncellemeyi gerektirir.

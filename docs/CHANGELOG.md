@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+### 2026-09-19 — REV-003: Geist typography, homepage/inner page visual architecture, portfolio authenticity, hero image quality
+**Reason:** `__REVISION__ESIK_003_VISUAL_TYPOGRAPHY/` paketi — production audit, sitenin
+"iyi yazılmış bir landing-page template'i" hissi verdiğini, editorial serif başlık
+dilinin markanın web/veri/dijital ürün kimliğiyle uyuşmadığını ve `/isler` sayfasında
+EŞİK'e ait genel slider/banner görsellerinin farklı (gerçekliği doğrulanmamış) proje
+adları altında gösterildiğini tespit etti (bkz. `01_AUDIT/CURRENT_SITE_AUDIT.md`).
+**Affected files:** `package.json` (geist eklendi), `app/layout.tsx` (GeistSans/GeistMono),
+`app/globals.css` (type hierarchy: `.text-hero/.text-page-title/.text-section-title/.text-h3/.text-lead/.text-body`,
+`.label`/`.ui-label` ayrımı, `.threshold-line`, `.reveal*`), `next.config.ts` (images.qualities),
+`components/motion/Reveal.tsx` (yeni), `components/visuals/WebVisual.tsx` /
+`DataVisual.tsx` / `DigitalVisual.tsx` (yeni), `components/sections/Manifesto.tsx`,
+`Services.tsx`, `SelectedWork.tsx`, `WorkCard.tsx` (yeni), `WhyEsik.tsx`, `Process.tsx`,
+`FinalCTA.tsx`, `ContactForm.tsx`, `components/layout/Footer.tsx`,
+`styles/hero-threshold.module.css`, `styles/global-header.module.css`,
+`components/sections/HeroThreshold.tsx` (quality 90), `lib/data/work.ts` (status modeli),
+`lib/data/values.ts` (yeni, `why.ts`'nin yerini aldı — silindi), `app/hizmetler/page.tsx`,
+`app/isler/page.tsx`, `app/esik/page.tsx`, `app/iletisim/page.tsx`,
+`docs/PROJECT_MEMORY.md`, `docs/DECISIONS.md`, `docs/ASSET_MANIFEST.md`,
+`docs/DEPLOYMENT.md` (yeni), `docs/revisions/2026-09-19_REV-003-VISUAL-TYPOGRAPHY.md` (yeni)
+**User impact:** Site artık Geist Sans/Geist Mono tipografi sistemi kullanıyor (serif
+başlık kaldırıldı, logo etkilenmedi); anasayfa artık tek tip card/padding deseni yerine
+her section'a özgü bir görsel mimariye sahip (sticky capability chapter'ları, image-first
+iş kartları, typographic philosophy grid'i, sticky process, cinematic kapanış sahnesi);
+`/isler` ve anasayfadaki iş kartları artık yalnızca doğrulanmış içerik gösteriyor
+(EŞİK'in kendi "Internal" işi + açıkça etiketlenmiş "In Development"/"Concept"
+placeholder'lar — daha önce EŞİK'in genel slider/banner görselleri "Kapadokya Eğitim
+Platformu" ve "Anadolu Perakende Kimliği" gibi kurgusal proje adları altında
+gösteriliyordu, bu tamamen kaldırıldı); her iç sayfa kendi hero kompozisyonuna sahip;
+hero görseli artık `quality={90}` ile sunuluyor ve `next.config.ts` 90/95 kalitelerine
+izin veriyor.
+**Rollback:** `git revert` ile REV-002 commit'lerine dönülebilir; snapshot:
+`docs/history/2026-09-19_2119__before-rev-003-visual-typography__0d8ad81.md`.
+
 ### 2026-09-19 — REV-002: 4K textless hero, 440vh cinematic scroll, persistent global nav
 **Reason:** `__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/` paketi — önceki hero'da yazılar
 görsele gömülüydü ve scroll/zoom fazla kısaydı; navbar yalnızca sayfa tepesindeyken
