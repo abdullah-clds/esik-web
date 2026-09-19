@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 
 const menu = [
@@ -53,25 +52,42 @@ const social = [
   },
 ];
 
-const legal = ["Gizlilik", "Çerezler", "KVKK", `© EŞİK ${new Date().getFullYear()}`];
+const legal = ["Gizlilik", "Çerezler", "KVKK"];
 
 export default function Footer() {
   return (
-    <footer className="bg-ink px-6 py-16 md:px-10">
-      <div className="mx-auto max-w-6xl border-t border-stone/15 pt-10">
-        <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
-          <div>
-            <Image src="/brand/esik-logo-light.png" alt="EŞİK" width={100} height={26} />
-            <p className="label mt-4 text-stone/60">Web • Veri • Dijital Üretim</p>
-          </div>
+    <footer
+      className="relative flex flex-col justify-center overflow-hidden bg-ink px-6 py-20 md:px-10"
+      style={{ minHeight: "clamp(560px, 78svh, 820px)" }}
+    >
+      <span className="threshold-line absolute inset-x-0 top-0 h-[2px]" aria-hidden="true" />
 
-          <nav className="flex flex-wrap gap-x-8 gap-y-3">
-            {menu.map((item) => (
-              <Link key={item.href} href={item.href} className="label text-stone/70 hover:text-bronze">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+      <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between gap-16 py-12">
+        <div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
+          <h2 className="text-page-title text-ivory">EŞİK</h2>
+          <div className="flex flex-col items-start gap-6 md:items-end">
+            <Link
+              href="/iletisim"
+              className="ui-label inline-flex items-center border border-ivory/30 px-6 py-3 text-ivory transition-colors hover:border-bronze hover:bg-bronze"
+            >
+              Bir proje konuşalım
+            </Link>
+            <nav className="flex flex-wrap gap-x-8 gap-y-3 md:justify-end" aria-label="Footer navigasyon">
+              {menu.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="ui-label text-stone/70 hover:text-bronze"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-8 border-t border-stone/15 pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="label text-stone/50">Web · Veri · Dijital Üretim</p>
 
           <div className="flex gap-5">
             {social.map((item) => (
@@ -85,18 +101,15 @@ export default function Footer() {
               </a>
             ))}
           </div>
-        </div>
 
-        <p className="font-display mt-14 text-2xl text-ivory md:text-3xl">
-          Bugün bir eşik. Yarın daha fazlası.
-        </p>
-
-        <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-stone/10 pt-6">
-          {legal.map((item) => (
-            <span key={item} className="label text-stone/40">
-              {item}
-            </span>
-          ))}
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            {legal.map((item) => (
+              <span key={item} className="label text-stone/40">
+                {item}
+              </span>
+            ))}
+            <span className="label text-stone/40">© EŞİK {new Date().getFullYear()}</span>
+          </div>
         </div>
       </div>
     </footer>
