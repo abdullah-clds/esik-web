@@ -184,7 +184,7 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
   (ADR-010); Vercel deploy pipeline dokümante edildi (ADR-006, `docs/DEPLOYMENT.md`).
 
 ## In progress
-- REV-003 preview QA + production deploy bu oturumda tamamlanacak.
+- Yok — REV-003 kapsamındaki tüm adımlar (kod, QA, docs, deploy) bu oturumda tamamlandı.
 
 ## Backlog
 - Gerçek proje görselleri ve vaka içerikleriyle `/isler` case-study detay sayfaları

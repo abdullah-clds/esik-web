@@ -4,7 +4,7 @@
 - Status: Applied
 - Before snapshot: `docs/history/2026-09-19_2119__before-rev-003-visual-typography__0d8ad81.md`
 - Starting SHA: 0d8ad81
-- Ending SHA: _(commit'ler tamamlandıktan sonra güncellenecek)_
+- Ending SHA: b3b3738
 - Production URL: `https://esikcom-website-templates.vercel.app/`
 
 ## Requested
@@ -88,9 +88,13 @@ Bkz. `docs/CHANGELOG.md` REV-003 girişi (tam dosya listesi).
 
 ## Deployment
 - provider: Vercel (`esik.com-website-templates`)
-- preview: _(bu oturumda üretilecek — URL burada güncellenecek)_
-- production: _(bu oturumda deploy edilecek — URL burada güncellenecek)_
-- deployed SHA: _(…)_
+- preview: `https://esikcom-website-templates-1zs8td2l1-abdullah-c300.vercel.app` (Deployment
+  Protection ile korunuyor; `vercel curl` üzerinden authenticated olarak doğrulandı —
+  tüm route'lar 200, fake proje adları yok, Geist fontları/`quality=90` hero doğrulandı)
+- production: `https://esikcom-website-templates-jseblfzp9-abdullah-c300.vercel.app`
+  → alias: `https://esikcom-website-templates.vercel.app` (public, unauthenticated
+  `curl` ile doğrulandı — tüm route'lar 200)
+- deployed SHA: b3b3738
 
 ## Rollback
 - `docs/history/2026-09-19_2119__before-rev-003-visual-typography__0d8ad81.md` snapshot'ı

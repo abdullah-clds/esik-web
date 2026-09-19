@@ -33,4 +33,11 @@
 | Revision | Deployed SHA | Date | Notes |
 |---|---|---|---|
 | REV-002 | _(dokümante edilmedi — bu ADR/dosya REV-003'te retroaktif olarak yazıldı)_ | 2026-09-19 | 4K hero + persistent nav |
-| REV-003 | _(bu oturumda güncellenecek)_ | 2026-09-19 | Geist tipografi + görsel mimari + portfolio authenticity |
+| REV-003 | b3b3738 | 2026-09-19 | Geist tipografi + görsel mimari + portfolio authenticity + hero image quality |
+
+## Deployment protection
+Preview deployment'lar Vercel Deployment Protection (SSO) ile korunuyor — anonim
+tarayıcı erişimi login sayfasına yönlendiriliyor. Doğrulama, CLI kimlik doğrulamasını
+kullanan `vercel curl`/`npx vercel curl <url>` ile yapılmalı (bkz.
+`docs/revisions/2026-09-19_REV-003-VISUAL-TYPOGRAPHY.md` → Validation). Production
+alias'ı (`https://esikcom-website-templates.vercel.app`) herkese açık.
