@@ -117,7 +117,7 @@ export default function HeroThreshold() {
             alt=""
             fill
             priority
-            quality={95}
+            quality={90}
             sizes="100vw"
             className={styles.image}
           />
