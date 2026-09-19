@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { work } from "@/lib/data/work";
 
@@ -12,8 +11,7 @@ export const metadata: Metadata = {
 export default function IslerPage() {
   return (
     <>
-      <Header variant="light" />
-      <main className="bg-ivory px-6 pb-28 pt-36 md:px-10">
+      <main id="main-content" className="bg-ivory px-6 pb-28 pt-36 md:px-10">
         <div className="mx-auto max-w-6xl">
           <p className="label mb-4 text-bronze">İşler</p>
           <h1 className="font-display max-w-3xl text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] text-ink">

@@ -1,4 +1,3 @@
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import HeroThreshold from "@/components/sections/HeroThreshold";
 import Manifesto from "@/components/sections/Manifesto";
@@ -11,8 +10,7 @@ import FinalCTA from "@/components/sections/FinalCTA";
 export default function Home() {
   return (
     <>
-      <Header variant="dark" />
-      <main>
+      <main id="main-content">
         <HeroThreshold />
         <Manifesto />
         <Services />

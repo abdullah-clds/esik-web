@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
@@ -18,8 +17,7 @@ const values = [
 export default function EsikPage() {
   return (
     <>
-      <Header variant="light" />
-      <main className="bg-ivory px-6 pb-28 pt-36 md:px-10">
+      <main id="main-content" className="bg-ivory px-6 pb-28 pt-36 md:px-10">
         <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-[1.3fr_0.7fr] md:items-start">
           <div>
             <p className="label mb-4 text-bronze">EŞİK</p>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { serviceDetails } from "@/lib/data/service-detail";
 
@@ -12,8 +11,7 @@ export const metadata: Metadata = {
 export default function HizmetlerPage() {
   return (
     <>
-      <Header variant="light" />
-      <main className="bg-ivory">
+      <main id="main-content" className="bg-ivory">
         <div className="px-6 pb-20 pt-36 md:px-10">
           <div className="mx-auto max-w-4xl">
             <p className="label mb-4 text-bronze">Yetenekler</p>

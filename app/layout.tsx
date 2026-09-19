@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, Inter } from "next/font/google";
 import SmoothScrollProvider from "@/components/motion/SmoothScrollProvider";
+import GlobalHeader from "@/components/layout/GlobalHeader";
 import "./globals.css";
 
 const bodoniModa = Bodoni_Moda({
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        <GlobalHeader />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
