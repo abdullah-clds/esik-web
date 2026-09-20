@@ -97,6 +97,7 @@ export default function CaseStudy({ item }: { item: WorkItem }) {
                     href={item.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor="open"
                     className="ui-label inline-flex items-center gap-2 border border-ink px-6 py-3 text-ink transition-colors hover:bg-ink hover:text-ivory"
                   >
                     Canlı Uygulamayı Aç

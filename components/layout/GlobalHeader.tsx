@@ -8,6 +8,7 @@ import styles from "@/styles/global-header.module.css";
 
 const links = [
   { href: "/isler", label: "İşler" },
+  { href: "/lab", label: "Lab" },
   { href: "/hizmetler", label: "Hizmetler" },
   { href: "/esik", label: "EŞİK" },
   { href: "/iletisim", label: "İletişim" },

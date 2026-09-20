@@ -201,3 +201,153 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* REV-007 — atmosphere/motion system (docs/DECISIONS.md ADR-025).
+   Pure CSS, deterministic (server-renderable, no client JS), lightweight —
+   the blanket prefers-reduced-motion rule above already freezes every
+   animation/transition defined here, so no extra reduced-motion handling
+   is needed in these rules specifically. */
+.drift-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.drift-item {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  opacity: 0;
+  animation: driftFloat var(--duration, 12s) ease-in-out var(--delay, 0s) infinite;
+  white-space: nowrap;
+}
+
+@keyframes driftFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(14px);
+  }
+  12% {
+    opacity: var(--peak-opacity, 0.5);
+  }
+  50% {
+    opacity: var(--peak-opacity, 0.5);
+    transform: translate(-50%, -50%) translateY(-14px);
+  }
+  88% {
+    opacity: var(--peak-opacity, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(14px);
+  }
+}
+
+.wireframe-cube {
+  --cube-size: 120px;
+  position: relative;
+  width: var(--cube-size);
+  height: var(--cube-size);
+  perspective: 900px;
+}
+
+.wireframe-cube__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: cubeSpin 18s linear infinite;
+}
+
+.wireframe-cube__face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--c-bronze);
+  opacity: 0.55;
+}
+
+.wireframe-cube__face:nth-child(1) {
+  transform: translateZ(calc(var(--cube-size) / 2));
+}
+.wireframe-cube__face:nth-child(2) {
+  transform: rotateY(180deg) translateZ(calc(var(--cube-size) / 2));
+}
+.wireframe-cube__face:nth-child(3) {
+  transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
+}
+.wireframe-cube__face:nth-child(4) {
+  transform: rotateY(-90deg) translateZ(calc(var(--cube-size) / 2));
+}
+.wireframe-cube__face:nth-child(5) {
+  transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
+}
+.wireframe-cube__face:nth-child(6) {
+  transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));
+}
+
+@keyframes cubeSpin {
+  from {
+    transform: rotateX(-18deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-18deg) rotateY(360deg);
+  }
+}
+
+/* Custom cursor (components/motion/CustomCursor.tsx) — only mounted and only
+   hides the native cursor when JS confirms a fine pointer AND motion is not
+   reduced (see component). Never applied on touch/coarse-pointer devices. */
+html.custom-cursor-active,
+html.custom-cursor-active body {
+  cursor: none;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 999px;
+  border: 1px solid var(--c-bronze);
+  background: color-mix(in srgb, var(--c-bronze) 25%, transparent);
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.22s ease;
+}
+
+.custom-cursor[data-state="view"],
+.custom-cursor[data-state="open"],
+.custom-cursor[data-state="lab"],
+.custom-cursor[data-state="drag"] {
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  background: var(--c-ink);
+}
+
+.custom-cursor__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-ivory);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.custom-cursor[data-state="view"] .custom-cursor__label,
+.custom-cursor[data-state="open"] .custom-cursor__label,
+.custom-cursor[data-state="lab"] .custom-cursor__label,
+.custom-cursor[data-state="drag"] .custom-cursor__label {
+  opacity: 1;
+}

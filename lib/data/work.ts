@@ -48,6 +48,11 @@ export type WorkItem = {
   statusLabel: string;
   year: string;
   description: string;
+  /** REV-007 — a short, punchy one-line purpose statement for the /isler
+   * gallery overview, kept separate from `description` so the exhibition
+   * view can stay curiosity-first while the full description still lives on
+   * the case-study page (WORKS_ART_DIRECTION.md §10). */
+  oneLiner?: string;
   challenge?: string;
   approach?: string;
   stack?: string[];
@@ -83,6 +88,7 @@ export const work: WorkItem[] = [
     description:
       "GROHE Kayseri Yetkili Servisi için stok ve envanter yönetim sistemi. Ürün, stok " +
       "hareketi ve tedarik takibini tek panelde toplayan bir iç sistem.",
+    oneLiner: "Dağınık tabloları tek bir stok yönetim paneline indirgeyen iç sistem.",
     challenge:
       "Yetkili bir servisin ürün stokunu, fiyatlarını ve tedarik akışını dağınık " +
       "tablolar yerine tek, güncel bir sistemde tutması gerekiyordu.",
@@ -113,6 +119,7 @@ export const work: WorkItem[] = [
     description:
       "Restoranların QR kod üzerinden gösterdiği dijital menüyü ve menü içeriğini " +
       "yöneten admin panelini tek kod tabanında birleştiren bir sistem.",
+    oneLiner: "Restoranın menüsünü koda dokunmadan yönetmesini sağlayan QR tabanlı sistem.",
     challenge:
       "Küçük/orta ölçekli bir restoranın kendi menüsünü (kategori, ürün, fiyat, " +
       "görsel) kod bilmeden güncelleyebileceği, hızlı ve mobil öncelikli bir QR menü " +
@@ -153,6 +160,7 @@ export const work: WorkItem[] = [
       "Yüklenen herhangi bir CSV/Excel veri setini uçtan uca analiz eden bir R Shiny " +
       "uygulaması: veri keşfi, ön işleme, görselleştirme, istatistiksel testler, " +
       "çoklu analiz ve model önerileri tek akışta.",
+    oneLiner: "Herhangi bir veri setini uçtan uca analiz eden tek akışlı R Shiny uygulaması.",
     challenge:
       "Akademik/istatistiksel veri analizi genellikle tek kullanımlık, dağınık R " +
       "script'lerine dönüşüyor. Amaç, aynı sekiz adımlı akışı (yükleme → keşif → ön " +
@@ -187,6 +195,7 @@ export const work: WorkItem[] = [
     year: "2026",
     description:
       "EŞİK'in kendi marka sistemi, web platformu ve içerik dili. Şu an gezdiğiniz site, bu sistemin canlı hâli.",
+    oneLiner: "EŞİK'in kendi marka sistemi ve web platformu — şu an gezdiğiniz site.",
     approach:
       "Next.js App Router üzerinde, Geist Sans/Mono tipografi sistemi, GSAP tabanlı " +
       "sinematik hero ve section'a özgü görsel mimari (kart grid yerine sticky " +

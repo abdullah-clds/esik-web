@@ -21,6 +21,12 @@ export type LabExperiment = {
   origin: string;
   referenceUrl?: string;
   exclusionReason: string;
+  /** REV-007 (docs/DECISIONS.md ADR-025) — a short, positively-framed
+   * one-line description of what the study demonstrates (technique/subject),
+   * used as the primary card copy so the public page foregrounds "what can
+   * be explored" rather than exclusion language. Never claims EŞİK
+   * authorship — `exclusionReason`/`origin` remain the attribution record. */
+  summary: string;
   /** Set only when the original repo carries a genuinely permissive license
    * (MIT/ISC with a named holder) — still not deployed by EŞİK this revision,
    * see docs/project-inventory/REV-006_3D_AUTHORSHIP_AUDIT.md backlog note. */
@@ -36,6 +42,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "Clone of chiaraluzzana.com",
     referenceUrl: "https://www.chiaraluzzana.com/",
     exclusionReason: "Kendi README'sinde \"clone\" olarak tanımlanmış — orijinal tasarım gerçek bir tasarımcıya ait.",
+    summary: "Three.js ve Locomotive.js ile kurulmuş, sinematik geçişli bir portföy sitesi tekniği üzerine çalışma.",
   },
   {
     slug: "webgl-buddha",
@@ -45,6 +52,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "keaukraine (kendi lisanslı, yayınlanmış deposu)",
     referenceUrl: "https://keaukraine.github.io/webgl-buddha/index.html",
     exclusionReason: "Üçüncü tarafın kendi LICENSE'lı, kendi GitHub Pages'i olan yayınlanmış deposu.",
+    summary: "WebGL ile gerçek zamanlı 3D model render'ı üzerine teknik bir demo.",
     licenseNote: "MIT-benzeri lisans (Oleksandr & Dmytro Popov)",
   },
   {
@@ -55,6 +63,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "Kendi README'sinde \"UI clone... for learning purposes\" olarak tanımlanmış",
     referenceUrl: "https://gentlerain.ai/",
     exclusionReason: "Açıkça öğrenme amaçlı bir klon — orijinal tasarım gerçek bir ajansa ait.",
+    summary: "Awwwards tarzı bir SaaS arayüzünün UI/motion tekniklerini inceleme çalışması.",
   },
   {
     slug: "3dwebfest",
@@ -64,6 +73,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "3D Web Fest etkinliğinin kendi site içeriği",
     referenceUrl: "http://www.3dwebfest.com/",
     exclusionReason: "Başka bir organizasyonun kendi etkinlik sitesi içeriği.",
+    summary: "3D web sanatına adanmış bir etkinliğin site arayüzü üzerine referans inceleme.",
   },
   {
     slug: "home3",
@@ -72,6 +82,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "Static HTML/Template",
     origin: "Bilinmiyor — README yok, genel indirilmiş şablon",
     exclusionReason: "Atıfsız, indirilmiş genel şablon; hiçbir değişiklik kanıtı yok.",
+    summary: "Klasik çok sayfalı bir kurumsal site şablonu üzerine yapı incelemesi.",
   },
   {
     slug: "gsap-awwwards-website",
@@ -80,6 +91,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "React + Vite · GSAP, Tailwind",
     origin: "FullStackEmpire (github.com/FullStackEmpire/gsap-awwwards-website)",
     exclusionReason: "İsimli üçüncü taraf tutorial deposu; aynı deponun 3 kopyası masaüstünde duruyor.",
+    summary: "GSAP scroll-trigger tekniklerinin Awwwards tarzı bir sitede uygulanışı üzerine çalışma.",
   },
   {
     slug: "rm-agency",
@@ -88,6 +100,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "React + Vite",
     origin: "Rohanxmalik (github.com/Rohanxmalik/RM-agency-website)",
     exclusionReason: "İsimli üçüncü taraf deposu.",
+    summary: "Ajans siteleri için tipik bir React sayfa yapısı üzerine inceleme.",
   },
   {
     slug: "award-winning",
@@ -96,6 +109,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "React + Vite",
     origin: "Tutorial deseni (YouTube tanıtım videosu) — yazar adı dosyalarda doğrulanamadı",
     exclusionReason: "Atıfsız tutorial deseni; EŞİK'in kendi işi olduğuna dair kanıt yok.",
+    summary: "Ödüllü site tasarım kalıplarının bir tutorial üzerinden incelenmesi.",
   },
   {
     slug: "awwwards-portfolio",
@@ -104,6 +118,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "React + Vite · GSAP, React Three Fiber, Drei",
     origin: "Ali Sanati (github.com/Ali-Sanati/awwwards-portfolio)",
     exclusionReason: "İsimli üçüncü taraf deposu.",
+    summary: "React Three Fiber ile 3D portföy sunumu tekniği üzerine çalışma.",
   },
   {
     slug: "react-3d",
@@ -112,6 +127,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "React + Vite · @react-three/fiber, drei",
     origin: "Bilinmiyor — README yok, ekran görüntüleri adsız bir GitHub kullanıcısına ait",
     exclusionReason: "Atıfsız; EŞİK'in kendi işi olduğuna dair kanıt yok.",
+    summary: "React Three Fiber ile temel 3D sahne kurulum tekniği üzerine deneme.",
   },
   {
     slug: "capsule",
@@ -121,6 +137,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "showravkormokar (github.com/showravkormokar/capsule)",
     referenceUrl: "https://capsule.moyra.co",
     exclusionReason: "İsimli üçüncü taraf deposu; README hâlâ Vite'ın varsayılan şablon metni (özelleştirilmemiş).",
+    summary: "Modern bir ürün/ajans arayüzünün frontend yapısı üzerine inceleme.",
   },
   {
     slug: "furrow",
@@ -129,6 +146,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "Next.js",
     origin: "rodrigogama (github.com/rodrigogama)",
     exclusionReason: "İsimli üçüncü taraf deposu (yıldız/fork/issue rozetleriyle).",
+    summary: "Next.js ile kurulmuş bir Awwwards tarzı sitenin yeniden inşası üzerine çalışma.",
     licenseNote: "MIT lisans (Rodrigo Gama Baptista)",
   },
   {
@@ -138,6 +156,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "Next.js · GSAP, Lenis",
     origin: "Bilinmiyor — pazarlama diliyle yazılmış README, doğrulanmış köken yok",
     exclusionReason: "Atıfsız, kökeni doğrulanamadı.",
+    summary: "GSAP ve Lenis ile akıcı scroll deneyimi kurulumu üzerine çalışma.",
   },
   {
     slug: "digitalwerk",
@@ -146,6 +165,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "Create React App",
     origin: "\"crafted by @chaniru.lk\" (README'de açık atıf)",
     exclusionReason: "İsimli üçüncü taraf yazarı.",
+    summary: "Awwwards ödüllü bir sitenin arayüz tekniklerinin yeniden üretimi üzerine çalışma.",
   },
   {
     slug: "threejs-sphere",
@@ -155,6 +175,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "Karo Studio (gerçek dijital ajans, karo.studio)",
     referenceUrl: "https://karo.studio/lab/organic-sphere/",
     exclusionReason: "Gerçek bir ajansın kendi markalı işi.",
+    summary: "Three.js ile organik, prosedürel bir 3D küre sahnesi üzerine teknik referans.",
     licenseNote: "package.json: ISC lisans",
   },
 ];

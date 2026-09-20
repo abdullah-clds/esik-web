@@ -22,6 +22,7 @@ export default function LiveEmbed({
       <button
         type="button"
         onClick={() => setLoaded(true)}
+        data-cursor="open"
         className={`group flex flex-col items-center justify-center gap-3 border transition-colors ${frameClass} ${
           dark
             ? "border-ivory/15 bg-anthracite text-ivory hover:border-bronze"
@@ -50,6 +51,7 @@ export default function LiveEmbed({
         href={url}
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor="open"
         className={`ui-label self-end ${dark ? "text-stone/60 hover:text-ivory" : "text-anthracite/60 hover:text-ink"}`}
       >
         Tam ekranda aç ↗
