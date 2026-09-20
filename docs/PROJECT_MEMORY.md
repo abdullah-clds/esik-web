@@ -3,11 +3,13 @@
 > Her Claude Code oturumunun başında oku ve güncelliğini doğrula.
 
 ## Runtime
-- Last updated: 2026-09-19
+- Last updated: 2026-09-20
 - Active branch: main
-- Session-start HEAD: 0d8ad81
-- Repository status: REV-003 (Geist tipografi sistemi, homepage/inner page görsel mimarisi,
-  portfolio authenticity düzeltmesi, hero image quality) uygulandı
+- Session-start HEAD: 2170283
+- Repository status: REV-004 (gerçek proje case study'leri — Grohe Stok, QR Menü, YBS
+  Veri Analiz — + portfolio data modeli evrimi) uygulandı. REV-003 (Geist tipografi
+  sistemi, homepage/inner page görsel mimarisi, portfolio authenticity düzeltmesi,
+  hero image quality) önceki oturumda uygulanmıştı.
 
 ## Project purpose
 EŞİK dijital ajansının kurumsal web sitesi. Strateji, tasarım ve teknolojiyi tek bir
@@ -30,10 +32,18 @@ sistemde birleştiren butik dijital ajans konumlandırması.
 - **Navbar (REV-002, REV-003'te korunur)**: tek global bileşen (`GlobalHeader`), tüm
   route'larda fixed, auto-hide YOK (bkz. ADR-005). Nav tipografisi REV-003'te Geist Sans'a
   güncellendi (uppercase tracking yerine `.82rem/520/-.01em`).
-- **Portfolio authenticity (REV-003 — zorunlu)**: gerçekliği doğrulanmamış bir proje "client
-  work" gibi sunulamaz; sahte metrik/testimonial yazılamaz. Doğrulanmamış içerik
-  `Internal` / `In Development` / `Concept` etiketiyle veya görselsiz typographic kart
-  olarak gösterilir (bkz. ADR-008, `lib/data/work.ts`).
+- **Portfolio authenticity (REV-003/REV-004 — zorunlu)**: gerçekliği doğrulanmamış bir
+  proje "client work" gibi sunulamaz; sahte metrik/testimonial yazılamaz. Doğrulanmamış
+  içerik `Internal` / `In Development` / `Concept` etiketiyle veya görselsiz typographic
+  kart olarak gösterilir (bkz. ADR-008, `lib/data/work.ts`). REV-004'te bu kural üçüncü
+  taraf kodu için de genişletildi: başka bir gerçek kişi/stüdyonun adı geçen (LICENSE,
+  GitHub yıldız/fork rozeti, "crafted by" gibi) açık atıflı bir proje, EŞİK'in kendi
+  vitrin çalışması gibi barındırılmaz/sunulmaz (bkz. ADR-013).
+- **Gerçek portföy (REV-004)**: `/isler` artık üç gerçek proje (Grohe Stok, QR Menü, YBS
+  Veri Analiz) + EŞİK'in kendi kurumsal işi içeriyor. Her biri gerçek stack, gerçek
+  ekran görüntüsü, doğrulanmış canlı/repo linkiyle (varsa) sunuluyor. Kimlik bilgisi,
+  gerçek iş verisi (stok/fiyat) veya kişisel veri hiçbir görselde yok (bkz. ADR-011,
+  ADR-012).
 - Tüm site metinleri `docs/SITE_COPY.md` ile birebir eşleşmeli; lorem ipsum veya
   sahte başarı metriği/müşteri yorumu yazılmaz. REV-003'te bazı section'lara (Manifesto
   index label, Philosophy değerleri) `INNER_PAGES_REDESIGN_V2.md` /
@@ -60,7 +70,7 @@ app/
   page.tsx           — anasayfa section sıralaması
   globals.css         — design tokens, type hierarchy (text-hero/page-title/section-title/h3/lead/body/label/ui-label), reveal/threshold-line primitives, focus-visible, reduced-motion
   icon.svg
-  isler/page.tsx      — İşler (image-first asymmetric grid, REV-003)
+  isler/page.tsx      — İşler (image-first asymmetric grid + gerçek case study detayları, REV-003/REV-004)
   esik/page.tsx        — EŞİK / Hakkımızda (oversized wordmark hero, REV-003)
   hizmetler/page.tsx   — Hizmetler (ghost-numeral hero + 3 chapter, REV-003; anchor: #web #veri #icerik)
   iletisim/page.tsx    — İletişim (5/6 split, brief formu, REV-003)
@@ -72,7 +82,10 @@ components/
     Manifesto.tsx (REV-003 — threshold line + line reveal),
     Services.tsx (REV-003 — "Capabilities": 3 sticky chapter, kart grid değil),
     SelectedWork.tsx (REV-003 — image-first asymmetric, gerçek data model),
-    WorkCard.tsx (REV-003 — yeni, homepage+/isler ortak kart),
+    WorkCard.tsx (REV-003 — yeni, homepage+/isler ortak kart; REV-004: tıklanabilirlik artık
+      `challenge`/`approach`/`gallery` içeriğine göre belirleniyor),
+    CaseStudy.tsx (REV-004 — yeni, /isler'daki her gerçek proje için problem/yaklaşım/
+      stack/galeri/canlı-repo CTA bloğu),
     WhyEsik.tsx (REV-003 — "Philosophy": 4 kolon typographic, değerler),
     Process.tsx (REV-003 — sticky heading + IntersectionObserver active step),
     FinalCTA.tsx (REV-003 — code-generated cinematic scene, light slit),
@@ -80,7 +93,11 @@ components/
   visuals/WebVisual.tsx, DataVisual.tsx, DigitalVisual.tsx — REV-003, yeni; Capabilities/Hizmetler ortak code-generated görseller
   motion/SmoothScrollProvider.tsx, Reveal.tsx (REV-003 — yeni, scroll reveal primitive)
 lib/
-  data/services.ts, service-detail.ts, work.ts (REV-003 — status modeli), values.ts (REV-003 — yeni, why.ts'nin yerini aldı)
+  data/services.ts, service-detail.ts,
+    work.ts (REV-003 status modeli; REV-004: `ownership` alanı eklendi, `status` artık
+      yalnızca yaşam döngüsü — live/in-development/concept/archived —, gerçek `stack`,
+      `challenge`, `approach`, `gallery`, `liveUrl`, `repoUrl` alanları eklendi),
+    values.ts (REV-003 — yeni, why.ts'nin yerini aldı)
   utils/cn.ts
 styles/
   hero-threshold.module.css — REV-003: h1/eyebrow Geist tipografisine güncellendi
@@ -93,10 +110,20 @@ public/
   images/ — hero, slider, banner, og, instagram görselleri (REV-003: yalnızca
             esik-banner-1920x640.jpg /isler + anasayfa'da EŞİK'in kendi "Internal" kartı
             için kullanılıyor; slider görselleri artık hiçbir kartta kullanılmıyor)
+  projects/ — REV-004, yeni. Gerçek proje ekran görüntüleri (webp), her proje kendi
+            slug'lı klasöründe: grohe-stok/ (yalnızca login/marka ekranı — kimlik
+            doğrulanmış gerçek stok verisi ASLA yok, bkz. ADR-011), qr-menu/ (canlı GitHub
+            Pages demo'sundan — demo veri, gerçek restoran verisi değil), ybs-veri/
+            (yerel Shiny çalıştırmasından — bu oturumda üretilen sentetik demo veri
+            setiyle, gerçek katılımcı verisi değil, bkz. ADR-012)
 docs/
-  PROJECT_MEMORY.md, CHANGELOG.md, DECISIONS.md, history/, revisions/
+  PROJECT_MEMORY.md, CHANGELOG.md, DECISIONS.md, history/, revisions/,
+  project-inventory/REV-004_PROJECT_INVENTORY.md — REV-004, yeni; masaüstündeki 4 gerçek
+    proje + 3D-Themes launcher'ının 17 alt projesi için salt-okunur stack/deploy/privacy
+    envanteri (secret yok)
   CLAUDE_CODE_ADDENDUM_V2.md, HERO_MOTION_SPEC.md, SITE_COPY.md — v2 kaynak spec/copy (arşiv)
-  DEPLOYMENT.md — REV-003'te ilk kez yazıldı (bkz. ADR-006)
+  DEPLOYMENT.md — REV-003'te ilk kez yazıldı (bkz. ADR-006), REV-004'te canlı demo
+    URL'leriyle güncellendi
 scripts/
   snapshot-project-memory.mjs
 ```
@@ -121,7 +148,8 @@ scripts/
 | Services | "Capabilities" — 3 büyük sticky chapter (Web/Veri/Dijital), kart grid değil | lib/data/services, components/visuals/* |
 | WebVisual / DataVisual / DigitalVisual | Code-generated abstract görseller (browser mockup, SVG chart, 9:16 frame) — placeholder/stok görsel değil | — |
 | SelectedWork | Image-first asimetrik iş kartları (8/4 col), gerçek data modeli | lib/data/work, components/sections/WorkCard |
-| WorkCard | Homepage + /isler ortak kart; `status==="internal"` ise linkli, değilse typographic placeholder | lib/data/work |
+| WorkCard | Homepage + /isler ortak kart; gerçek case study içeriği varsa (`challenge`/`approach`/`gallery`) `/isler#slug`'a linkli, yoksa typographic placeholder | lib/data/work |
+| CaseStudy | /isler'da her proje için tam detay bloğu: problem, yaklaşım, stack etiketleri, galeri, Canlı Deneyim/Kaynak Kod CTA'ları (`target="_blank" rel="noopener noreferrer"`), varsa SoftwareApplication JSON-LD | lib/data/work |
 | WhyEsik | "Philosophy" — 4 kolon typographic değerler (kart değil) | lib/data/values |
 | Process | Sol sticky heading + sağ adımlar; aktif adım IntersectionObserver ile bronz/opak | lib/data/process |
 | FinalCTA | Code-generated cinematic sahne (iki panel + ivory light slit, hover'da genişler) | — |
@@ -182,14 +210,30 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
   `/iletisim`) unique hero composition ile yeniden tasarlandı; footer yeniden kuruldu;
   hero image quality 90'a ayarlandı, `next.config.ts` qualities allowlist eklendi
   (ADR-010); Vercel deploy pipeline dokümante edildi (ADR-006, `docs/DEPLOYMENT.md`).
+- **REV-004**: Masaüstündeki 4 gerçek proje (grohe-stok, qr-menu, ybs-veri-son,
+  3D-Themes/Tum-siteler launcher'ının 17 alt projesi) salt-okunur olarak envanterlendi
+  (`docs/project-inventory/REV-004_PROJECT_INVENTORY.md`). Üç gerçek proje
+  (Grohe Stok, QR Menü, YBS Veri Analiz) artık EŞİK'in kendi işiyle birlikte `/isler`de
+  gerçek case study olarak yer alıyor: gerçek stack, gerçek (kimlik/gizlilik açısından
+  güvenli) ekran görüntüsü, doğrulanmış canlı/repo linki. `lib/data/work.ts` evrildi
+  (yeni model paralel olarak yaratılmadı) — `ownership` alanı eklendi, `status` artık
+  saf yaşam döngüsü, `challenge`/`approach`/`stack`/`gallery`/`liveUrl`/`repoUrl`
+  alanları eklendi (ADR-011). 3D "EŞİK Lab" bölümü **bilinçli olarak yapılmadı** —
+  17 projenin çoğu üçüncü tarafların açıkça atıflı, indirilmiş tutorial/template
+  repo'ları çıktı (ADR-013). YBS Shiny uygulaması yerel olarak çalıştırılıp gerçek
+  ekran görüntüsü alındı (sentetik demo veri setiyle), ancak canlı hosting (shinyapps.io)
+  kullanıcının kendi hesabıyla yapılacağı için `status: "in-development"` olarak
+  işaretli (ADR-012).
 
 ## In progress
-- Yok — REV-003 kapsamındaki tüm adımlar (kod, QA, docs, deploy) bu oturumda tamamlandı.
+- YBS Veri Analiz'in shinyapps.io/Posit hesabıyla canlıya alınması — kullanıcı kendi
+  hesabıyla yapacak; canlıya alındığında `lib/data/work.ts`'teki `ybs-veri-analiz`
+  kaydına `liveUrl` eklenip `status: "live"` yapılmalı.
 
 ## Backlog
-- Gerçek proje görselleri ve vaka içerikleriyle `/isler` case-study detay sayfaları
-  ("Veri & Ölçüm Sistemi" ve "Dijital Üretim Sistemi" `in-development`/`concept`
-  durumundan `internal`/gerçek client'a geçtiğinde `lib/data/work.ts` güncellenmeli)
+- YBS Veri Analiz canlı deploy'u sonrası `lib/data/work.ts` güncellemesi (yukarıda)
+- EŞİK Lab / 3D deneyler: yalnızca kullanıcının kendi ürettiğini doğruladığı veya
+  önemli ölçüde değiştirdiği bir iş bulunursa yeniden değerlendirilebilir (ADR-013)
 - `/iletisim` formu için gerçek bir backend/e-posta servisi (şu an yalnızca mailto:)
 - Sosyal medya linkleri (Instagram/TikTok/LinkedIn) placeholder `#` — gerçek URL'ler eklenmeli
 - Gizlilik/Çerezler/KVKK sayfaları (footer'da yalnızca metin olarak duruyor, içerik yok)
@@ -205,6 +249,11 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 - `/esik` sayfası title metadata'sı "EŞİK" olduğu için tarayıcı sekmesinde "EŞİK — EŞİK"
   görünüyor (template `%s — EŞİK` ile birleşiyor) — REV-003 kapsamında değil, ileride
   düzeltilebilir
+- **(REV-004, kullanıcıya bildirildi)** `~/Desktop/grohe-stock/grohe-stok-canli-baglanti.txt`
+  dosyası grohe-stok'un admin giriş bilgilerini (e-posta + şifre) düz metin olarak
+  içeriyor. Bu revizyon kapsamında yalnızca canlı URL/repo bilgisini doğrulamak için
+  okundu; hiçbir yerde (kod, commit, doküman, ekran görüntüsü) tekrar edilmedi. Kullanıcıya
+  bu şifreyi rotate etmesi önerildi.
 
 ## Technical debt
 - ContactForm dosya/brief yükleme yerine yalnızca link input'u alıyor (gerçek dosya
@@ -219,6 +268,9 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 - Bkz. `docs/DECISIONS.md` ADR-006 (Vercel deployment), ADR-007 (Geist sans tipografi
   sistemi), ADR-008 (portfolio authenticity + work data modeli), ADR-009 (visual section
   architecture), ADR-010 (hero image quality) — REV-003 kapsamında eklendi.
+- ADR-011 (gerçek proje case study politikası), ADR-012 (R/Shiny deploy kararı — YBS),
+  ADR-013 (üçüncü taraf koduna atıf/authenticity politikası — EŞİK Lab neden yapılmadı) —
+  REV-004 kapsamında eklendi.
 
 ## Change rationale
 | Date | Change | Why |
@@ -227,6 +279,7 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 | 2026-09-19 | v2 LOCKED hero + tüm site copy + yeni route'lar | `ESIK_Web_v2/` paketi uygulandı |
 | 2026-09-19 | REV-002: 4K textless hero, 440vh scroll, persistent global nav, deploy | `__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/` paketi uygulandı |
 | 2026-09-19 | REV-003: Geist tipografi, homepage/inner page görsel mimarisi, portfolio authenticity, hero image quality | `__REVISION__ESIK_003_VISUAL_TYPOGRAPHY/` paketi uygulandı — site "template hissi"nden çıkarılıp dijital ajans deneyimine taşındı |
+| 2026-09-20 | REV-004: Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz), portfolio data modeli evrimi, EŞİK Lab bilinçli olarak yapılmadı | Kullanıcının REV-004 talimatı — masaüstündeki gerçek işleri EŞİK sitesine gerçek case study olarak eklemek; discovery sırasında üçüncü taraf atıflı kod bulununca kullanıcıyla onaylanarak /lab kapsam dışı bırakıldı |
 
 ## Rollback notes
 - v1 öncesi durum: yalnızca `docs/`, `logos/`, `web/`, `README.md`, PDF içeren commit `869007a`
@@ -234,8 +287,14 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 - v2 hâli (LOCKED baked-text hero, sayfa başına Header): commit `dd0f3e4`
 - REV-002 hâli (4K hero, persistent nav, editorial serif tipografi): commit `0d8ad81`
 - REV-003 öncesi snapshot: `docs/history/2026-09-19_2119__before-rev-003-visual-typography__0d8ad81.md`
+- REV-003 hâli (Geist tipografi, görsel mimari, portfolio placeholder'ları): commit `2170283`
+- REV-004 öncesi snapshot: `docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md`
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment
 - Production URL: `https://esikcom-website-templates.vercel.app/` — bkz. `docs/DEPLOYMENT.md`
 - Vercel project: `esik.com-website-templates` (`.vercel/project.json`), GitHub `abdullah-clds/esik-web` ile bağlı
+- REV-004: `/isler`de linklenen bağımsız canlı demo'lar — bunlar EŞİK'in kendi deploy
+  pipeline'ının parçası DEĞİL, kendi projelerinin kendi barınma ortamlarında çalışıyor:
+  Grohe Stok → Vercel projesi `grohe-stok` (ayrı, private repo); QR Menü → GitHub Pages
+  (`abdullah-clds/qr-menu`, `gh-pages` branch, demo veri modu). Detay: `docs/DEPLOYMENT.md`.

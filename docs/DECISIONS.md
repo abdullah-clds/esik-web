@@ -238,3 +238,105 @@
 - **Consequences:** Gerçek LCP/Lighthouse ölçümü production'da yapıldığında bu değer
   90'dan 95'e veya tekrar 75'e revize edilebilir; `qualities` allowlist üçünü de
   kapsadığı için kod değişikliği yalnızca `quality={}` prop'unu güncellemeyi gerektirir.
+
+## ADR-011 — Real project case study policy + work data model evolution (REV-004)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** REV-003 sonunda `/isler`de yalnızca EŞİK'in kendi işi gerçek, geri kalan
+  iki kayıt ("Veri & Ölçüm Sistemi", "Dijital Üretim Sistemi") görselsiz placeholder'dı.
+  Kullanıcı, masaüstünde zaten var olan üç gerçek projeyi (grohe-stok, qr-menu,
+  ybs-veri-son) EŞİK'in portföyüne gerçek case study olarak eklemek istedi.
+- **Decision:** `lib/data/work.ts`'teki `WorkItem` tipi **paralel bir model yaratılmadan**
+  evrildi: `status` alanı artık yalnızca yaşam döngüsünü ifade ediyor
+  (`live`/`in-development`/`concept`/`archived`); yeni `ownership` alanı kimin için
+  yapıldığını ayrı tutuyor (`internal`/`client`/`owned`/`academic`). Yeni alanlar:
+  `challenge`, `approach`, `stack`, `gallery`, `liveUrl`, `repoUrl`. Yeni
+  `components/sections/CaseStudy.tsx`, her gerçek proje için problem/yaklaşım/stack/
+  galeri/CTA bloğunu `/isler`de ayrı bir bölüm olarak render ediyor.
+  `components/sections/WorkCard.tsx`'teki tıklanabilirlik kuralı da değişti: artık
+  `status === "internal"` yerine "gerçek case study içeriği var mı" (`challenge`/
+  `approach`/`gallery` varlığı) kontrol ediliyor — bu, gelecekte eklenecek placeholder
+  kayıtların da doğru şekilde niteliksiz kalmasını sağlıyor.
+- **Why:** Kullanıcının REV-004 talimatı açık: "Mevcut proje data system'i varsa ikinci
+  paralel model yaratma. Var olanı evolve et."
+- **Alternatives considered:** REV-004 brifindeki önerilen `Project` tipini (farklı alan
+  adlarıyla, `lib/data/projects.ts` olarak) sıfırdan kurmak — reddedildi, talimat
+  açıkça var olan modeli genişletmeyi istiyor ve `WorkCard`/`SelectedWork`/`/isler`
+  zaten `WorkItem`'a bağımlı.
+- **Consequences:** Grohe Stok, QR Menü ve YBS Veri Analiz artık gerçek stack, gerçek
+  (kimlik açısından güvenli) ekran görüntüsü ve doğrulanmış canlı/repo linkleriyle
+  listeleniyor. Placeholder iki kayıt tamamen kaldırıldı.
+
+## ADR-012 — YBS (R/Shiny) deployment decision: local-only for now (REV-004)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** `ybs-veri-son`, gerçek ve genel amaçlı bir R Shiny veri analizi
+  uygulaması (CSV/Excel yükle → keşif → ön işleme → görselleştirme → istatistik
+  testler → çoklu analiz → yorum → model önerisi). Vercel'de R runtime yok; standart
+  barındırma seçenekleri (shinyapps.io, Posit Connect, Docker+Shiny Server) yeni bir
+  hesap/kurulum gerektiriyor.
+- **Decision:** Uygulama bu oturumda **yerel olarak** çalıştırıldı (`Rscript -e
+  'shiny::runApp(...)'`) ve bu oturumda üretilen küçük, sentetik bir demo veri seti
+  (kurgusal şube/ciro/memnuniyet verisi — gerçek katılımcı verisi değil) yüklenerek
+  gerçek ekran görüntüleri alındı (veri yükleme + histogram/özet istatistik ekranı,
+  `public/projects/ybs-veri/`). Canlı bir public URL **oluşturulmadı** — kullanıcı
+  şinyapps.io/Posit hesabını kendisi açıp deploy etmeyi tercih etti (bkz.
+  `docs/PROJECT_MEMORY.md` → In progress). `lib/data/work.ts`'teki kayıt bu yüzden
+  `status: "in-development"` ve `liveUrl` alanı boş.
+- **Why:** Kullanıcının kuralı: "Yeni provider hesabı/ödeme gerekiyorsa kullanıcıya
+  bunu raporla; ücretli aksiyonu sessizce yapma." Kullanıcı bu checkpoint'te kendi
+  hesabıyla deploy etmeyi seçti.
+- **Privacy check performed:** `ybs_data.db` yalnızca tablo adı seviyesinde incelendi
+  (`sqlite3 ... .tables`) — dört tablo da (`analysis_log`, `presets`, `user_prefs`,
+  `column_notes`) uygulama içi bookkeeping, gerçek yüklenmiş veri dökümü değil. `www/`
+  klasöründe yalnızca logo/stylesheet var. Gerçek katılımcı/kişisel veri bulunmadı —
+  bu nedenle demo veriyle ekran görüntüsü almak ve ileride gerçek deploy'u önermek
+  güvenli kabul edildi.
+- **Alternatives considered:** Kullanıcı adına bir shinyapps.io hesabı açmak —
+  reddedildi (hesap/kimlik oluşturma, yasak liste); yalnızca statik ekran
+  görüntüsüyle yetinip hiç yerel çalıştırmamak — reddedildi, yerel çalıştırma daha
+  zengin ve gerçek bir case study görseli üretti, risksizdi (kişisel veri yok, sadece
+  localhost'ta çalıştı, hiçbir yere deploy edilmedi).
+- **Consequences:** Kullanıcı shinyapps.io'da deploy ettiğinde yalnızca
+  `lib/data/work.ts`'teki `ybs-veri-analiz` kaydına `liveUrl` eklenip `status: "live"`
+  yapılması yeterli — case study metni/görselleri değişmeden kalabilir.
+
+## ADR-013 — Third-party code attribution / why EŞİK Lab was not built (REV-004)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** `~/Desktop/3D-Themes/Tum-siteler/launcher.js`, 17 alt projeyi
+  yönetiyordu ("WebGL Portfolio", "GSAP Awwwards Website" ×3, "Awwwards Furrow
+  Rebuild", "DIGITALWERK Awwwards Remake" vb.). İlk bakışta bunlar kullanıcının kendi
+  pratik/klon çalışmaları gibi göründü. README'leri tek tek okunduğunda gerçek durum
+  ortaya çıktı: hiçbirinde `.git` geçmişi yok (hepsi GitHub zip-indirme klasör adı
+  deseninde — "-master"/"-main"), ve en az 6 tanesi açıkça isimli üçüncü taraflara ait:
+  `threejs-organic-sphere` gerçek bir dijital ajansın (Karo Studio) kendi README'si ve
+  iletişim bilgileriyle; `awwwards-rebuilt-furrow` GitHub kullanıcısı rodrigogama'ya
+  yıldız/fork/issue rozetleriyle atıflı; `webgl-buddha` keaukraine'nin kendi LICENSE'lı,
+  kendi GitHub Pages'i olan yayınlanmış deposu; DIGITALWERK remake "crafted by
+  @chaniru.lk" diyor; `gentlerain.ai-main` kendini açıkça "UI clone... for learning
+  purposes" olarak tanımlıyor. Hiçbir klasörde kullanıcının bunları değiştirdiğine
+  dair kanıt yok.
+- **Decision:** Bu 17 projeden hiçbiri EŞİK'in kendi Vercel/hosting altyapısında
+  yeniden barındırılmadı, "EŞİK Lab" veya benzeri bir vitrin bölümü **bu revizyonda
+  yapılmadı**. Kullanıcıya bulgular tam olarak raporlandı (hangi proje kime ait) ve
+  üç seçenek sunuldu: (a) /lab'ı bu revizyonda tamamen atla, (b) yalnızca orijinal
+  yazarların kendi canlı demo'larına link ver (kod barındırmadan), (c) kullanıcı
+  kendisi hangilerinin gerçekten kendi/değiştirilmiş işi olduğunu belirlesin.
+  Kullanıcı (a)'yı seçti.
+- **Why:** REV-003'ün "gerçek olmayan bir işi client work gibi gösterme" kuralı, bu
+  oturumda "başka birinin adı geçen, atıflı işini kendi vitrinin gibi barındırma"
+  şeklinde genişletildi (bkz. `docs/PROJECT_MEMORY.md` Brand rules). Bir "practice/
+  study" etiketi, üçüncü bir tarafın isimlendirilmiş, lisanslı çalışmasını EŞİK'in
+  kendi altyapısında yeniden yayınlamayı meşrulaştırmaz — bu yalnızca kullanıcının
+  gerçekten kendi ürettiği/önemli ölçüde değiştirdiği pratik çalışmalar için geçerli
+  olurdu, ki bu 17 projede kanıtı bulunamadı.
+- **Alternatives considered:** Genel bir "bunlar öğrenme amaçlı" dipnotuyla tümünü
+  yayınlamak — reddedildi (yetersiz, gerçek yazarlara haksızlık); yalnızca "clone"
+  diye adlandırılmamış olanları (örn. React 3D Website, capsule) yayınlamak —
+  reddedildi, çünkü bunlarda da hiçbir özgün değişiklik kanıtı yoktu (capsule'ın
+  README'si hâlâ Vite'ın varsayılan şablon metniydi).
+- **Consequences:** `/lab` route'u bu revizyonda yok. Kullanıcı ileride kendi
+  ürettiği/önemli ölçüde değiştirdiği 3D/interaktif bir iş belirlerse, aynı
+  `WorkItem`/`CaseStudy` altyapısı (kategori: "Experiment") üzerinden kolayca
+  eklenebilir — yeni bir data modeli gerekmez.

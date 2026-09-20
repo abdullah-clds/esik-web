@@ -19,8 +19,11 @@
 3. Browser QA (bkz. `docs/revisions/*` — desktop 1440×900, mobile ~390×844)
 4. `npx vercel deploy` → preview URL üret, Chrome ile preview QA yap
 5. Sorun varsa düzelt, 1–4'ü tekrarla
-6. `npx vercel deploy --prod` (veya `main`'e push, Vercel git entegrasyonu production'ı
-   otomatik günceller) → production deploy
+6. `npx vercel deploy --prod` → production deploy. **Not (REV-004'te doğrulandı):**
+   bu proje GitHub ile otomatik deploy entegrasyonu KURULU DEĞİL (`vercel deploy`
+   çıktısı her seferinde `vercel git connect` önerisini gösteriyor) — `main`'e push
+   tek başına yeni bir deploy tetiklemiyor, production'a almak için adım 6'daki CLI
+   komutu her zaman elle çalıştırılmalı.
 7. Production URL'de kısa bir doğrulama (ana route'lar 200 dönüyor mu, konsol temiz mi)
 
 ## Environment
@@ -29,11 +32,22 @@
 - Vercel CLI global kurulu değil; `npx vercel <command>` ile (npx cache üzerinden)
   çalıştırılabiliyor.
 
+## Linked external project demos (REV-004)
+Bu URL'ler EŞİK'in kendi Vercel projesinin PARÇASI DEĞİL — `/isler`deki case study'lerden
+link veriliyor, her biri kendi bağımsız barınma ortamında çalışıyor:
+
+| Project | Live URL | Host | Repo |
+|---|---|---|---|
+| Grohe Stok | `https://grohe-stok.vercel.app` | Vercel (proje: `grohe-stok`, ayrı) | GitHub `abdullah-clds/grohe-stok` (private) |
+| QR Menü | `https://abdullah-clds.github.io/qr-menu/` | GitHub Pages (`gh-pages` branch, demo veri modu) | GitHub `abdullah-clds/qr-menu` (public) |
+| YBS Veri Analiz | _(yok — yalnızca yerel)_ | Kullanıcı kendi shinyapps.io/Posit hesabıyla deploy edecek | yok (git repo değil) |
+
 ## Revision history
 | Revision | Deployed SHA | Date | Notes |
 |---|---|---|---|
 | REV-002 | _(dokümante edilmedi — bu ADR/dosya REV-003'te retroaktif olarak yazıldı)_ | 2026-09-19 | 4K hero + persistent nav |
 | REV-003 | b3b3738 | 2026-09-19 | Geist tipografi + görsel mimari + portfolio authenticity + hero image quality |
+| REV-004 | _(bu oturumda güncellenecek)_ | 2026-09-20 | Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz) |
 
 ## Deployment protection
 Preview deployment'lar Vercel Deployment Protection (SSO) ile korunuyor — anonim

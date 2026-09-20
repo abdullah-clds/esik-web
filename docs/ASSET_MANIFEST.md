@@ -51,3 +51,21 @@
 - **esik-hero-1920x1080.jpg**, **esik-og-1200x630.jpg**, **esik-instagram-1080x1350.jpg**
   — değişmedi; `esik-og-1200x630.jpg` hâlâ `app/layout.tsx` OG/Twitter metadata'sında
   kullanılıyor.
+
+## public/projects/ (REV-004 — gerçek proje case study görselleri)
+Tüm dosyalar `cwebp -q 82` ile üretildi (kaynak: Chrome üzerinden alınan gerçek
+ekran görüntüleri). Hiçbirinde kimlik bilgisi, gerçek iş verisi (stok/fiyat/müşteri) veya
+kişisel veri yok — bkz. `docs/DECISIONS.md` ADR-011/ADR-012.
+
+- **grohe-stok/** — `cover.webp`, `desktop-01.webp`: yalnızca herkese açık giriş ekranı
+  (`https://grohe-stok.vercel.app/login`). Kimlik doğrulanmış dashboard/stok verisi
+  KASITLI OLARAK alınmadı (kullanıcı kararı — gerçek stok/fiyat verisi içerdiği için).
+- **qr-menu/** — `cover.webp`, `desktop-01.webp` (kategori grid'i), `desktop-02.webp`
+  (Kahveler ürün listesi), `detail-01.webp` (admin giriş ekranı). Hepsi
+  `https://abdullah-clds.github.io/qr-menu/` canlı demo'sundan — bu demo bilinçli
+  olarak sahte "Örnek Restoran" verisiyle çalışıyor (gerçek bir restoranın verisi
+  değil, bkz. qr-menu repo commit geçmişi).
+- **ybs-veri/** — `cover.webp`, `desktop-01.webp` (veri yükleme ekranı),
+  `desktop-02.webp` (bu oturumda üretilen sentetik demo veri setiyle histogram/özet
+  istatistik). Yerel `Rscript`/`shiny::runApp()` çalıştırmasından alındı; hiçbir gerçek
+  katılımcı/kişisel veri kullanılmadı.

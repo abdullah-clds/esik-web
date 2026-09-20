@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+### 2026-09-20 — REV-004: Real project case studies (Grohe Stok, QR Menü, YBS Veri Analiz)
+**Reason:** `__REVISION__ESIK_004_REAL_WORKS_LAB` brief (delivered directly in chat, no
+package folder existed on disk) — replace the remaining placeholder work items with
+real, verified projects: a discovery pass over four named Desktop projects
+(`grohe-stok`, `qr-menu`, `ybs-veri-son`, and the `3D-Themes/Tum-siteler` launcher's 17
+sub-projects), followed by building honest case studies for the ones that were safe to
+publish.
+**Affected files:** `lib/data/work.ts` (evolved — added `ownership`, split `status` into
+pure lifecycle, added `challenge`/`approach`/`stack`/`gallery`/`liveUrl`/`repoUrl`),
+`components/sections/WorkCard.tsx` (clickability now based on case-study content),
+`components/sections/CaseStudy.tsx` (new — full case study block per project),
+`app/isler/page.tsx` (renders a `CaseStudy` per project below the grid),
+`public/projects/grohe-stok/`, `public/projects/qr-menu/`, `public/projects/ybs-veri/`
+(new — real screenshots, webp), `docs/project-inventory/REV-004_PROJECT_INVENTORY.md`
+(new), `docs/PROJECT_MEMORY.md`, `docs/DECISIONS.md` (ADR-011–013), `docs/ASSET_MANIFEST.md`,
+`docs/DEPLOYMENT.md`, `docs/revisions/2026-09-20_REV-004-REAL-WORKS-LAB.md` (new)
+**User impact:** `/isler` and the homepage "Seçili İşler" section now show three real,
+externally-verifiable projects — Grohe Stok (Next.js/Prisma/Postgres stock-management
+system, live on Vercel), QR Menü (React+Vite/PHP+MySQL restaurant QR menu system, live
+demo on GitHub Pages), and YBS Veri Analiz (a real R Shiny data-analysis tool, run
+locally for screenshots, not yet publicly hosted) — plus EŞİK's own site. Each has real
+tech stack, real screenshots, and verified live/repo links where public. The two
+previous placeholder entries ("Veri & Ölçüm Sistemi", "Dijital Üretim Sistemi") are
+gone. **No "EŞİK Lab" / 3D-experiments section was built**: most of the 17 candidate
+3D projects turned out to be downloaded tutorial/template repositories with explicit
+third-party authorship (a real design studio, named GitHub authors, a published
+open-source demo with its own license) rather than the user's own work — the user
+confirmed skipping this section rather than republishing others' credited work under
+EŞİK's brand (see ADR-013). A plaintext admin credential found next to the grohe-stok
+project (in a local `.txt` file, never committed) was reported to the user with a
+rotation recommendation and was not reproduced anywhere.
+**Rollback:** `git revert` back to the REV-003 commits; snapshot:
+`docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md`.
+
 ### 2026-09-19 — REV-003: Geist typography, homepage/inner page visual architecture, portfolio authenticity, hero image quality
 **Reason:** `__REVISION__ESIK_003_VISUAL_TYPOGRAPHY/` paketi — production audit, sitenin
 "iyi yazılmış bir landing-page template'i" hissi verdiğini, editorial serif başlık
