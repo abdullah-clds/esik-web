@@ -1,36 +1,28 @@
-import Image from "next/image";
 import Link from "next/link";
+import ProjectFrame from "@/components/sections/ProjectFrame";
 import { hasCaseStudy, type WorkItem } from "@/lib/data/work";
 
-export default function WorkCard({
-  item,
-  large = false,
-}: {
-  item: WorkItem;
-  large?: boolean;
-}) {
+export default function WorkCard({ item }: { item: WorkItem }) {
   const clickable = hasCaseStudy(item);
 
   const body = (
     <>
-      <div
-        className={`group relative ${
-          large ? "aspect-[16/9]" : "aspect-[4/3]"
-        } overflow-hidden bg-anthracite`}
-      >
+      <div className="transition-transform duration-300 group-hover:scale-[1.02]">
         {item.image ? (
-          <Image
+          <ProjectFrame
             src={item.image}
             alt={item.title}
-            fill
-            sizes={large ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 100vw"}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+            mode={item.mediaMode}
+            theme={item.mediaTheme}
+            sizes="(min-width: 768px) 50vw, 100vw"
           />
         ) : (
-          <div className="flex h-full flex-col justify-between p-6">
-            <span className="label text-bronze/80">{item.statusLabel}</span>
-            <span className="text-h3 text-ivory/15">{item.category}</span>
-          </div>
+          <ProjectFrame theme="dark">
+            <div className="flex h-full flex-col justify-between p-6">
+              <span className="label text-bronze/80">{item.statusLabel}</span>
+              <span className="text-h3 text-ivory/15">{item.category}</span>
+            </div>
+          </ProjectFrame>
         )}
       </div>
       <div className="mt-4 flex flex-col gap-2 border-t border-ink/10 pt-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
@@ -38,7 +30,7 @@ export default function WorkCard({
           {item.title}
         </h3>
         <span className="label text-anthracite/60 sm:shrink-0">
-          {item.year} · {item.statusLabel}
+          {item.category} · {item.year} · {item.statusLabel}
         </span>
       </div>
       <span

@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
 import LiveEmbed from "@/components/sections/LiveEmbed";
+import ProjectFrame from "@/components/sections/ProjectFrame";
 import type { WorkItem } from "@/lib/data/work";
 
 export default function CaseStudy({ item }: { item: WorkItem }) {
@@ -57,6 +57,7 @@ export default function CaseStudy({ item }: { item: WorkItem }) {
           <h1 className="text-page-title mt-6 max-w-4xl text-ink">{item.title}</h1>
           <p className="label mt-4 text-anthracite/50">
             {item.category} · {item.statusLabel}
+            {item.requiresLogin ? " · Giriş gerektirir" : ""}
           </p>
 
           <div className="mt-16 grid gap-12 md:grid-cols-12 md:gap-10">
@@ -90,8 +91,8 @@ export default function CaseStudy({ item }: { item: WorkItem }) {
                 </>
               )}
 
-              <div className="mt-10 flex flex-wrap gap-4">
-                {item.liveUrl && (
+              {item.liveUrl && (
+                <div className="mt-10">
                   <a
                     href={item.liveUrl}
                     target="_blank"
@@ -101,35 +102,22 @@ export default function CaseStudy({ item }: { item: WorkItem }) {
                     Canlı Uygulamayı Aç
                     <span aria-hidden="true">↗</span>
                   </a>
-                )}
-                {item.repoUrl && (
-                  <a
-                    href={item.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ui-label inline-flex items-center gap-2 border border-ink/20 px-6 py-3 text-anthracite/70 transition-colors hover:border-ink hover:text-ink"
-                  >
-                    Kaynak Kod
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
             <div className="md:col-span-7">
               <Reveal>
                 {item.liveUrl && item.embedMode === "iframe" ? (
-                  <LiveEmbed url={item.liveUrl} title={item.title} />
+                  <LiveEmbed url={item.liveUrl} title={item.title} shape={item.embedShape} />
                 ) : item.image ? (
-                  <div className="relative aspect-[16/10] overflow-hidden bg-anthracite">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="(min-width: 768px) 58vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
+                  <ProjectFrame
+                    src={item.image}
+                    alt={item.title}
+                    mode={item.mediaMode}
+                    theme={item.mediaTheme}
+                    priority
+                  />
                 ) : null}
               </Reveal>
 
@@ -137,15 +125,12 @@ export default function CaseStudy({ item }: { item: WorkItem }) {
                 <div className="mt-6 flex flex-col gap-6">
                   {item.gallery.map((shot, i) => (
                     <Reveal key={shot.src} delay={i * 80}>
-                      <div className="relative aspect-[16/10] overflow-hidden bg-anthracite">
-                        <Image
-                          src={shot.src}
-                          alt={shot.alt}
-                          fill
-                          sizes="(min-width: 768px) 58vw, 100vw"
-                          className="object-cover object-top"
-                        />
-                      </div>
+                      <ProjectFrame
+                        src={shot.src}
+                        alt={shot.alt}
+                        mode={shot.mediaMode ?? item.mediaMode}
+                        theme={item.mediaTheme}
+                      />
                     </Reveal>
                   ))}
                 </div>

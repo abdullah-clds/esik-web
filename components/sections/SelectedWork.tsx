@@ -24,7 +24,7 @@ export default function SelectedWork() {
         <div className="mt-20 grid gap-16 md:grid-cols-12 md:gap-8">
           {primary && (
             <Reveal className="md:col-span-8">
-              <WorkCard item={primary} large />
+              <WorkCard item={primary} />
             </Reveal>
           )}
           <div className="flex flex-col gap-16 md:col-span-4 md:col-start-9">

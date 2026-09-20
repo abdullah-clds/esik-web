@@ -3,27 +3,40 @@
  * every entry must be a verified, real project or an honestly labelled
  * placeholder. Never invent a client relationship, metric, or testimonial.
  * `image`/`gallery` are omitted for anything without a real, verified visual —
- * those render as typographic placeholder cards instead. `repoUrl` is only
- * ever set for a repository that is actually public.
+ * those render as typographic placeholder cards instead.
+ *
+ * `repoUrl` (REV-006, ADR-021): kept only as an internal/maintenance reference —
+ * it is NEVER rendered as a public "Kaynak Kod" CTA. Repos are not deleted, just
+ * not exposed on the public site.
  */
 export type WorkStatus = "live" | "in-development" | "concept" | "archived";
 export type WorkOwnership = "internal" | "client" | "owned" | "academic";
+
+/**
+ * mediaMode (REV-006, docs/DECISIONS.md ADR-020): decides object-fit inside
+ * ProjectFrame. "app-contain"/"mobile-device" = real application UI, never
+ * cropped (object-fit: contain, top-aligned). "photo-cover" = genuine
+ * photography, safe to crop (object-fit: cover). "live" = no static image is
+ * shown here at all, a live embed/CTA takes over (see EmbedMode).
+ */
+export type MediaMode = "app-contain" | "photo-cover" | "mobile-device" | "live";
 
 export type GalleryImage = {
   src: string;
   alt: string;
   kind?: "desktop" | "mobile" | "detail";
+  mediaMode?: MediaMode;
 };
 
 /**
- * embedMode (REV-005, docs/DECISIONS.md ADR-016): only meaningful when `liveUrl` is
- * set. "iframe" means the live URL was actually tested (curl -I) and does not send
- * X-Frame-Options/CSP frame-ancestors that block embedding — the case study renders
- * a lazy, click-to-load embedded preview. "external" means embedding is blocked
- * (tested and confirmed) or untested/not yet deployed — the case study shows a
- * prominent "Canlı Uygulamayı Aç" CTA instead. Never assumed without a header check.
+ * embedMode (REV-005/006, docs/DECISIONS.md ADR-016): only meaningful when
+ * `liveUrl` is set. "iframe" means the live URL was actually tested (curl -I)
+ * and does not send X-Frame-Options/CSP frame-ancestors that block embedding —
+ * the case study renders a lazy, click-to-load embedded preview. "external"
+ * means embedding is blocked (tested and confirmed). "none" means no live
+ * capability exists yet (no liveUrl). Never assumed without a header check.
  */
-export type EmbedMode = "iframe" | "external";
+export type EmbedMode = "iframe" | "external" | "none";
 
 export type WorkItem = {
   slug: string;
@@ -39,9 +52,17 @@ export type WorkItem = {
   approach?: string;
   stack?: string[];
   image?: string;
+  mediaMode?: MediaMode;
+  mediaTheme?: "dark" | "light";
   gallery?: GalleryImage[];
   liveUrl?: string;
   embedMode?: EmbedMode;
+  /** True when the live app's real functionality sits behind a login (shown as
+   * small "Giriş gerektirir" metadata rather than pretending it's an open demo). */
+  requiresLogin?: boolean;
+  /** "mobile" renders the live embed in a phone-shaped frame (customer-facing
+   * mobile products); "wide" (default) uses the standard 16:10 frame. */
+  embedShape?: "wide" | "mobile";
   repoUrl?: string;
 };
 
@@ -71,11 +92,14 @@ export const work: WorkItem[] = [
       "sistemin parçası. Veritabanı Postgres (Neon) üzerinde, Prisma ile yönetiliyor.",
     stack: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL (Neon)", "Auth.js", "Vercel"],
     image: "/projects/grohe-stok/cover.webp",
+    mediaMode: "app-contain",
+    mediaTheme: "dark",
     gallery: [
       { src: "/projects/grohe-stok/desktop-01.webp", alt: "Grohe Stok giriş ekranı", kind: "desktop" },
     ],
     liveUrl: "https://grohe-stok.vercel.app",
     embedMode: "external",
+    requiresLogin: true,
   },
   {
     slug: "qr-menu",
@@ -103,13 +127,17 @@ export const work: WorkItem[] = [
       "backend yerine bilinçli olarak demo veri modunda sunuluyor.",
     stack: ["React 19", "Vite", "Tailwind CSS v4", "PHP 8.2", "MySQL / MariaDB"],
     image: "/projects/qr-menu/cover.webp",
+    mediaMode: "app-contain",
+    mediaTheme: "light",
     gallery: [
-      { src: "/projects/qr-menu/desktop-01.webp", alt: "QR menü kategori ekranı", kind: "desktop" },
       { src: "/projects/qr-menu/desktop-02.webp", alt: "QR menü ürün listesi", kind: "detail" },
       { src: "/projects/qr-menu/detail-01.webp", alt: "Yönetim paneli giriş ekranı", kind: "detail" },
     ],
     liveUrl: "https://abdullah-clds.github.io/qr-menu/",
     embedMode: "iframe",
+    embedShape: "mobile",
+    // Public GitHub repo — kept for internal/maintenance reference only.
+    // REV-006 (ADR-021): never rendered as a public "Kaynak Kod" CTA.
     repoUrl: "https://github.com/abdullah-clds/qr-menu",
   },
   {
@@ -138,14 +166,14 @@ export const work: WorkItem[] = [
       "SQLite üzerinde saklanması (yalnızca uygulama içi tercih/not verisi — " +
       "yüklenen veri kalıcı olarak saklanmıyor).",
     stack: ["R", "Shiny", "ggplot2", "plotly", "DT", "shinyjs", "SQLite"],
-    image: "/projects/ybs-veri/cover.webp",
+    // Cover uses the histogram/summary-statistics view rather than the mostly-empty
+    // upload screen — a more legible, informative "curated cover" per REV-006 (the
+    // full 8-step dashboard becomes illegible when shrunk into a small card).
+    image: "/projects/ybs-veri/desktop-02.webp",
+    mediaMode: "app-contain",
+    mediaTheme: "light",
     gallery: [
       { src: "/projects/ybs-veri/desktop-01.webp", alt: "Veri yükleme ekranı", kind: "desktop" },
-      {
-        src: "/projects/ybs-veri/desktop-02.webp",
-        alt: "Demo data ile üretilen histogram ve özet istatistikler",
-        kind: "detail",
-      },
     ],
   },
   {
@@ -164,6 +192,15 @@ export const work: WorkItem[] = [
       "sinematik hero ve section'a özgü görsel mimari (kart grid yerine sticky " +
       "chapter'lar, image-first iş kartları, typographic philosophy grid'i).",
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "GSAP", "Lenis"],
-    image: "/images/esik-banner-1920x640.jpg",
+    // REV-006: replaced the pre-Geist serif banner asset with real captures of the
+    // current, live Geist-based site (hero, capabilities chapter, /isler) — the old
+    // asset no longer matched the site's own typography.
+    image: "/projects/esik/cover.webp",
+    mediaMode: "app-contain",
+    mediaTheme: "dark",
+    gallery: [
+      { src: "/projects/esik/desktop-02.webp", alt: "EŞİK — Capabilities bölümü", kind: "desktop" },
+      { src: "/projects/esik/desktop-03.webp", alt: "EŞİK — İşler sayfası", kind: "desktop" },
+    ],
   },
 ];

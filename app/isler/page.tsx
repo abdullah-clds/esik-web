@@ -28,14 +28,14 @@ export default function IslerPage() {
             <p className="text-lead mt-6 max-w-xl text-anthracite/70">
               Bir projeyi değerlendirirken yalnızca nasıl göründüğüne değil; hangi
               problemi çözdüğüne, hangi kısıtlarla üretildiğine ve sonunda nasıl bir
-              sistem oluşturduğuna bakıyoruz. Her kartın kendi sayfasında gerçek
-              işlevi, canlı halini ve varsa kaynak kodunu bulabilirsiniz.
+              sistem oluşturduğuna bakıyoruz. Her projede gerçek işlevi, teknik
+              yaklaşımı ve canlı deneyimi inceleyebilirsiniz.
             </p>
 
             <div className="mt-20 grid gap-16 md:grid-cols-12 md:gap-10">
               {primary && (
                 <Reveal className="md:col-span-8">
-                  <WorkCard item={primary} large />
+                  <WorkCard item={primary} />
                 </Reveal>
               )}
               <div className="flex flex-col gap-16 md:col-span-4 md:col-start-9">

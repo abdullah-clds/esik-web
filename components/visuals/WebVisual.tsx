@@ -9,7 +9,7 @@ export default function WebVisual() {
         <span className="h-2 w-2 rounded-full bg-stone/30" />
         <span className="h-2 w-2 rounded-full bg-stone/30" />
         <div className="label ml-3 flex-1 truncate border border-stone/15 px-3 py-1 text-stone/40">
-          eşik.com/dijital-sistem
+          EŞİK / WEB / 01
         </div>
       </div>
 

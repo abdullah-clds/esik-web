@@ -2,22 +2,33 @@
 
 import { useState } from "react";
 
-export default function LiveEmbed({ url, title, dark = false }: { url: string; title: string; dark?: boolean }) {
+export default function LiveEmbed({
+  url,
+  title,
+  dark = false,
+  shape = "wide",
+}: {
+  url: string;
+  title: string;
+  dark?: boolean;
+  shape?: "wide" | "mobile";
+}) {
   const [loaded, setLoaded] = useState(false);
   const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  const frameClass = shape === "mobile" ? "mx-auto aspect-[9/19.5] w-full max-w-[390px]" : "aspect-[16/10] w-full";
 
   if (!loaded) {
     return (
       <button
         type="button"
         onClick={() => setLoaded(true)}
-        className={`group flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 border transition-colors ${
+        className={`group flex flex-col items-center justify-center gap-3 border transition-colors ${frameClass} ${
           dark
             ? "border-ivory/15 bg-anthracite text-ivory hover:border-bronze"
             : "border-ink/10 bg-anthracite text-ivory hover:border-bronze"
         }`}
       >
-        <span className="ui-label">Canlı önizlemeyi yükle</span>
+        <span className="ui-label">Canlı Önizlemeyi Başlat</span>
         <span className="label text-stone/50">{host}</span>
       </button>
     );
@@ -25,7 +36,7 @@ export default function LiveEmbed({ url, title, dark = false }: { url: string; t
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/10 bg-anthracite">
+      <div className={`relative overflow-hidden border border-ink/10 bg-anthracite ${frameClass}`}>
         <iframe
           src={url}
           title={title}
