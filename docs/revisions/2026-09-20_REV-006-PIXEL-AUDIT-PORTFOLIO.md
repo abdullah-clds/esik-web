@@ -147,3 +147,11 @@ custom domain; production still serves from `esikcom-website-templates.vercel.ap
 ## Rollback
 `git revert` back to the REV-005 commits; snapshot:
 `docs/history/2026-09-20_1459__before-rev-006-pixel-audit-portfolio__73f3b8c.md`.
+
+## Cleanup
+`__REVISION__ESIK_006_PIXEL_AUDIT_PORTFOLIO/` removed from the working tree now that
+this revision is fully applied, QA'd, deployed, and visually verified on production.
+It was never git-tracked. A new, unrelated incoming brief,
+`__REVISION__ESIK_007_WORKS_LAB_ART_DIRECTION/`, appeared in the working tree during
+this session — left untouched (not started, not deleted) pending explicit user
+direction to begin it.
