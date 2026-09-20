@@ -114,6 +114,13 @@ Of the 17 excluded, 6 have a verified original live demo referenced from `/lab`.
   snapshot referenced; `git revert` back to the REV-004 commits (only with user
   approval).
 
+## Temp folder cleanup
+`__REVISION__ESIK_005_LIVE_PORTFOLIO_FIX/` removed after production was visually
+verified (Chrome, cache-busted, both `curl` and real browser navigation — see
+"Deployment" above) to actually show the revision. It was never git-tracked, so no
+separate revert commit is needed for its removal; this note plus the
+`chore: remove applied rev-005 package` commit is the record.
+
 ## Remaining TODO
 - YBS Veri Analiz still needs the user's own shinyapps.io/Posit deploy; once live,
   re-test its actual `embedMode` against the real deployment (do not assume it
