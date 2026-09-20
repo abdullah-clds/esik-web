@@ -55,7 +55,7 @@ export const serviceDetails: ServiceDetail[] = [
   },
   {
     slug: "icerik",
-    kicker: "İçerik & Sosyal",
+    kicker: "Dijital Üretim",
     title: "Görünür olmak kolay. Hatırlanmak sistem ister.",
     intro:
       "Markaların sosyal medyada en büyük problemi genellikle içerik üretememek değil; neden ürettiğini, ne söyleyeceğini ve neyi ölçmesi gerektiğini netleştirememektir. Biz önce sistemi kurarız. Sonra içerik o sistemin içinde üretilir.",

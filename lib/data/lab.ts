@@ -21,6 +21,10 @@ export type LabExperiment = {
   origin: string;
   referenceUrl?: string;
   exclusionReason: string;
+  /** Set only when the original repo carries a genuinely permissive license
+   * (MIT/ISC with a named holder) — still not deployed by EŞİK this revision,
+   * see docs/project-inventory/REV-006_3D_AUTHORSHIP_AUDIT.md backlog note. */
+  licenseNote?: string;
 };
 
 export const labExperiments: LabExperiment[] = [
@@ -41,6 +45,7 @@ export const labExperiments: LabExperiment[] = [
     origin: "keaukraine (kendi lisanslı, yayınlanmış deposu)",
     referenceUrl: "https://keaukraine.github.io/webgl-buddha/index.html",
     exclusionReason: "Üçüncü tarafın kendi LICENSE'lı, kendi GitHub Pages'i olan yayınlanmış deposu.",
+    licenseNote: "MIT-benzeri lisans (Oleksandr & Dmytro Popov)",
   },
   {
     slug: "gentlerain",
@@ -124,6 +129,7 @@ export const labExperiments: LabExperiment[] = [
     stack: "Next.js",
     origin: "rodrigogama (github.com/rodrigogama)",
     exclusionReason: "İsimli üçüncü taraf deposu (yıldız/fork/issue rozetleriyle).",
+    licenseNote: "MIT lisans (Rodrigo Gama Baptista)",
   },
   {
     slug: "creative-agency",
@@ -149,5 +155,6 @@ export const labExperiments: LabExperiment[] = [
     origin: "Karo Studio (gerçek dijital ajans, karo.studio)",
     referenceUrl: "https://karo.studio/lab/organic-sphere/",
     exclusionReason: "Gerçek bir ajansın kendi markalı işi.",
+    licenseNote: "package.json: ISC lisans",
   },
 ];

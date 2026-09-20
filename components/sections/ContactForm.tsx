@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-const topics = ["Web", "Veri", "İçerik & Sosyal", "Birden fazlası", "Emin değilim"];
+const topics = ["Web", "Veri", "Dijital Üretim", "Birden fazlası", "Emin değilim"];
 
 const fieldClass =
   "w-full border-b border-ink/20 bg-transparent py-3 text-ink placeholder:text-anthracite/40 focus:border-bronze focus:outline-none";

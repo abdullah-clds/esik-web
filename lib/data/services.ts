@@ -29,10 +29,10 @@ export const services: Service[] = [
   {
     index: "03",
     slug: "icerik",
-    title: "İçerik & Sosyal",
+    title: "Dijital Üretim",
     headline: "Daha fazla içerik değil. Daha net bir sistem.",
     description:
       "Instagram ve TikTok başta olmak üzere sosyal kanallar için markanın dilini, içerik sistemini ve üretim düzenini kuruyoruz. Amaç yalnızca paylaşım yapmak değil; hatırlanmak, anlaşılmak ve ölçülebilir biçimde ilerlemek.",
-    cta: "İçerik yaklaşımını incele",
+    cta: "Dijital üretim yaklaşımını incele",
   },
 ];

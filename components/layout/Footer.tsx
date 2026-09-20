@@ -7,10 +7,13 @@ const menu = [
   { href: "/iletisim", label: "İletişim" },
 ];
 
+// REV-006 (ADR-023): no verified social media URLs exist yet — icons render as
+// inert (no href/no navigation) rather than fake `href="#"` links to nowhere.
+// Add a real `href` here the moment an account actually exists.
 const social = [
   {
     label: "Instagram",
-    href: "#",
+    href: undefined as string | undefined,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.5" />
@@ -21,7 +24,7 @@ const social = [
   },
   {
     label: "TikTok",
-    href: "#",
+    href: undefined as string | undefined,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -36,7 +39,7 @@ const social = [
   },
   {
     label: "LinkedIn",
-    href: "#",
+    href: undefined as string | undefined,
     icon: (
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="1.5" />
@@ -90,16 +93,26 @@ export default function Footer() {
           <p className="label text-stone/50">Web · Veri · Dijital Üretim</p>
 
           <div className="flex gap-5">
-            {social.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-label={item.label}
-                className="text-stone/70 transition-colors hover:text-bronze [&_svg]:h-5 [&_svg]:w-5"
-              >
-                {item.icon}
-              </a>
-            ))}
+            {social.map((item) =>
+              item.href ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  className="text-stone/70 transition-colors hover:text-bronze [&_svg]:h-5 [&_svg]:w-5"
+                >
+                  {item.icon}
+                </a>
+              ) : (
+                <span
+                  key={item.label}
+                  aria-label={`${item.label} (yakında)`}
+                  className="text-stone/30 [&_svg]:h-5 [&_svg]:w-5"
+                >
+                  {item.icon}
+                </span>
+              )
+            )}
           </div>
 
           <div className="flex flex-wrap gap-x-6 gap-y-2">
