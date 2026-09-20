@@ -248,6 +248,22 @@ sahte rating/review şeması yok.
   barındırılmıyor (ADR-017, ADR-013'ü genişletiyor). Path/repo/embeddability yeniden
   doğrulandı (ADR-019); YBS'nin Shiny mimarisi ve local-only durumu teyit edildi
   (ADR-018).
+- **REV-006**: Pixel-level production audit → 3 P0 hata bulundu ve düzeltildi: (1)
+  paylaşılan `ProjectFrame` bileşeni (ADR-020) ile QR Menü/YBS/Grohe ekran görüntüleri
+  artık kırpılmıyor/okunaksızlaşmıyor (`mediaMode: "app-contain"` → `object-contain
+  object-top`); (2) QR Menü'nün herkese açık "Kaynak Kod" CTA'sı kaldırıldı, `/isler`
+  genel metni "canlı deneyimi ve teknik yaklaşımı inceleyebilirsiniz" olarak
+  güncellendi (ADR-021); (3) `WebVisual.tsx`'teki sahte `eşik.com/dijital-sistem`
+  pseudo-URL'i `EŞİK / WEB / 01` ile değiştirildi. `/lab` poster-card grid'e yeniden
+  tasarlandı (ADR-022); 17 3D projenin tamamı LICENSE dosyası seviyesinde yeniden
+  denetlendi — sonuç değişmedi (0 ORIGINAL/SUBSTANTIAL_REBUILD) ama 3 girişe
+  `licenseNote` eklendi (ADR-024). Footer'daki sahte `href="#"` sosyal linkler inert
+  ikonlara çevrildi (ADR-023). Servis terminolojisi "İçerik & Sosyal" yerine tutarlı
+  şekilde "Dijital Üretim" kullanacak biçimde düzeltildi (`services.ts`,
+  `service-detail.ts`, `ContactForm.tsx`). QR Menü'nün canlı önizlemesi mobil-öncelikli
+  ürün olduğu için 9:19.5 telefon oranında (`embedShape: "mobile"`) render ediliyor.
+  `merhaba@esik.com`'un kullanıcı tarafından gerçekten kontrol edildiği doğrulandı
+  (checkpoint soruyla) — değişiklik gerekmedi.
 
 ## In progress
 - YBS Veri Analiz'in shinyapps.io/Posit hesabıyla canlıya alınması — kullanıcı kendi
@@ -259,7 +275,9 @@ sahte rating/review şeması yok.
 - EŞİK Lab / 3D deneyler: yalnızca kullanıcının kendi ürettiğini doğruladığı veya
   önemli ölçüde değiştirdiği bir iş bulunursa yeniden değerlendirilebilir (ADR-013)
 - `/iletisim` formu için gerçek bir backend/e-posta servisi (şu an yalnızca mailto:)
-- Sosyal medya linkleri (Instagram/TikTok/LinkedIn) placeholder `#` — gerçek URL'ler eklenmeli
+- Sosyal medya linkleri (Instagram/TikTok/LinkedIn): gerçek hesap açıldığında
+  `components/layout/Footer.tsx`'teki ilgili `href: undefined` değeri gerçek URL ile
+  değiştirilmeli (REV-006, ADR-023 — şu an sahte `#` yerine inert/tıklanamaz ikon)
 - Gizlilik/Çerezler/KVKK sayfaları (footer'da yalnızca metin olarak duruyor, içerik yok)
 - Çoklu dil mimarisi (EN) için içerik ayrıştırma
 - Production URL üzerinde gerçek cihaz/Lighthouse ile hero quality (90 vs 95) ve LCP
@@ -269,7 +287,15 @@ sahte rating/review şeması yok.
 
 ## Known issues
 - Site domaini/URL'si placeholder olarak `https://esik.com` kullanıldı; gerçek domain
-  belirlenince `siteUrl` sabitleri (`layout.tsx`, `sitemap.ts`, `robots.ts`) güncellenmeli
+  belirlenince `siteUrl` sabitleri (`layout.tsx`, `sitemap.ts`, `robots.ts`) güncellenmeli.
+  **(REV-006 güncelleme)**: kullanıcı `esik.com`'u gerçekten kontrol ettiğini teyit etti
+  (`merhaba@esik.com` bu yüzden korundu) — ama domain henüz Vercel'de custom domain
+  olarak bağlanmadı, production hâlâ `esikcom-website-templates.vercel.app` üzerinde.
+- **(REV-006)** `public/projects/esik/desktop-02.webp` ekran görüntüsü, `WebVisual.tsx`
+  düzeltmesinden (sahte `eşik.com/dijital-sistem` pseudo-URL → `EŞİK / WEB / 01`) ÖNCE
+  production'dan alındı; görselin içine eski metin gömülü kaldı. Fonksiyonel bir hata
+  değil (canlı sayfa doğru metni gösteriyor), yalnızca statik case-study galerisindeki
+  bir görsel tutarsızlığı — ileride yeniden çekilebilir.
 - `/esik` sayfası title metadata'sı "EŞİK" olduğu için tarayıcı sekmesinde "EŞİK — EŞİK"
   görünüyor (template `%s — EŞİK` ile birleşiyor) — REV-003 kapsamında değil, ileride
   düzeltilebilir
@@ -299,6 +325,10 @@ sahte rating/review şeması yok.
   destekleyici medya), ADR-016 (iframe vs external embed politikası), ADR-017 (3D Lab
   tam reconciliation, hâlâ yeniden barındırma yok), ADR-018 (R deploy kararı teyidi),
   ADR-019 (tam discovery reconciliation metodolojisi) — REV-005 kapsamında eklendi.
+- ADR-020 (EŞİK Project Frame — mediaMode'a göre contain/cover), ADR-021 ("Kaynak Kod"
+  CTA'sının kaldırılması), ADR-022 (/lab poster-card görsel yeniden tasarımı), ADR-023
+  (sahte `href="#"` sosyal linklerin kaldırılması), ADR-024 (3D authorship yeniden
+  denetimi — LICENSE-seviyesi sınıflandırma) — REV-006 kapsamında eklendi.
 
 ## Change rationale
 | Date | Change | Why |
@@ -309,6 +339,7 @@ sahte rating/review şeması yok.
 | 2026-09-19 | REV-003: Geist tipografi, homepage/inner page görsel mimarisi, portfolio authenticity, hero image quality | `__REVISION__ESIK_003_VISUAL_TYPOGRAPHY/` paketi uygulandı — site "template hissi"nden çıkarılıp dijital ajans deneyimine taşındı |
 | 2026-09-20 | REV-004: Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz), portfolio data modeli evrimi, EŞİK Lab bilinçli olarak yapılmadı | Kullanıcının REV-004 talimatı — masaüstündeki gerçek işleri EŞİK sitesine gerçek case study olarak eklemek; discovery sırasında üçüncü taraf atıflı kod bulununca kullanıcıyla onaylanarak /lab kapsam dışı bırakıldı |
 | 2026-09-20 | REV-005: `/isler/[slug]` dedicated case study route'ları, `embedMode` iframe/external politikası, `/lab` reconciliation sayfası | Kullanıcı REV-004'ün screenshot-öncelikli sunumunu reddetti; düzeltme mimari (URL yapısı + canlı embed/CTA), kozmetik değil |
+| 2026-09-20 | REV-006: `ProjectFrame` (contain/cover mediaMode sistemi), "Kaynak Kod" CTA'sının kaldırılması, `/lab` poster-card yeniden tasarımı, LICENSE-seviyesi 3D authorship yeniden denetimi, sahte sosyal link/pseudo-URL temizliği, "Dijital Üretim" terminoloji tutarlılığı | Pixel-level audit — production'da kırpılmış/okunaksız proje görselleri, herkese açık kaynak kod linki ve sahte `href="#"` linkleri bulundu; düzeltme kozmetik değil, veri modeli + paylaşılan bileşen seviyesinde |
 
 ## Rollback notes
 - v1 öncesi durum: yalnızca `docs/`, `logos/`, `web/`, `README.md`, PDF içeren commit `869007a`
@@ -321,6 +352,10 @@ sahte rating/review şeması yok.
 - REV-004 hâli (gerçek proje case study'leri): commit `a181991`
 - REV-005 öncesi snapshot: `docs/history/2026-09-20_1259__before-rev-005-live-portfolio-fix__eeab791.md`
 - REV-005 hâli (`/isler/[slug]`, `/lab`, embedMode politikası): commit `99c8f9f`
+- REV-006 öncesi snapshot: `docs/history/2026-09-20_1459__before-rev-006-pixel-audit-portfolio__73f3b8c.md`
+- REV-006 hâli (ProjectFrame, "Kaynak Kod" CTA kaldırma, /lab yeniden tasarım, 3D
+  authorship yeniden denetimi): commit `<REV-006-DOCS-SHA>` — bkz. `docs/DEPLOYMENT.md`
+  Revision history tablosu (deploy sonrası bu satır güncellenir)
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment

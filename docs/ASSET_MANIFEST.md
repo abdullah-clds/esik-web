@@ -39,9 +39,11 @@
   Dosya arşiv olarak `public/brand/`'de duruyor, hiçbir sayfa artık referans etmiyor.
 
 ## public/images/ (REV-003 — portfolio authenticity sonrası kullanım)
-- **esik-banner-1920x640.jpg** — `lib/data/work.ts`'teki tek gerçek/doğrulanmış iş
-  kaydının ("EŞİK — Kurumsal Marka & Web", `status: "internal"`) kapak görseli. Bu,
-  EŞİK'in kendi kurumsal asseti olduğu için "Internal" olarak dürüstçe kullanılıyor.
+- **esik-banner-1920x640.jpg** — REV-006'ya kadar `lib/data/work.ts`'teki
+  `esik-kurumsal` kaydının kapak görseliydi. REV-006'da `public/projects/esik/`
+  altındaki güncel, gerçek production ekran görüntüleriyle DEĞİŞTİRİLDİ (bkz. o bölüm)
+  çünkü bu dosya artık siteyi yansıtmıyordu (serif tipografi dönemine ait eski bir
+  banner). Dosya diskte arşiv olarak duruyor, hiçbir bileşen artık import etmiyor.
 - **esik-slider-01-1920x1080.jpg**, **esik-slider-02-1920x1080.jpg** — artık hiçbir
   proje kartında kullanılmıyor. Önceden "Kapadokya Eğitim Platformu" ve "Anadolu
   Perakende Kimliği" adlı kurgusal projelerin kapak görseli olarak gösteriliyorlardı;
@@ -74,3 +76,28 @@ Bu görsellerin kullanım şekli REV-005'te değişti: artık her zaman "destekl
 olarak, gerçek canlı embed (QR Menü) veya net bir "Canlı Uygulamayı Aç" CTA'sının
 (Grohe Stok) yanında/altında render ediliyor — hiçbiri tek başına "ürünmüş gibi"
 sunulmuyor (bkz. `docs/DECISIONS.md` ADR-015).
+
+REV-006: `qr-menu/` galerisinden `desktop-01.webp` kaldırıldı (kapak görseliyle birebir
+aynıydı, gereksiz tekrar) — galeri artık yalnızca `desktop-02.webp` (ürün listesi) ve
+`detail-01.webp` (admin girişi) içeriyor. Tüm proje görselleri artık ham `<Image>`
+yerine `components/sections/ProjectFrame.tsx` üzerinden, `WorkItem.mediaMode`'a göre
+`object-contain` (app ekran görüntüleri) veya `object-cover` (gerçek fotoğraflar) ile
+render ediliyor — bkz. `docs/DECISIONS.md` ADR-020.
+
+## public/projects/esik/ (REV-006 — EŞİK'in kendi kurumsal case study'si için yeni
+gerçek ekran görüntüleri)
+`cwebp -q 82` ile üretildi, kaynak: mevcut production sitesinden Chrome üzerinden
+alınan gerçek ekran görüntüleri (kurgusal/stok görsel değil).
+- **cover.webp**, **desktop-01.webp** — anasayfa hero'sunun ekran görüntüsü (ikisi de
+  aynı çekim; `desktop-01.webp` case study galerisinde ayrı bir "hero shot" olarak
+  duruyor).
+- **desktop-02.webp** — homepage'in WEB yetenek bölümü ("EŞİK / WEB / 01" pseudo-label
+  ile). **Not:** bu dosya `WebVisual.tsx`'teki sahte `eşik.com/dijital-sistem`
+  düzeltmesinden ÖNCE çekildi, bu yüzden görselin içinde hâlâ eski metin görünüyor —
+  bkz. `docs/PROJECT_MEMORY.md` Known issues. Fonksiyonel etkisi yok, yalnızca statik
+  görsel içeriği güncel değil.
+- **desktop-03.webp** — `/isler` sayfasının ekran görüntüsü.
+
+Bu üç/dört görsel, `lib/data/work.ts`'teki `esik-kurumsal` kaydının artık eski
+`esik-banner-1920x640.jpg` (serif dönemi asset'i) yerine kullandığı gerçek, güncel
+kapak/galeri görselleri.

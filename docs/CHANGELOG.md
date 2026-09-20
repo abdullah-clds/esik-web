@@ -2,6 +2,49 @@
 
 ## Unreleased
 
+### 2026-09-20 — REV-006: Pixel audit, media-fit fix, source-CTA removal, 3D authorship re-audit
+**Reason:** `__REVISION__ESIK_006_PIXEL_AUDIT_PORTFOLIO` brief — a precision pass (not
+a redesign) following a browser audit of production at seven viewports. Found three
+P0 defects: QR Menü/YBS/Grohe screenshots were cropped or shrunk illegibly by a blind
+`object-fit: cover` rule; QR Menü exposed a public "Kaynak Kod" (source code) button
+linking straight to its GitHub repo; `WebVisual.tsx` displayed a fabricated pseudo-URL
+(`eşik.com/dijital-sistem`). Also found a stale services category label ("İçerik &
+Sosyal") inconsistent with the rest of the copy, and fake `href="#"` social links in
+the footer.
+**Affected files:** `components/sections/ProjectFrame.tsx` (new — shared 16:10 frame,
+`object-contain` for app screenshots / `object-cover` for real photography, chosen via
+`WorkItem.mediaMode`), `components/sections/WorkCard.tsx` (rewritten to use
+`ProjectFrame`, `large` prop removed — hierarchy now comes from grid column width
+only), `components/sections/CaseStudy.tsx` (repo-link CTA removed, `ProjectFrame` for
+primary + gallery media, `requiresLogin` shown in meta line), `components/sections/
+LiveEmbed.tsx` (added `shape: "wide" | "mobile"` — QR Menü's live preview now renders
+at phone proportions), `lib/data/work.ts` (added `MediaMode`/`EmbedMode` shape
+refinements, `mediaMode`/`mediaTheme`/`embedShape`/`requiresLogin` per item, dropped
+duplicate QR gallery shot, swapped `esik-kurumsal`'s stale serif-era banner for four
+new real production screenshots), `components/visuals/WebVisual.tsx` (pseudo-URL →
+`EŞİK / WEB / 01`), `app/isler/page.tsx` (generic copy no longer promises source code),
+`app/lab/page.tsx` (rebuilt as a poster-card grid, same 17-discovered/0-hosted/
+17-excluded/6-referenced honest accounting), `lib/data/lab.ts` (added `licenseNote` to
+3 permissively-licensed entries after a LICENSE-file-level re-audit),
+`lib/data/services.ts`, `lib/data/service-detail.ts`, `components/sections/
+ContactForm.tsx` (all three: "İçerik & Sosyal" → "Dijital Üretim" consistently),
+`components/layout/Footer.tsx` (fake `href="#"` social links → inert icons with no
+navigation until real accounts exist), `docs/project-inventory/
+REV-006_3D_AUTHORSHIP_AUDIT.md` (new), `docs/PROJECT_MEMORY.md`, `docs/DECISIONS.md`
+(ADR-020–024), `docs/ASSET_MANIFEST.md`, `docs/DEPLOYMENT.md`,
+`docs/revisions/2026-09-20_REV-006-PIXEL-AUDIT-PORTFOLIO.md`
+**User impact:** Every real project screenshot (Grohe login, QR Menü categories, YBS
+dashboard) now displays fully and legibly inside its card and case study — nothing is
+cropped or shrunk past readability. No public UI anywhere links to source code. The
+homepage's WEB capability chapter no longer shows a fabricated domain-like string.
+QR Menü's live preview is phone-shaped, matching its actual mobile-first product
+shape. `/lab` is visually consistent with the rest of the site while still declaring
+zero EŞİK-authored 3D work (re-verified at the LICENSE-file level, not just by folder
+name — result unchanged from REV-005: 0 ORIGINAL/SUBSTANTIAL_REBUILD, 13 TUTORIAL_
+CLONE_TEMPLATE, 4 UNKNOWN_LICENSE_ORIGIN). Footer no longer contains dead `#` links.
+**Rollback:** `git revert` back to the REV-005 commits; snapshot:
+`docs/history/2026-09-20_1459__before-rev-006-pixel-audit-portfolio__73f3b8c.md`.
+
 ### 2026-09-20 — REV-005: Live-product-first portfolio architecture
 **Reason:** `__REVISION__ESIK_005_LIVE_PORTFOLIO_FIX` brief — user rejected REV-004's
 result as "screenshot-only, not professionally useful." A deployment diagnosis

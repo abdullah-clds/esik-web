@@ -479,3 +479,130 @@
 - **Consequences:** `docs/project-inventory/REV-005_PROJECT_INVENTORY.md`,
   REV-004'ün envanterini geçersiz kılmıyor, üzerine inşa ediyor (path reconciliation,
   embeddability test sonuçları, tam 17 proje reconciliation tablosu).
+
+## ADR-020 — EŞİK Project Frame: mediaMode'a göre contain vs cover (REV-006)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** Production'da REV-006 audit'i üç somut kırpma hatası buldu: QR Menü'nün
+  4:3 kart kapağı "Örnek Restoran" başlığını kesiyordu, YBS'nin dashboard ekran
+  görüntüsü kart içinde küçülünce okunaksız hale geliyordu, case study galerisindeki
+  görüntüler `object-cover` ile kenar çubuklarını kırpıyordu. Kök neden: tüm proje
+  görselleri tek bir `object-fit: cover` varsayımıyla render ediliyordu — gerçek
+  uygulama ekran görüntüleri (dikdörtgen UI, okunması gereken metin) ile gerçek
+  fotoğraflar (serbestçe kırpılabilir) aynı kurala tabi tutuluyordu.
+- **Decision:** Paylaşılan bir `ProjectFrame` bileşeni (`components/sections/
+  ProjectFrame.tsx`) oluşturuldu: sabit 16:10 çerçeve, içeride 12–20px iç boşluk,
+  `WorkItem.mediaMode` alanına göre `object-contain object-top` (app ekran görüntüleri
+  — "app-contain", "mobile-device") veya `object-cover object-center` (gerçek
+  fotoğraflar — "photo-cover") seçiyor. `WorkCard` ve `CaseStudy` artık ham
+  `<Image>`/`aspect-[16/10]` yerine bu tek bileşeni kullanıyor; `WorkCard`'daki eski
+  `large` prop'u (görsel hiyerarşiyi crop davranışıyla karıştıran) tamamen kaldırıldı
+  — hiyerarşi artık yalnızca grid kolon genişliğinden geliyor.
+- **Why:** Kullanıcının REV-006 talimatı açıkça "blind `object-fit: cover`" kullanmamayı
+  ve gerçek app ekran görüntüleri için "contain, top-aligned" kullanmayı zorunlu
+  kılıyordu; amaç, gerçek ürünün UI'ını okunaksız/kırpılmış göstermemek.
+- **Alternatives considered:** Her görsel için manuel crop/yeniden çekim — reddedildi,
+  hem ölçeklenmiyor hem de yeni görsel eklendikçe aynı hata tekrar edecekti; mimari
+  bir çözüm (tek bileşen + veri modelinde `mediaMode` alanı) tercih edildi.
+- **Consequences:** `lib/data/work.ts`'teki her `WorkItem`/`GalleryImage` artık isteğe
+  bağlı bir `mediaMode` taşıyabiliyor; yeni bir proje eklenirken bu alan bilinçli
+  olarak seçilmeli (varsayılan `"app-contain"`). `LiveEmbed`'in mobil-şekilli
+  (`embedShape: "mobile"`, 9:19.5) çerçevesi de aynı "gerçek oranları koru, sahte cihaz
+  çerçevesi ekleme" ilkesini takip ediyor — QR Menü mobil-öncelikli bir ürün olduğu
+  için canlı önizlemesi telefon oranında render ediliyor.
+
+## ADR-021 — Herkese açık "Kaynak Kod" CTA'sının kaldırılması (REV-006)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** Production audit'i, QR Menü case study'sinde herkese açık bir "Kaynak
+  Kod" butonunun `qr-menu` GitHub reposuna doğrudan link verdiğini; `/isler` sayfasının
+  genel açıklama metninin de "...varsa kaynak kodunu bulabilirsiniz" dediğini buldu.
+  Bu, bir dijital ajans vitrini için uygunsuz bir sinyal: ziyaretçiye "kaynağı görün"
+  demek, ürünü/deneyimi değil kodu öne çıkarıyor ve repo'nun kalitesi/güncelliği/
+  yapısı hakkında kontrol edilemeyen bir izlenim yaratıyor.
+- **Decision:** `components/sections/CaseStudy.tsx`'teki `repoUrl` `<a>` butonu
+  tamamen kaldırıldı — case study'de artık yalnızca "Canlı Uygulamayı Aç" CTA'sı var.
+  `lib/data/work.ts`'teki `repoUrl` alanı SİLİNMEDİ (repo referansı dahili/bakım
+  amaçlı olarak veride kalıyor, ADR-021 yorumuyla işaretli) ama hiçbir bileşen artık
+  onu render etmiyor. `app/isler/page.tsx`'teki genel açıklama "...varsa kaynak
+  kodunu bulabilirsiniz" → "...canlı deneyimi ve teknik yaklaşımı inceleyebilirsiniz"
+  olarak değiştirildi.
+- **Why:** Kullanıcının REV-006 P0 kuralı — repo'yu silme (iç dokümantasyonda referans
+  kalabilir), ama public UI'da asla "Kaynak Kod" CTA'sı gösterme.
+- **Alternatives considered:** Repo'yu tamamen private yapmak veya `lib/data/work.ts`'ten
+  `repoUrl` alanını silmek — reddedildi; kullanıcı yalnızca public CTA'nın
+  kaldırılmasını istedi, veri modelinden referansı silmek gereksiz bilgi kaybı olurdu.
+- **Consequences:** `qr-menu`'nün GitHub reposu hâlâ var ve GitHub Pages demo'sunu
+  barındırıyor (silinmedi) — yalnızca EŞİK sitesinde ona giden görünür bir link yok.
+
+## ADR-022 — /lab görsel yeniden tasarımı: poster-card grid (REV-006)
+- **Date:** 2026-09-20
+- **Status:** Accepted — ADR-017'nin (REV-005) reconciliation mantığını korur, yalnızca
+  sunumu günceller
+- **Context:** REV-005'te yapılan `/lab` sayfası düz iki kolonlu bir metin listesiydi;
+  REV-006 pixel audit'i bunu "vitrin değil ama okunması yorucu" olarak değerlendirdi.
+- **Decision:** `app/lab/page.tsx` bir poster-card grid'e (`md:grid-cols-2
+  lg:grid-cols-3`) dönüştürüldü. Her kart, kategoriye göre renklenen bir `aspect-[4/3]`
+  gradient "poster" paneli (kategori etiketi + "Hariç tutuldu" rozeti + proje adı) ve
+  altında bir detay paneli (dışlama gerekçesi, stack, kaynak, varsa lisans notu, varsa
+  "Orijinali gör" linki) içeriyor. İçerik/istatistikler (17 keşfedilen / 0 barındırılan
+  / 17 hariç tutulan / 6 referans verilen) DEĞİŞMEDİ — yalnızca sunum güncellendi.
+- **Why:** Kullanıcının REV-006 talimatı "dürüst döküm" ilkesini korurken sayfanın
+  markanın geri kalanıyla aynı görsel kaliteyi taşımasını istiyordu.
+- **Alternatives considered:** Sayfayı tamamen kaldırmak — reddedildi, dürüstlük
+  ilkesi (ADR-013/ADR-017) hâlâ geçerli ve kullanıcı REV-006'da açıkça "sil" demedi.
+- **Consequences:** Yeni bir 3D authorship denetimi (bkz. ADR-024) bu revizyonda
+  yapıldı ama sonuç DEĞİŞMEDİ (0 ORIGINAL/SUBSTANTIAL_REBUILD) — bu yüzden `/lab`
+  içeriği hâlâ tamamen "hariç tutuldu" statüsünde, yalnızca `licenseNote` alanı
+  3 girişe eklendi (bkz. ADR-024).
+
+## ADR-023 — Sahte `href="#"` sosyal medya linklerinin kaldırılması (REV-006)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** `components/layout/Footer.tsx`'teki Instagram/TikTok/LinkedIn ikonları
+  `href="#"` kullanıyordu — tıklandığında hiçbir yere gitmeyen, kullanıcıyı yanıltan
+  bir link. Kullanıcının hiçbir platformda doğrulanmış/gerçek bir hesabı olduğu teyit
+  edilmedi.
+- **Decision:** `social` dizisindeki her girişin `href` alanı `undefined` yapıldı;
+  render mantığı koşullu hale getirildi — `href` varsa gerçek bir `<a>`, yoksa
+  `aria-label="${label} (yakında)"` ile inert bir `<span>` (tıklanamaz, navigasyon
+  yok, düşük opaklık) render ediliyor.
+- **Why:** "No fake links" ilkesi — `href="#"` teknik olarak bir link gibi görünüyor
+  ama gerçek bir hedefi yok; bu, gerçek bir hesap eklenene kadar dürüst değil.
+- **Alternatives considered:** İkonları tamamen kaldırmak — reddedildi; marka
+  gelecekte gerçek hesaplar açtığında tek satırlık bir `href` eklemesi yeterli olacak
+  şekilde ikonları/yapıyı korumak daha az yeniden iş gerektiriyor.
+- **Consequences:** Gerçek bir Instagram/TikTok/LinkedIn hesabı açıldığında yalnızca
+  `Footer.tsx`'teki ilgili `href: undefined` değeri gerçek URL ile değiştirilmeli.
+
+## ADR-024 — 3D authorship yeniden denetimi: LICENSE-seviyesi sınıflandırma metodolojisi (REV-006)
+- **Date:** 2026-09-20
+- **Status:** Accepted — ADR-013 (REV-004) ve ADR-017'nin (REV-005) sonucunu teyit
+  eder, metodolojiyi sıkılaştırır
+- **Context:** REV-006 kuralları, önceki denetimlerin yalnızca klasör adı/README'ye
+  bakmasının yetersiz olabileceğini, her projenin LICENSE dosyası, git remote'u,
+  `package.json` içeriği ve gerçek kaynak kod satırları seviyesinde incelenmesini ve
+  4 kategoriye (ORIGINAL / SUBSTANTIAL_REBUILD / TUTORIAL_CLONE_TEMPLATE /
+  UNKNOWN_LICENSE_ORIGIN) kesin olarak sınıflandırılmasını istedi.
+- **Decision:** 17 proje tek tek yeniden incelendi (bkz.
+  `docs/project-inventory/REV-006_3D_AUTHORSHIP_AUDIT.md` — tam tablo: klasör, görünen
+  ad, orijinal yazar/kaynak, lisans, git remote, kullanıcı değişikliği, sınıflandırma,
+  public deploy izni, portfolio etiketi, deploy URL, not). Sonuç: 0 ORIGINAL, 0
+  SUBSTANTIAL_REBUILD, 13 TUTORIAL_CLONE_TEMPLATE, 4 UNKNOWN_LICENSE_ORIGIN. 3 proje
+  (webgl-buddha: MIT-benzeri, furrow: MIT/Rodrigo Gama Baptista, threejs-sphere:
+  package.json ISC) gerçekten izin verici lisanslara sahip olduğu tespit edildi ve
+  `lib/data/lab.ts`'e `licenseNote` alanıyla işaretlendi — ancak bunlar hâlâ
+  TUTORIAL_CLONE_TEMPLATE sınıfında (EŞİK'in kendi tasarımı değil), bu yüzden `/lab`'da
+  hâlâ "hariç tutuldu" statüsünde kalıyor; yalnızca gelecekte izin verilebilecek
+  opsiyonel bir "Technical Studies" bölümü için backlog'a not düşüldü, bu revizyonda
+  deploy edilmedi.
+- **Why:** Daha sıkı bir denetim metodolojisi, önceki sonucu tersine çevirmese bile
+  kullanıcıya "bu iddia klasör adına değil, gerçek dosya incelemesine dayanıyor"
+  güvencesini veriyor — authenticity ilkesi (ADR-013) için gereken titizlik seviyesi.
+- **Alternatives considered:** 3 izin verici lisanslı projeyi hemen "Technical Studies"
+  altında deploy etmek — reddedildi; REV-006'nın P0/P1 önceliklendirmesinde bu
+  opsiyonel/düşük öncelikli olarak sınıflandırıldı ve sıfır ORIGINAL/SUBSTANTIAL_REBUILD
+  iş olduğu için portföyün ana anlatısını etkilemiyor.
+- **Consequences:** `/lab` sayfasının istatistikleri (17/0/17/6) değişmedi çünkü
+  sınıflandırma sonucu değişmedi — yalnızca üç girişte ek şeffaflık (`licenseNote`)
+  var.
