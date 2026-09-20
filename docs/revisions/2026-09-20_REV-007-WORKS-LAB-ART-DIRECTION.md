@@ -4,7 +4,7 @@
 - Status: Applied
 - Before snapshot: `docs/history/2026-09-20_2121__before-rev-007-works-lab-art-direction__ec0e9c3.md`
 - Starting SHA: ec0e9c3
-- Ending SHA: `<REV-007-DOCS-SHA>` (filled in after the docs commit — see `docs/DEPLOYMENT.md`)
+- Ending SHA: e067f6f
 - Production URL: `https://esikcom-website-templates.vercel.app/`
 
 ## Requested

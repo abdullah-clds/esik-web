@@ -405,7 +405,7 @@ sahte rating/review şeması yok.
   authorship yeniden denetimi): commit `686f048`
 - REV-007 öncesi snapshot: `docs/history/2026-09-20_2121__before-rev-007-works-lab-art-direction__ec0e9c3.md`
 - REV-007 hâli (/isler ve /lab art direction rebuild, custom cursor, nav'a Lab):
-  commit `<REV-007-DOCS-SHA>` — bu satır docs commit'i yapıldıktan sonra güncellenir
+  commit `e067f6f`
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment
