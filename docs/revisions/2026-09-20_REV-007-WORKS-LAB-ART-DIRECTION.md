@@ -157,8 +157,6 @@ ORIGINAL/SUBSTANTIAL_REBUILD, 13 TUTORIAL_CLONE_TEMPLATE, 4 UNKNOWN_LICENSE_ORIG
 `docs/history/2026-09-20_2121__before-rev-007-works-lab-art-direction__ec0e9c3.md`.
 
 ## Cleanup
-`__REVISION__ESIK_007_WORKS_LAB_ART_DIRECTION/` to be removed from the working tree
-after production acceptance (see final report). A new, unrelated incoming brief may
-appear in the working tree after this revision closes; if so it should be left
-untouched pending explicit user direction, per the pattern established when
-`__REVISION__ESIK_007_WORKS_LAB_ART_DIRECTION/` itself first appeared mid-REV-006.
+`__REVISION__ESIK_007_WORKS_LAB_ART_DIRECTION/` removed from the working tree now
+that this revision is fully applied, QA'd, deployed, and visually verified on
+production. It was never git-tracked.
