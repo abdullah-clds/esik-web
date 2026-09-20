@@ -54,7 +54,7 @@ olarak ayarlı. Detay: `docs/DECISIONS.md` ADR-016.
 | REV-003 | b3b3738 | 2026-09-19 | Geist tipografi + görsel mimari + portfolio authenticity + hero image quality |
 | REV-004 | a181991 | 2026-09-20 | Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz) |
 | REV-005 | 99c8f9f | 2026-09-20 | `/isler/[slug]` dedicated case study route'ları, embedMode iframe/external politikası, `/lab` reconciliation sayfası |
-| REV-006 | `<TBD>` | 2026-09-20 | ProjectFrame (contain/cover mediaMode), "Kaynak Kod" CTA kaldırma, `/lab` poster-card yeniden tasarımı, LICENSE-seviyesi 3D authorship yeniden denetimi, sahte sosyal link/pseudo-URL temizliği |
+| REV-006 | 686f048 | 2026-09-20 | ProjectFrame (contain/cover mediaMode), "Kaynak Kod" CTA kaldırma, `/lab` poster-card yeniden tasarımı, LICENSE-seviyesi 3D authorship yeniden denetimi, sahte sosyal link/pseudo-URL temizliği |
 
 ## Deployment protection
 Preview deployment'lar Vercel Deployment Protection (SSO) ile korunuyor — anonim

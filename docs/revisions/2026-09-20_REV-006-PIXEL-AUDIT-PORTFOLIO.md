@@ -4,7 +4,7 @@
 - Status: Applied
 - Before snapshot: `docs/history/2026-09-20_1459__before-rev-006-pixel-audit-portfolio__73f3b8c.md`
 - Starting SHA: 73f3b8c
-- Ending SHA: `<REV-006-DOCS-SHA>` (filled in after the docs commit — see `docs/DEPLOYMENT.md`)
+- Ending SHA: 686f048
 - Production URL: `https://esikcom-website-templates.vercel.app/`
 
 ## Requested

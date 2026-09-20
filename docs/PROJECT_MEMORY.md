@@ -354,8 +354,7 @@ sahte rating/review şeması yok.
 - REV-005 hâli (`/isler/[slug]`, `/lab`, embedMode politikası): commit `99c8f9f`
 - REV-006 öncesi snapshot: `docs/history/2026-09-20_1459__before-rev-006-pixel-audit-portfolio__73f3b8c.md`
 - REV-006 hâli (ProjectFrame, "Kaynak Kod" CTA kaldırma, /lab yeniden tasarım, 3D
-  authorship yeniden denetimi): commit `<REV-006-DOCS-SHA>` — bkz. `docs/DEPLOYMENT.md`
-  Revision history tablosu (deploy sonrası bu satır güncellenir)
+  authorship yeniden denetimi): commit `686f048`
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment
