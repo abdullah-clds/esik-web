@@ -606,3 +606,80 @@
 - **Consequences:** `/lab` sayfasının istatistikleri (17/0/17/6) değişmedi çünkü
   sınıflandırma sonucu değişmedi — yalnızca üç girişte ek şeffaflık (`licenseNote`)
   var.
+
+## ADR-025 — /isler ve /lab art direction rebuild: pure-CSS atmosphere, no 3D/canvas dependency (REV-007)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** Kullanıcı `/isler` ve `/lab`'ın görsel yönünü açıkça beğenmedi:
+  `/isler` metin-öncelikli bir liste/dokümantasyon sayfası gibi hissettiriyordu
+  (büyük paragraf + küçük kartlar, sinematik geçiş yok); `/lab` bir denetim raporu
+  gibi açılıyordu (17/0/17/6 istatistikleri ve dışlama dili ilk izlenimi
+  domine ediyordu, CTA'lar görsel olarak zayıftı). İstenen: "sanat galerisi",
+  "ressam edası", "kodlar kaysın", "veriler uçuşsun", "mouse görünümü değişsin" —
+  daha görsel, daha cüretkar, daha hareket-odaklı bir sergi/atölye hissi;
+  ama performanslı ve kontrollü (VISUAL_MOTION_SYSTEM.md: "motion should create
+  curation, not chaos").
+- **Decision:** Tüm yeni atmosfer/motion sistemi **saf CSS + deterministik
+  server-render** ile kuruldu, three.js/react-three-fiber/Framer Motion gibi yeni
+  bir bağımlılık eklenmedi (`package.json` değişmedi):
+  - `components/motion/DriftField.tsx` — index'e göre seeded (Math.random
+    DEĞİL) pseudo-random konumlandırılmış, `globals.css`'teki `@keyframes
+    driftFloat` ile hareket eden düşük yoğunluklu (7–12 öğe) etiket alanı;
+    server/client arasında hydration mismatch riski yok.
+  - `components/visuals/WireframeCube.tsx` — `transform-style: preserve-3d` ile
+    6 yüzlü, saf CSS `@keyframes cubeSpin` ile dönen bir tel kafes küp;
+    canvas/WebGL yok.
+  - `components/motion/CustomCursor.tsx` — `matchMedia('(pointer: fine)')` VE
+    `matchMedia('(prefers-reduced-motion: reduce)')` her ikisi de canlı
+    dinlenerek (cihaz/OS ayarı değişirse yeniden değerlendirilir) yalnızca ikisi
+    de uygunsa aktive olan; `data-cursor` attribute'u ile event delegation
+    kullanan; native cursor'ı yalnızca aktifken (`html.custom-cursor-active`)
+    gizleyen bir sistem. Touch/coarse-pointer cihazlarda hiçbir zaman
+    mount edilmiş gibi davranmaz (`return null`), native cursor'a hiç dokunmaz.
+  - Tüm yeni `@keyframes`/`transition` kuralları, `globals.css`'te REV-003'ten
+    beri var olan blanket `@media (prefers-reduced-motion: reduce) { *,
+    *::before, *::after { animation-duration: 0.001ms !important; ... } }`
+    kuralı tarafından otomatik olarak dondurulur — ayrı bir reduced-motion
+    dallanması yazmaya gerek kalmadı.
+  - `/isler`: yeni `WorksHero`, `GalleryProject` (index'e göre alternatif
+    medya/metin düzeni, tek satırlık `oneLiner` — uzun açıklama artık yalnızca
+    case-study sayfasında), `TransitionScene` (projeler arası ince ayraç),
+    `LabInvitation` (kapanışta "başka bir oda" daveti, `WireframeCube` +
+    `DriftField` + iri "LAB'i Aç" CTA'sı).
+  - `/lab`: yeni `LabHero` (kısa, savunmacı olmayan giriş), kompakt istatistik
+    şeridi (eskiden hero'nun kendisiydi), `LabGallery` (yalnızca doğrulanmış
+    `referenceUrl`'i olan 6 girişin poster-kart grid'i + kategori filtre
+    çipleri — client-side, veri zaten yüklü, ekstra fetch yok), `LabArchive`
+    (referenceUrl'i olmayan 9 girişin kompakt, ikincil metin listesi).
+    `lib/data/lab.ts`'e her girişe pozitif çerçeveli bir `summary` alanı
+    eklendi (örn. "Three.js ve Locomotive.js ile kurulmuş, sinematik geçişli
+    bir portföy sitesi tekniği üzerine çalışma") — kart üzerinde birincil metin
+    bu, `exclusionReason`/`origin` ikincil planda (kartın altında, küçük puntoda)
+    kalmaya devam ediyor.
+  - `components/layout/GlobalHeader.tsx`: "Lab" ana navigasyona eklendi (REV-006
+    sonrası ilk kez) — kullanıcının REV-007 talimatındaki "consider adding Lab
+    to nav IF final page quality supports it" koşulu, bu revizyondaki görsel
+    yükseltmeyle karşılandığı değerlendirildi.
+- **Why:** "Lightweight or deferred" 3D/canvas kuralı (VISUAL_MOTION_SYSTEM.md
+  §7) ve "no multiple heavy canvases auto-running below the fold" performans
+  kısıtı — saf CSS transform/opacity animasyonları GPU-compositable, JS
+  animasyon döngüsü gerektirmiyor, ve zaten var olan reduced-motion altyapısını
+  tekrar kullanıyor. Yeni bir 3D kütüphanesi eklemek hem bundle boyutunu
+  büyütecek hem de "heavy 3D only on demand" ilkesini ihlal edecekti.
+- **Alternatives considered:** react-three-fiber ile gerçek bir 3D sahne
+  (döner küp yerine) — reddedildi; hem yeni bir bağımlılık hem de "yalnızca
+  gerekliyse" kısıtına aykırı bir karmaşıklık artışı olurdu, saf CSS aynı görsel
+  motifi (wireframe küp) çok daha ucuza veriyor. Framer Motion — reddedildi;
+  proje zaten GSAP+CSS transform tabanlı bir motion sistemine sahip, ikinci bir
+  animasyon kütüphanesi eklemek tutarsızlık yaratırdı.
+- **Consequences:** `/lab`'ın "17 Keşfedilen" istatistiği bilinçli olarak
+  `labExperiments.length` (15 — 3 GSAP-tutorial klasörünün tek girişte
+  konsolide edilmesi nedeniyle) yerine sabit `17` olarak kodlandı (bkz.
+  `app/lab/page.tsx` içindeki yorum) — gerçek keşfedilen klasör sayısını
+  korumak için. "Teknik referans" (6) ve "Arşiv" (9) sayıları artık dinamik
+  (`referenced.length`/`archived.length`), veri değiştiğinde otomatik güncellenir.
+  `/lab/[slug]` iç deneyim sayfaları BİLİNÇLİ OLARAK yapılmadı — sıfır ORIGINAL/
+  SUBSTANTIAL_REBUILD çalışma varken "büyük immersive sahne alanı" vaat etmek
+  yanıltıcı olurdu; her referanslı kart doğrudan orijinaline (`referenceUrl`)
+  açılıyor. Bu, ORIGINAL/SUBSTANTIAL_REBUILD bir iş bulunduğunda yeniden
+  değerlendirilmeli.

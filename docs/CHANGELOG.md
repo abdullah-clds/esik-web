@@ -2,6 +2,58 @@
 
 ## Unreleased
 
+### 2026-09-20 — REV-007: /isler and /lab art direction rebuild
+**Reason:** `__REVISION__ESIK_007_WORKS_LAB_ART_DIRECTION` brief — the user explicitly
+disliked the visual treatment of `/isler` and `/lab`. A production audit confirmed
+the complaint: `/isler` opened with a large paragraph before any project visual and
+read like a documentation list; `/lab` opened with exclusion-heavy statistics
+("17 keşfedilen / 0 barındırılan / 17 hariç tutulan") that dominated the first
+impression, and its CTAs were small text links. Requested direction: more visual,
+more scroll-driven, more like a curated gallery/creative-technology studio, with
+code/data/motion signals alive in the interface — while keeping every REV-004–006
+portfolio-integrity rule intact (this revision is additive, not a rollback).
+**Affected files:** `components/motion/DriftField.tsx` (new — deterministic, seeded
+low-density drifting label field, pure CSS keyframes, no client JS needed),
+`components/visuals/WireframeCube.tsx` (new — 6-face pure-CSS 3D wireframe cube,
+no canvas/WebGL), `components/motion/CustomCursor.tsx` (new — desktop-only, active
+only when `matchMedia('(pointer: fine)')` AND `!prefers-reduced-motion`, both
+re-evaluated live; reads `data-cursor` via event delegation for view/open/lab
+states), `app/globals.css` (new `.drift-field`/`.wireframe-cube`/`.custom-cursor`
+rules — all automatically frozen by the existing sitewide reduced-motion rule),
+`components/sections/WorksHero.tsx`, `GalleryProject.tsx`, `TransitionScene.tsx`,
+`LabInvitation.tsx` (new — the new `/isler` exhibition sequence), `app/isler/page.tsx`
+(rewritten around them), `components/sections/LabHero.tsx`, `LabGallery.tsx`,
+`LabArchive.tsx` (new — the new `/lab` sequence: short hero, compact stat band,
+category-filterable "Teknik Referanslar" grid for the 6 entries with a verified
+`referenceUrl`, a de-emphasized "Arşiv" list for the remaining 9), `app/lab/page.tsx`
+(rewritten around them), `lib/data/lab.ts` (added a positively-framed one-line
+`summary` field to all 15 entries — primary card copy now describes what the study
+demonstrates, not why it's excluded), `lib/data/work.ts` (added a short `oneLiner`
+per project for the gallery view, separate from the fuller `description` used on the
+case-study page), `components/layout/GlobalHeader.tsx` (added "Lab" to the main nav),
+`app/layout.tsx` (mounts `CustomCursor` globally), `components/sections/CaseStudy.tsx`
++ `LiveEmbed.tsx` (added `data-cursor="open"` to live/open CTAs for cursor
+consistency site-wide), `docs/PROJECT_MEMORY.md`, `docs/DECISIONS.md` (ADR-025),
+`docs/ASSET_MANIFEST.md`, `docs/DEPLOYMENT.md`,
+`docs/revisions/2026-09-20_REV-007-WORKS-LAB-ART-DIRECTION.md`
+**User impact:** `/isler` now opens with a dark, atmosphere-first hero (drifting code
+fragments, a slowly spinning wireframe cube, one sharp headline) instead of a long
+paragraph; each of the 4 real projects gets a large alternating media/text block with
+a single assertive "İncele" button; a dedicated dark "EŞİK LAB" invitation section
+closes the page with a prominent "LAB'i Aç" CTA. `/lab` now opens with a short,
+non-defensive hero and floating technology labels; the honest 17/6/9/0 accounting
+moved to a compact, quiet stat band below the hero instead of dominating it; the 6
+studies with a verified original-author demo now render as assertive poster cards
+with a bold "Orijinali Gör" button and category filter chips, while the remaining 9
+sit in a smaller, secondary archive list — attribution is still shown on every card,
+just no longer the emotional headline. "Lab" is now in the main site navigation. A
+premium custom cursor (view/open/lab states) is active site-wide on desktop, with a
+verified safe fallback to the native cursor on touch devices and under
+`prefers-reduced-motion`. No new npm dependency was added — every new motion element
+is pure CSS or deterministic server-rendered markup.
+**Rollback:** `git revert` back to the REV-006 commits; snapshot:
+`docs/history/2026-09-20_2121__before-rev-007-works-lab-art-direction__ec0e9c3.md`.
+
 ### 2026-09-20 — REV-006: Pixel audit, media-fit fix, source-CTA removal, 3D authorship re-audit
 **Reason:** `__REVISION__ESIK_006_PIXEL_AUDIT_PORTFOLIO` brief — a precision pass (not
 a redesign) following a browser audit of production at seven viewports. Found three

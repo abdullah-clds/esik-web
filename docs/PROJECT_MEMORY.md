@@ -5,12 +5,12 @@
 ## Runtime
 - Last updated: 2026-09-20
 - Active branch: main
-- Session-start HEAD: eeab791
-- Repository status: REV-005 (canlı ürün odaklı portfolio mimarisi — `/isler/[slug]`
-  dedicated case study route'ları, `embedMode` iframe/external politikası, `/lab`
-  reconciliation sayfası) uygulandı. REV-004 (gerçek proje case study'leri) ve REV-003
-  (Geist tipografi, görsel mimari, portfolio authenticity) önceki oturumlarda
-  uygulanmıştı.
+- Session-start HEAD: ec0e9c3
+- Repository status: REV-007 (`/isler` ve `/lab` art direction rebuild — atmosfer/
+  motion sistemi, custom cursor, nav'a Lab eklenmesi) uygulandı. REV-006 (pixel audit
+  + media fit + 3D authorship LICENSE-seviyesi denetim), REV-005 (canlı ürün odaklı
+  portfolio mimarisi), REV-004 (gerçek proje case study'leri) ve REV-003 (Geist
+  tipografi, görsel mimari, portfolio authenticity) önceki oturumlarda uygulanmıştı.
 
 ## Project purpose
 EŞİK dijital ajansının kurumsal web sitesi. Strateji, tasarım ve teknolojiyi tek bir
@@ -71,14 +71,22 @@ app/
   page.tsx           — anasayfa section sıralaması
   globals.css         — design tokens, type hierarchy (text-hero/page-title/section-title/h3/lead/body/label/ui-label), reveal/threshold-line primitives, focus-visible, reduced-motion
   icon.svg
-  isler/page.tsx      — İşler (image-first asymmetric grid + gerçek case study detayları, REV-003/REV-004)
+  isler/page.tsx      — İşler (REV-007: sergi/exhibition sekansı — WorksHero, alternatif
+    GalleryProject blokları, TransitionScene ayraçları, LabInvitation kapanışı)
+  lab/page.tsx         — EŞİK LAB (REV-007: LabHero, kompakt istatistik şeridi,
+    kategori-filtreli LabGallery, ikincil LabArchive)
   esik/page.tsx        — EŞİK / Hakkımızda (oversized wordmark hero, REV-003)
   hizmetler/page.tsx   — Hizmetler (ghost-numeral hero + 3 chapter, REV-003; anchor: #web #veri #icerik)
   iletisim/page.tsx    — İletişim (5/6 split, brief formu, REV-003)
   sitemap.ts
   robots.ts
 components/
-  layout/GlobalHeader.tsx (root layout'ta tek instance), Footer.tsx (REV-003 — büyük EŞİK wordmark, CTA+nav, threshold line)
+  layout/GlobalHeader.tsx (root layout'ta tek instance; REV-007: nav'a "Lab" eklendi),
+    Footer.tsx (REV-003 — büyük EŞİK wordmark, CTA+nav, threshold line)
+  motion/CustomCursor.tsx, DriftField.tsx (REV-007 — bkz. Motion system)
+  visuals/WireframeCube.tsx (REV-007 — bkz. Motion system)
+  sections/WorksHero.tsx, GalleryProject.tsx, TransitionScene.tsx, LabInvitation.tsx,
+    LabHero.tsx, LabGallery.tsx, LabArchive.tsx (REV-007 — /isler ve /lab art direction)
   sections/HeroThreshold.tsx (4K textless, REV-003 tipografi güncellemesi),
     Manifesto.tsx (REV-003 — threshold line + line reveal),
     Services.tsx (REV-003 — "Capabilities": 3 sticky chapter, kart grid değil),
@@ -133,9 +141,9 @@ scripts/
 | Route | Purpose | Status |
 |---|---|---|
 | `/` | Anasayfa (Hero 4K, Manifesto, Capabilities, Seçili İşler, Philosophy, Process, Final CTA) | Done (REV-003) |
-| `/isler` | İşler listesi — image-first asymmetric grid + `/lab`'a link, artık case study detayı içermiyor | Done (REV-005) |
+| `/isler` | İşler — sergi/exhibition sekansı: hero, 4 projenin alternatif galeri blokları, EŞİK LAB daveti | Done (REV-007) |
 | `/isler/[slug]` | Her gerçek proje için dedicated case study sayfası (breadcrumb, canlı embed/CTA, galeri, JSON-LD) | Done (REV-005) — `grohe-stok`, `qr-menu`, `ybs-veri-analiz`, `esik-kurumsal` |
-| `/lab` | EŞİK LAB — 17 keşfedilen 3D projenin dürüst reconciliation kaydı (hiçbiri barındırılmıyor) | Done (REV-005) |
+| `/lab` | EŞİK LAB — görsel sergi: hero, kompakt istatistik şeridi, kategori-filtreli Teknik Referanslar grid'i, ikincil Arşiv listesi | Done (REV-007) |
 | `/hizmetler` | Yetenekler + 3 hizmet chapter (anchor: #web #veri #icerik) | Done (REV-003) |
 | `/esik` | Marka hikâyesi + değerler, oversized wordmark hero | Done (REV-003) |
 | `/iletisim` | Brief formu (mailto tabanlı, backend yok), 5/6 split | Done (REV-003) |
@@ -159,6 +167,16 @@ scripts/
 | FinalCTA | Code-generated cinematic sahne (iki panel + ivory light slit, hover'da genişler) | — |
 | ContactForm | Brief formu; submit'te mailto: linki oluşturur; Geist Sans ui-label | client component |
 | Footer | Büyük "EŞİK" wordmark, CTA+nav, alt bar (Web/Veri/Dijital Üretim, social, legal, yıl), edge-to-edge bronze line | next/link |
+| WorksHero (REV-007) | /isler'ın atmosfer-öncelikli hero'su — dark scene, DriftField kod parçacıkları, WireframeCube, kısa başlık/tek satır | DriftField, WireframeCube |
+| GalleryProject (REV-007) | /isler'daki her proje için index'e göre alternatif (medya/metin) sergi bloğu; `oneLiner`, meta, "İncele" CTA | ProjectFrame, lib/data/work |
+| TransitionScene (REV-007) | Projeler arası ince ayraç — index + büyüyen threshold-line | components/motion/Reveal |
+| LabInvitation (REV-007) | /isler kapanışında "başka bir oda" daveti — WireframeCube + DriftField + iri "LAB'i Aç" CTA'sı | DriftField, WireframeCube |
+| LabHero (REV-007) | /lab'ın kısa, savunmacı olmayan yeni hero'su — DriftField ile dolaşan teknoloji etiketleri | DriftField |
+| LabGallery (REV-007) | Yalnızca doğrulanmış `referenceUrl`'i olan girişlerin poster-kart grid'i + kategori filtre çipleri (client, local state) | lib/data/lab |
+| LabArchive (REV-007) | referenceUrl'i olmayan girişlerin kompakt, ikincil metin listesi — dışlama dili ön planda değil ama gizli de değil | lib/data/lab |
+| CustomCursor (REV-007) | Masaüstü-only premium cursor — `pointer:fine` + `!prefers-reduced-motion` ikisi de sağlanınca aktif; `data-cursor` attribute'u ile state (view/open/lab/drag) | client component, `html.custom-cursor-active` |
+| DriftField (REV-007) | Seeded (deterministik) düşük yoğunluklu etiket alanı, saf CSS `@keyframes driftFloat` | globals.css |
+| WireframeCube (REV-007) | Saf CSS 3D dönen tel kafes küp, canvas/WebGL yok | globals.css |
 
 ## Design tokens
 `--c-ink #0D0E0D`, `--c-anthracite #1F1F1B`, `--c-ivory #F4F0E8`, `--c-bronze #9C7A5A`,
@@ -197,7 +215,17 @@ slit genişler (group-hover, JS gerektirmez).
 
 **GlobalHeader:** `position: fixed`, `z-index:100`. Anasayfa tepesinde transparent;
 scroll sonrası veya iç route'larda dark glass. Auto-hide yok. Mobilde tam ekran sheet
-menü.
+menü. REV-007: nav'a "Lab" eklendi (İşler ile Hizmetler arasında).
+
+**Atmosphere/motion sistemi (REV-007, ADR-025):** `/isler` ve `/lab` için saf CSS,
+server-renderable, deterministik bir sistem — yeni bir motion/3D kütüphanesi
+eklenmedi. `DriftField` (seeded pseudo-random konumlu, düşük yoğunluklu drifting
+etiket alanı, `@keyframes driftFloat`), `WireframeCube` (6 yüzlü, `transform-style:
+preserve-3d` ile dönen saf CSS küp, `@keyframes cubeSpin`), `CustomCursor` (masaüstü-
+only, `pointer:fine` + `!prefers-reduced-motion` ikisi birden sağlanınca aktif,
+`data-cursor` attribute'lu event delegation ile view/open/lab state'leri). Tüm yeni
+animasyonlar `globals.css`'teki REV-003'ten beri var olan blanket
+`prefers-reduced-motion` kuralı tarafından otomatik donduruluyor.
 
 ## SEO
 Next Metadata API (title template, OG, Twitter card), canonical `https://esik.com`,
@@ -264,6 +292,19 @@ sahte rating/review şeması yok.
   ürün olduğu için 9:19.5 telefon oranında (`embedShape: "mobile"`) render ediliyor.
   `merhaba@esik.com`'un kullanıcı tarafından gerçekten kontrol edildiği doğrulandı
   (checkpoint soruyla) — değişiklik gerekmedi.
+- **REV-007**: Kullanıcı `/isler` ve `/lab`'ın görsel yönünü beğenmedi ("dokümantasyon
+  hissi", "denetim raporu hissi"). İkisi de sıfırdan art direction ile yeniden
+  kuruldu (ADR-025): `/isler` artık dark, atmosfer-öncelikli bir sergi (WorksHero →
+  4 alternatif GalleryProject bloğu → TransitionScene ayraçları → LabInvitation
+  kapanışı); `/lab` artık kısa bir hero + kompakt istatistik şeridi + yalnızca
+  doğrulanmış `referenceUrl`'i olan 6 girişin kategori-filtreli poster-kart grid'i
+  ("Teknik Referanslar") + kalan 9 girişin ikincil, kompakt bir listesi ("Arşiv").
+  Yeni saf-CSS atmosfer sistemi: `DriftField` (drifting kod/etiket parçacıkları),
+  `WireframeCube` (dönen tel kafes küp), `CustomCursor` (masaüstü-only, view/open/lab
+  state'leri, `data-cursor` attribute'u ile). "Lab" ana navigasyona eklendi. Tüm
+  REV-004/005/006 bütünlük kuralları (QR kaynak kodu yok, 3D authorship yanlış
+  sunulmuyor, unique case-study route'ları, media fitting) yeniden doğrulandı —
+  bu revizyon additive, rollback değil.
 
 ## In progress
 - YBS Veri Analiz'in shinyapps.io/Posit hesabıyla canlıya alınması — kullanıcı kendi
@@ -284,6 +325,10 @@ sahte rating/review şeması yok.
   ölçümü — bu oturumda yalnızca local dev optimizer üzerinden dosya boyutu kıyaslandı
   (bkz. ADR-010); gerçek AVIF/WebP negotiation farklı sonuç verebilir.
 - Reduced-motion davranışı gerçek OS-seviyesi emülasyonla (DevTools) ayrıca doğrulanmalı
+- **(REV-007)** `/lab/[slug]` dedicated deneyim sayfaları bilinçli olarak yapılmadı —
+  sıfır ORIGINAL/SUBSTANTIAL_REBUILD çalışma varken büyük bir immersive sahne alanı
+  vaat etmek yanıltıcı olurdu (bkz. ADR-025 Consequences). ORIGINAL/SUBSTANTIAL_REBUILD
+  bir 3D iş bulunursa bu backlog maddesi yeniden değerlendirilmeli.
 
 ## Known issues
 - Site domaini/URL'si placeholder olarak `https://esik.com` kullanıldı; gerçek domain
@@ -329,6 +374,8 @@ sahte rating/review şeması yok.
   CTA'sının kaldırılması), ADR-022 (/lab poster-card görsel yeniden tasarımı), ADR-023
   (sahte `href="#"` sosyal linklerin kaldırılması), ADR-024 (3D authorship yeniden
   denetimi — LICENSE-seviyesi sınıflandırma) — REV-006 kapsamında eklendi.
+- ADR-025 (/isler ve /lab art direction rebuild — saf CSS atmosfer sistemi, custom
+  cursor, yeni bağımlılık yok) — REV-007 kapsamında eklendi.
 
 ## Change rationale
 | Date | Change | Why |
@@ -340,6 +387,7 @@ sahte rating/review şeması yok.
 | 2026-09-20 | REV-004: Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz), portfolio data modeli evrimi, EŞİK Lab bilinçli olarak yapılmadı | Kullanıcının REV-004 talimatı — masaüstündeki gerçek işleri EŞİK sitesine gerçek case study olarak eklemek; discovery sırasında üçüncü taraf atıflı kod bulununca kullanıcıyla onaylanarak /lab kapsam dışı bırakıldı |
 | 2026-09-20 | REV-005: `/isler/[slug]` dedicated case study route'ları, `embedMode` iframe/external politikası, `/lab` reconciliation sayfası | Kullanıcı REV-004'ün screenshot-öncelikli sunumunu reddetti; düzeltme mimari (URL yapısı + canlı embed/CTA), kozmetik değil |
 | 2026-09-20 | REV-006: `ProjectFrame` (contain/cover mediaMode sistemi), "Kaynak Kod" CTA'sının kaldırılması, `/lab` poster-card yeniden tasarımı, LICENSE-seviyesi 3D authorship yeniden denetimi, sahte sosyal link/pseudo-URL temizliği, "Dijital Üretim" terminoloji tutarlılığı | Pixel-level audit — production'da kırpılmış/okunaksız proje görselleri, herkese açık kaynak kod linki ve sahte `href="#"` linkleri bulundu; düzeltme kozmetik değil, veri modeli + paylaşılan bileşen seviyesinde |
+| 2026-09-20 | REV-007: `/isler` ve `/lab` art direction rebuild — saf CSS atmosfer sistemi (DriftField, WireframeCube), masaüstü custom cursor, nav'a Lab eklenmesi, `/lab`'ın dışlama-dili yerine "görülebilir/açılabilir" öncelikli sunumu | Kullanıcı iki sayfanın görsel yönünü beğenmedi ("dokümantasyon hissi", "denetim raporu hissi"); talep daha görsel, daha galeri-gibi, daha hareket-odaklı bir sunum — bütünlük kuralları korunarak |
 
 ## Rollback notes
 - v1 öncesi durum: yalnızca `docs/`, `logos/`, `web/`, `README.md`, PDF içeren commit `869007a`
@@ -355,6 +403,9 @@ sahte rating/review şeması yok.
 - REV-006 öncesi snapshot: `docs/history/2026-09-20_1459__before-rev-006-pixel-audit-portfolio__73f3b8c.md`
 - REV-006 hâli (ProjectFrame, "Kaynak Kod" CTA kaldırma, /lab yeniden tasarım, 3D
   authorship yeniden denetimi): commit `686f048`
+- REV-007 öncesi snapshot: `docs/history/2026-09-20_2121__before-rev-007-works-lab-art-direction__ec0e9c3.md`
+- REV-007 hâli (/isler ve /lab art direction rebuild, custom cursor, nav'a Lab):
+  commit `<REV-007-DOCS-SHA>` — bu satır docs commit'i yapıldıktan sonra güncellenir
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment

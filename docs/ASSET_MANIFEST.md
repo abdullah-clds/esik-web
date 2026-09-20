@@ -101,3 +101,9 @@ alınan gerçek ekran görüntüleri (kurgusal/stok görsel değil).
 Bu üç/dört görsel, `lib/data/work.ts`'teki `esik-kurumsal` kaydının artık eski
 `esik-banner-1920x640.jpg` (serif dönemi asset'i) yerine kullandığı gerçek, güncel
 kapak/galeri görselleri.
+
+## REV-007 — yeni binary asset yok
+`/isler` ve `/lab`'ın art direction rebuild'i (bkz. `docs/DECISIONS.md` ADR-025)
+hiçbir yeni görsel/font/video dosyası eklemedi — tüm yeni atmosfer motifleri
+(`DriftField`, `WireframeCube`) saf CSS/deterministik metin, `public/` klasörüne
+hiçbir şey yazılmadı.

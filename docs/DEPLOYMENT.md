@@ -55,6 +55,7 @@ olarak ayarlı. Detay: `docs/DECISIONS.md` ADR-016.
 | REV-004 | a181991 | 2026-09-20 | Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz) |
 | REV-005 | 99c8f9f | 2026-09-20 | `/isler/[slug]` dedicated case study route'ları, embedMode iframe/external politikası, `/lab` reconciliation sayfası |
 | REV-006 | 686f048 | 2026-09-20 | ProjectFrame (contain/cover mediaMode), "Kaynak Kod" CTA kaldırma, `/lab` poster-card yeniden tasarımı, LICENSE-seviyesi 3D authorship yeniden denetimi, sahte sosyal link/pseudo-URL temizliği |
+| REV-007 | `<TBD>` | 2026-09-20 | `/isler` ve `/lab` art direction rebuild (DriftField, WireframeCube, CustomCursor), nav'a Lab eklenmesi |
 
 ## Deployment protection
 Preview deployment'lar Vercel Deployment Protection (SSO) ile korunuyor — anonim
