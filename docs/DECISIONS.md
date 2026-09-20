@@ -340,3 +340,142 @@
   ürettiği/önemli ölçüde değiştirdiği 3D/interaktif bir iş belirlerse, aynı
   `WorkItem`/`CaseStudy` altyapısı (kategori: "Experiment") üzerinden kolayca
   eklenebilir — yeni bir data modeli gerekmez.
+- **REV-005 update:** `/lab` route'u bu kez yapıldı, ama ADR-013'ün authenticity
+  duruşu değişmedi — bkz. ADR-017.
+
+## ADR-014 — Live product required for portfolio, not screenshot-only (REV-005)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** Kullanıcı REV-004'ün sonucunu reddetti: "projects are incomplete,
+  programs were added incorrectly, they were effectively presented as images, this
+  is not professionally useful." REV-004 gerçek projeler eklemişti (fake değildi) ama
+  her biri `/isler` içine gömülü bir "ekran görüntüsü + metin" bloğu olarak
+  sunuluyordu — kendi URL'si, kendi canlı önizlemesi veya belirgin bir "uygulamayı aç"
+  anı yoktu.
+- **Decision:** Yeni kural: çalışan bir program yalnızca görsel olarak temsil
+  edilemez. Her gerçek proje artık kendi kalıcı URL'sine sahip
+  (`/isler/[slug]`, `generateStaticParams` ile `lib/data/work.ts`'ten türetiliyor) ve
+  sayfa, ekran görüntüsünden önce/yanında ya gerçek bir canlı embed (bkz. ADR-016) ya
+  da öne çıkan bir "Canlı Uygulamayı Aç" CTA'sı gösteriyor.
+- **Why:** Kullanıcının REV-005 kuralı: "A working program may NOT be represented
+  only as an image... The actual product must be embedded as a real live app when
+  technically allowed, OR opened via a verified live URL."
+- **Alternatives considered:** `/isler` içindeki anchor bloklarını olduğu gibi
+  bırakıp yalnızca CTA metnini güçlendirmek — reddedildi; kullanıcının talebi
+  mimari (URL yapısı) düzeyinde, kozmetik değil.
+- **Consequences:** `app/isler/[slug]/page.tsx` yeni route; `WorkCard` artık
+  `/isler/${slug}`'a linkliyor; `/isler` kendisi artık yalnızca giriş + kart grid'i,
+  case study detayları kendi sayfalarında.
+
+## ADR-015 — Screenshots are supporting media only (REV-005)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** ADR-014'ün doğal uzantısı: bir ekran görüntüsü hâlâ değerli (özellikle
+  kimlik doğrulamalı/gizli ekranlar için) ama "ürünün kendisi" değil.
+- **Decision:** `CaseStudy` bileşeninde birincil medya alanı artık şuna göre seçiliyor:
+  `embedMode === "iframe"` ise gerçek canlı embed (bkz. ADR-016); değilse ve `image`
+  varsa tek bir kapak görseli. `gallery` dizisi ayrıca, birincil medyanın ALTINDA,
+  açıkça "ek görseller" olarak render ediliyor — asla tek başına "ürün" gibi
+  sunulmuyor.
+- **Why:** Kullanıcının kuralı: "screenshots as gallery, not as the product itself."
+- **Consequences:** Grohe Stok'ta (iframe yasak, ADR-016) birincil medya hâlâ bir
+  görsel, ama yanında her zaman "Canlı Uygulamayı Aç" CTA'sı zorunlu — görsel hiçbir
+  zaman tek başına bırakılmıyor.
+
+## ADR-016 — iframe vs external embed policy (REV-005)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** Kullanıcının kuralı: iframe yalnızca CSP/X-Frame-Options gerçekten
+  izin veriyorsa kullanılabilir; bu varsayılmamalı, test edilmeli.
+- **Decision:** `lib/data/work.ts`'e `embedMode: "iframe" | "external"` alanı eklendi.
+  Değer, gerçek bir `curl -I` header testiyle belirlendi:
+  - Grohe Stok (`grohe-stok.vercel.app`) → `x-frame-options: DENY` (hem `/` hem
+    `/login`) → `embedMode: "external"`.
+  - QR Menü (`abdullah-clds.github.io/qr-menu`) → ne `X-Frame-Options` ne CSP
+    `frame-ancestors` yok (GitHub Pages varsayılanı) → `embedMode: "iframe"`.
+  Yeni `components/sections/LiveEmbed.tsx`: `embedMode: "iframe"` olan projeler için
+  tıkla-yükle (lazy) bir iframe — sayfa yüklenirken otomatik yüklenmiyor, kullanıcı
+  "Canlı önizlemeyi yükle" butonuna basınca `<iframe>` render ediliyor, altında her
+  zaman "Tam ekranda aç ↗" harici link fallback'i var.
+- **Why:** Kullanıcının kuralı: "Do not rely only on iframe onError. Check actual
+  CSP / X-Frame-Options / browser behavior."
+- **Alternatives considered:** Tüm canlı projeler için iframe denemeden yalnızca
+  external link kullanmak — reddedildi, QR Menü için gerçekten embed edilebilir
+  olduğu doğrulanmışken bunu kullanmamak "gerçek ürünü göster" ilkesine daha az
+  hizmet ederdi.
+- **Consequences:** YBS canlıya alındığında (bkz. ADR-018) `embedMode`'u gerçek
+  deploy hedefine (shinyapps.io vb.) karşı YENİDEN test edilmeli — varsayılmamalı.
+
+## ADR-017 — 3D Lab: full reconciliation, still no third-party rehosting (REV-005)
+- **Date:** 2026-09-20
+- **Status:** Accepted — ADR-013'ü (REV-004) genişletir, tersine çevirmez
+- **Context:** REV-005 kuralları `/lab`'ın oluşturulmasını/onarılmasını ve "discovered
+  = integrated + explicitly excluded, no silent omissions" formülüyle TAM bir
+  reconciliation'ı istiyor. REV-004'te ADR-013 ile 17 projenin hiçbiri
+  entegre edilmemişti ama `/lab` route'u da yoktu — yalnızca ADR metninde
+  belgelenmişti.
+- **Decision:** `/lab` route'u yapıldı (`app/lab/page.tsx`, `lib/data/lab.ts`).
+  Sayfa, 17 projenin TAMAMINI açıkça listeliyor; hepsi "Hariç tutuldu" (excluded)
+  statüsünde, her biri için somut bir gerekçe metniyle (bkz.
+  `docs/project-inventory/REV-005_PROJECT_INVENTORY.md` tam tablo). Orijinal
+  yazarın kendi yayınladığı bir canlı demo doğrulandıysa (6/17: webgl-buddha,
+  gentlerain→gentlerain.ai, webgl-portfolio→chiaraluzzana.com, capsule→
+  capsule.moyra.co, threejs-sphere→karo.studio, 3dwebfest→3dwebfest.com), `/lab`
+  ona dışarıdan, "EŞİK'in işi değil" ibaresiyle link veriyor — kod hiçbir zaman
+  EŞİK altyapısında yeniden barındırılmıyor veya iframe'lenmiyor.
+- **Why:** Kullanıcının REV-005 kuralı "external deployment is acceptable" diyor —
+  bu, orijinal yazarın kendi barındırdığı sürüme link vermeyi kapsıyor, EŞİK'in
+  kopyayı kendi altyapısında yeniden barındırmasını değil. ADR-013'ün authenticity
+  gerekçesi (isimli gerçek yazarların işini kendi vitrinin gibi sunma) REV-005'in
+  discovery re-check'inde daha da güçlendi (bkz. ADR-019) — bu yüzden tersine
+  çevrilmedi.
+- **Alternatives considered:** Her proje için EŞİK domaininde ayrı bir Vercel deploy
+  açıp `/lab/[slug]` altında iframe'lemek — reddedildi, bu tam olarak ADR-013'ün
+  engellemeye çalıştığı "başkasının kredili işini kendi vitrinin gibi barındırma"
+  senaryosu olurdu. Kullanıcıya bu üç seçenek (atla / yalnızca referans linkle /
+  kullanıcı kendi ayıklasın) REV-004'te zaten sorulmuş ve "atla" seçilmişti; REV-005
+  şimdi "reconcile et ama sessizce atlama" istediği için orta yol (referans linkli
+  reconciliation sayfası) uygulandı.
+- **Consequences:** `/lab/[slug]` dinamik deneyim sayfaları YOK — hiçbiri EŞİK'in
+  kendi interaktif demosu olmadığı için gerek yok. Tek `/lab` sayfası tüm
+  reconciliation'ı taşıyor. Kullanıcı ileride gerçekten kendi/değiştirdiği bir 3D iş
+  eklerse, o zaman `hasCaseStudy`/`WorkItem` altyapısı üzerinden (kategori
+  "Experiment") gerçek bir `/isler/[slug]` veya `/lab/[slug]` sayfası açılabilir.
+
+## ADR-018 — R/Shiny deployment decision reaffirmed (REV-005)
+- **Date:** 2026-09-20
+- **Status:** Accepted — REV-004 ADR-012'yi teyit eder, değiştirmez
+- **Context:** REV-005 kuralları YBS'yi "sıfırdan" yeniden incelemeyi istedi
+  (Shiny/RMarkdown/Quarto/script ayrımı) ve gerçek bir R runtime'a deploy edilmesini
+  talep ediyor.
+- **Decision:** Yeniden inceleme aynı sonucu doğruladı: `app.R` + `bootstrapPage` +
+  `shiny::runApp()` — bu bir **Shiny** uygulaması, RMarkdown/Quarto/script değil.
+  Vercel R runtime'ı desteklemiyor. Gerçek canlı deploy hâlâ kullanıcının kendi
+  shinyapps.io/Posit hesabını açmasını gerektiriyor (ADR-012'de zaten belirlenen
+  checkpoint kararı) — bu oturumda yeni bir hesap açılmadı.
+- **Why:** Mimari gerçek değişmedi; yalnızca doğrulama tekrarlandı. Kullanıcının
+  "yeni provider hesabı gerekiyorsa sessizce yapma" kuralı hâlâ geçerli.
+- **Consequences:** `lib/data/work.ts`'teki `ybs-veri-analiz` kaydı hâlâ
+  `status: "in-development"`, `liveUrl` yok. Kullanıcı deploy ettiğinde yalnızca bu
+  iki alanın güncellenmesi yeterli (ADR-012'de belirtildiği gibi).
+
+## ADR-019 — Complete discovery reconciliation methodology (REV-005)
+- **Date:** 2026-09-20
+- **Status:** Accepted
+- **Context:** REV-005 talimatı, önceki envanterin körü körüne güvenilmemesini ve
+  launcher/klasör isimlerinin gerçek yollarla yeniden mutabakata varılmasını istedi.
+- **Decision:** Tüm yollar yeniden doğrulandı: `~/Desktop/grohe-stok` hâlâ yok
+  (gerçek yol `~/Desktop/grohe-stock/grohe-stok`); `~/Desktop/qr-menu-son` hâlâ
+  yalnızca boş IDE config içeriyor (gerçek proje `~/Desktop/qr-menu`'de). Her ikisi
+  de REV-004'teki bulgularla birebir aynı — bu tesadüf değil, iki farklı revizyonda
+  aynı bağımsız yöntemle (Desktop-wide arama) doğrulandı. `grohe-stok`/`qr-menu` git
+  remote'ları, X-Frame-Options/CSP başlıkları gerçek `curl` komutlarıyla yeniden test
+  edildi (bkz. ADR-016). 3D launcher'ın 17 projesi tek tek yeniden okundu; REV-004'ün
+  authenticity bulgusu (ADR-013) doğrulandı, hatta birkaç yeni isimli atıf ortaya
+  çıktı (FullStackEmpire, Rohanxmalik, Ali Sanati, showravkormokar — bkz.
+  `docs/project-inventory/REV-005_PROJECT_INVENTORY.md`).
+- **Why:** "Do not trust the old inventory blindly" — bağımsız doğrulama, önceki
+  oturumun bulgularını tekrarlamaktan farklı bir güvence sağlıyor.
+- **Consequences:** `docs/project-inventory/REV-005_PROJECT_INVENTORY.md`,
+  REV-004'ün envanterini geçersiz kılmıyor, üzerine inşa ediyor (path reconciliation,
+  embeddability test sonuçları, tam 17 proje reconciliation tablosu).

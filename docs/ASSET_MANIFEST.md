@@ -69,3 +69,8 @@ kişisel veri yok — bkz. `docs/DECISIONS.md` ADR-011/ADR-012.
   `desktop-02.webp` (bu oturumda üretilen sentetik demo veri setiyle histogram/özet
   istatistik). Yerel `Rscript`/`shiny::runApp()` çalıştırmasından alındı; hiçbir gerçek
   katılımcı/kişisel veri kullanılmadı.
+
+Bu görsellerin kullanım şekli REV-005'te değişti: artık her zaman "destekleyici galeri"
+olarak, gerçek canlı embed (QR Menü) veya net bir "Canlı Uygulamayı Aç" CTA'sının
+(Grohe Stok) yanında/altında render ediliyor — hiçbiri tek başına "ürünmüş gibi"
+sunulmuyor (bkz. `docs/DECISIONS.md` ADR-015).

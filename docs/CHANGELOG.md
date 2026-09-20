@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+### 2026-09-20 — REV-005: Live-product-first portfolio architecture
+**Reason:** `__REVISION__ESIK_005_LIVE_PORTFOLIO_FIX` brief — user rejected REV-004's
+result as "screenshot-only, not professionally useful." A deployment diagnosis
+confirmed production genuinely serves REV-004's content (local/GitHub/Vercel SHAs
+match, content verified live) — the real problem was architectural: every real
+project was a screenshot + text block anchored inside `/isler`, with no dedicated
+URL, no live embed, and no `/lab`.
+**Affected files:** `lib/data/work.ts` (added `embedMode: "iframe" | "external"` and
+`hasCaseStudy()` helper), `app/isler/[slug]/page.tsx` (new — dedicated case study
+route per project), `app/isler/page.tsx` (now grid + intro only, links to `/lab`),
+`app/lab/page.tsx` + `lib/data/lab.ts` (new), `components/sections/CaseStudy.tsx`
+(rewritten as a full standalone page), `components/sections/LiveEmbed.tsx` (new —
+click-to-load iframe with external fallback), `components/sections/WorkCard.tsx`
+(links to `/isler/[slug]`), `app/sitemap.ts` (includes case study + lab routes),
+`components/sections/HeroThreshold.tsx` (fixed `<a>`→`<Link>` for internal nav, an
+unrelated lint finding), `docs/revisions/REV-005_DEPLOYMENT_DIAGNOSIS.md` (new),
+`docs/project-inventory/REV-005_PROJECT_INVENTORY.md` (new), `docs/PROJECT_MEMORY.md`,
+`docs/DECISIONS.md` (ADR-014–019), `docs/revisions/2026-09-20_REV-005-LIVE-PORTFOLIO-FIX.md`
+**User impact:** Grohe Stok, QR Menü, YBS Veri Analiz, and EŞİK's own work each now
+live at their own URL (`/isler/grohe-stok` etc.) instead of an anchor inside `/isler`.
+`embedMode` is decided by an actual `curl -I` header check, not assumed: QR Menü's
+GitHub Pages demo has no framing restriction, so its case study offers a real
+click-to-load embedded preview (with a "open fullscreen" fallback); Grohe Stok sends
+`X-Frame-Options: DENY`, so its case study leads with a clear "Canlı Uygulamayı Aç"
+CTA instead. Screenshots now render strictly as supporting gallery media, never as
+the sole representation of a working product. New `/lab` route transparently
+reconciles all 17 discovered 3D projects — all marked excluded with a reason (most
+are downloaded tutorial/template repos with confirmed third-party authorship), 6 with
+an outbound reference link to the original author's own live demo.
+**Rollback:** `git revert` back to the REV-004 commits; snapshot:
+`docs/history/2026-09-20_1259__before-rev-005-live-portfolio-fix__eeab791.md`.
+
 ### 2026-09-20 — REV-004: Real project case studies (Grohe Stok, QR Menü, YBS Veri Analiz)
 **Reason:** `__REVISION__ESIK_004_REAL_WORKS_LAB` brief (delivered directly in chat, no
 package folder existed on disk) — replace the remaining placeholder work items with

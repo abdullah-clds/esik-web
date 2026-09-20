@@ -5,11 +5,12 @@
 ## Runtime
 - Last updated: 2026-09-20
 - Active branch: main
-- Session-start HEAD: 2170283
-- Repository status: REV-004 (gerçek proje case study'leri — Grohe Stok, QR Menü, YBS
-  Veri Analiz — + portfolio data modeli evrimi) uygulandı. REV-003 (Geist tipografi
-  sistemi, homepage/inner page görsel mimarisi, portfolio authenticity düzeltmesi,
-  hero image quality) önceki oturumda uygulanmıştı.
+- Session-start HEAD: eeab791
+- Repository status: REV-005 (canlı ürün odaklı portfolio mimarisi — `/isler/[slug]`
+  dedicated case study route'ları, `embedMode` iframe/external politikası, `/lab`
+  reconciliation sayfası) uygulandı. REV-004 (gerçek proje case study'leri) ve REV-003
+  (Geist tipografi, görsel mimari, portfolio authenticity) önceki oturumlarda
+  uygulanmıştı.
 
 ## Project purpose
 EŞİK dijital ajansının kurumsal web sitesi. Strateji, tasarım ve teknolojiyi tek bir
@@ -132,7 +133,9 @@ scripts/
 | Route | Purpose | Status |
 |---|---|---|
 | `/` | Anasayfa (Hero 4K, Manifesto, Capabilities, Seçili İşler, Philosophy, Process, Final CTA) | Done (REV-003) |
-| `/isler` | İşler listesi — image-first asymmetric grid, gerçek data modeli | Done (REV-003) |
+| `/isler` | İşler listesi — image-first asymmetric grid + `/lab`'a link, artık case study detayı içermiyor | Done (REV-005) |
+| `/isler/[slug]` | Her gerçek proje için dedicated case study sayfası (breadcrumb, canlı embed/CTA, galeri, JSON-LD) | Done (REV-005) — `grohe-stok`, `qr-menu`, `ybs-veri-analiz`, `esik-kurumsal` |
+| `/lab` | EŞİK LAB — 17 keşfedilen 3D projenin dürüst reconciliation kaydı (hiçbiri barındırılmıyor) | Done (REV-005) |
 | `/hizmetler` | Yetenekler + 3 hizmet chapter (anchor: #web #veri #icerik) | Done (REV-003) |
 | `/esik` | Marka hikâyesi + değerler, oversized wordmark hero | Done (REV-003) |
 | `/iletisim` | Brief formu (mailto tabanlı, backend yok), 5/6 split | Done (REV-003) |
@@ -148,8 +151,9 @@ scripts/
 | Services | "Capabilities" — 3 büyük sticky chapter (Web/Veri/Dijital), kart grid değil | lib/data/services, components/visuals/* |
 | WebVisual / DataVisual / DigitalVisual | Code-generated abstract görseller (browser mockup, SVG chart, 9:16 frame) — placeholder/stok görsel değil | — |
 | SelectedWork | Image-first asimetrik iş kartları (8/4 col), gerçek data modeli | lib/data/work, components/sections/WorkCard |
-| WorkCard | Homepage + /isler ortak kart; gerçek case study içeriği varsa (`challenge`/`approach`/`gallery`) `/isler#slug`'a linkli, yoksa typographic placeholder | lib/data/work |
-| CaseStudy | /isler'da her proje için tam detay bloğu: problem, yaklaşım, stack etiketleri, galeri, Canlı Deneyim/Kaynak Kod CTA'ları (`target="_blank" rel="noopener noreferrer"`), varsa SoftwareApplication JSON-LD | lib/data/work |
+| WorkCard | Homepage + /isler ortak kart; gerçek case study içeriği varsa (`hasCaseStudy()`) `/isler/[slug]`'a linkli, yoksa typographic placeholder | lib/data/work |
+| CaseStudy | `/isler/[slug]` sayfasının tüm içeriği: breadcrumb, problem, yaklaşım, stack etiketleri, `embedMode` politikasına göre canlı embed veya kapak görseli + galeri, Canlı Uygulamayı Aç/Kaynak Kod CTA'ları, SoftwareApplication + BreadcrumbList JSON-LD (REV-005) | lib/data/work, components/sections/LiveEmbed |
+| LiveEmbed | `embedMode: "iframe"` projeler için tıkla-yükle (lazy) iframe + "Tam ekranda aç" fallback linki; sayfa yüklenirken otomatik yüklenmez (REV-005, ADR-016) | client component |
 | WhyEsik | "Philosophy" — 4 kolon typographic değerler (kart değil) | lib/data/values |
 | Process | Sol sticky heading + sağ adımlar; aktif adım IntersectionObserver ile bronz/opak | lib/data/process |
 | FinalCTA | Code-generated cinematic sahne (iki panel + ivory light slit, hover'da genişler) | — |
@@ -197,8 +201,11 @@ menü.
 
 ## SEO
 Next Metadata API (title template, OG, Twitter card), canonical `https://esik.com`,
-`ProfessionalService` JSON-LD, `app/sitemap.ts` (/, /isler, /hizmetler, /esik, /iletisim),
-`app/robots.ts`. Türkçe (`lang="tr"`) birincil dil.
+`ProfessionalService` JSON-LD, `app/sitemap.ts` (/, /isler, /isler/[slug] dinamik olarak
+`work.ts`'ten, /lab, /hizmetler, /esik, /iletisim — REV-005), `app/robots.ts`. Türkçe
+(`lang="tr"`) birincil dil. Her case study sayfası kendi `SoftwareApplication` +
+`BreadcrumbList` JSON-LD'sini taşıyor (REV-005); `/lab` `CollectionPage` JSON-LD'si var,
+sahte rating/review şeması yok.
 
 ## Completed
 - v1/v2/REV-002: bkz. önceki oturum kayıtları (`docs/history/`).
@@ -224,6 +231,23 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
   ekran görüntüsü alındı (sentetik demo veri setiyle), ancak canlı hosting (shinyapps.io)
   kullanıcının kendi hesabıyla yapılacağı için `status: "in-development"` olarak
   işaretli (ADR-012).
+- **REV-005**: Kullanıcı REV-004'ün sonucunu reddetti (screenshot-only, gerçek ürün
+  değil). Deployment diagnosis yapıldı — sonuç **PRODUCTION_CURRENT** (local/GitHub/
+  Vercel SHA'ları eşleşiyor, production gerçekten REV-004 içeriğini gösteriyor;
+  `01_REQUIREMENTS/PRODUCTION_AUDIT.md`'nin "hâlâ eski portfolio" iddiası bu oturumda
+  doğrulanamadı, muhtemelen REV-004'ün son deploy'undan önceki bir fetch'e dayanıyordu
+  — bkz. `docs/revisions/REV-005_DEPLOYMENT_DIAGNOSIS.md`). Gerçek mimari sorun
+  (screenshot-önce sunum) doğrulandı ve düzeltildi: her gerçek proje artık kendi
+  `/isler/[slug]` sayfasında (ADR-014); `embedMode: "iframe" | "external"` alanı
+  gerçek `curl -I` header testiyle belirleniyor (ADR-016) — QR Menü artık tıkla-yükle
+  gerçek bir iframe, Grohe Stok `X-Frame-Options: DENY` olduğu için net bir "Canlı
+  Uygulamayı Aç" CTA'sı kullanıyor. Ekran görüntüleri artık her zaman "destekleyici
+  galeri", birincil sunum değil (ADR-015). Yeni `/lab` route'u, 17 keşfedilen 3D
+  projenin tamamını "hariç tutuldu + gerekçe" formatında listeliyor, 6 tanesine
+  orijinal yazarın kendi canlı demosuna dış link veriyor — hiçbiri EŞİK altyapısında
+  barındırılmıyor (ADR-017, ADR-013'ü genişletiyor). Path/repo/embeddability yeniden
+  doğrulandı (ADR-019); YBS'nin Shiny mimarisi ve local-only durumu teyit edildi
+  (ADR-018).
 
 ## In progress
 - YBS Veri Analiz'in shinyapps.io/Posit hesabıyla canlıya alınması — kullanıcı kendi
@@ -271,6 +295,10 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 - ADR-011 (gerçek proje case study politikası), ADR-012 (R/Shiny deploy kararı — YBS),
   ADR-013 (üçüncü taraf koduna atıf/authenticity politikası — EŞİK Lab neden yapılmadı) —
   REV-004 kapsamında eklendi.
+- ADR-014 (portfolio için canlı ürün zorunluluğu), ADR-015 (ekran görüntüsü yalnızca
+  destekleyici medya), ADR-016 (iframe vs external embed politikası), ADR-017 (3D Lab
+  tam reconciliation, hâlâ yeniden barındırma yok), ADR-018 (R deploy kararı teyidi),
+  ADR-019 (tam discovery reconciliation metodolojisi) — REV-005 kapsamında eklendi.
 
 ## Change rationale
 | Date | Change | Why |
@@ -280,6 +308,7 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 | 2026-09-19 | REV-002: 4K textless hero, 440vh scroll, persistent global nav, deploy | `__REVISION__ESIK_002_HERO_4K_NAV_DEPLOY/` paketi uygulandı |
 | 2026-09-19 | REV-003: Geist tipografi, homepage/inner page görsel mimarisi, portfolio authenticity, hero image quality | `__REVISION__ESIK_003_VISUAL_TYPOGRAPHY/` paketi uygulandı — site "template hissi"nden çıkarılıp dijital ajans deneyimine taşındı |
 | 2026-09-20 | REV-004: Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz), portfolio data modeli evrimi, EŞİK Lab bilinçli olarak yapılmadı | Kullanıcının REV-004 talimatı — masaüstündeki gerçek işleri EŞİK sitesine gerçek case study olarak eklemek; discovery sırasında üçüncü taraf atıflı kod bulununca kullanıcıyla onaylanarak /lab kapsam dışı bırakıldı |
+| 2026-09-20 | REV-005: `/isler/[slug]` dedicated case study route'ları, `embedMode` iframe/external politikası, `/lab` reconciliation sayfası | Kullanıcı REV-004'ün screenshot-öncelikli sunumunu reddetti; düzeltme mimari (URL yapısı + canlı embed/CTA), kozmetik değil |
 
 ## Rollback notes
 - v1 öncesi durum: yalnızca `docs/`, `logos/`, `web/`, `README.md`, PDF içeren commit `869007a`
@@ -290,6 +319,8 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 - REV-003 hâli (Geist tipografi, görsel mimari, portfolio placeholder'ları): commit `2170283`
 - REV-004 öncesi snapshot: `docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md`
 - REV-004 hâli (gerçek proje case study'leri): commit `a181991`
+- REV-005 öncesi snapshot: `docs/history/2026-09-20_1259__before-rev-005-live-portfolio-fix__eeab791.md`
+- REV-005 hâli (`/isler/[slug]`, `/lab`, embedMode politikası): commit _(bu oturumda güncellenecek)_
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment
