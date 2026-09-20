@@ -47,7 +47,7 @@ link veriliyor, her biri kendi bağımsız barınma ortamında çalışıyor:
 |---|---|---|---|
 | REV-002 | _(dokümante edilmedi — bu ADR/dosya REV-003'te retroaktif olarak yazıldı)_ | 2026-09-19 | 4K hero + persistent nav |
 | REV-003 | b3b3738 | 2026-09-19 | Geist tipografi + görsel mimari + portfolio authenticity + hero image quality |
-| REV-004 | _(bu oturumda güncellenecek)_ | 2026-09-20 | Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz) |
+| REV-004 | a181991 | 2026-09-20 | Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz) |
 
 ## Deployment protection
 Preview deployment'lar Vercel Deployment Protection (SSO) ile korunuyor — anonim

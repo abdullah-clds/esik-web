@@ -4,7 +4,7 @@
 - Status: Applied (with one item intentionally out of scope — see "Not built")
 - Before snapshot: `docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md`
 - Starting SHA: 2170283
-- Ending SHA: _(commits tamamlandıktan sonra güncellenecek)_
+- Ending SHA: a181991
 - Production URL: `https://esikcom-website-templates.vercel.app/`
 
 ## Requested
@@ -94,9 +94,16 @@ creative-agency, digitalwerk, threejs-sphere — tam liste (kategori/port/framew
 
 ## Deployment
 - provider: Vercel (`esik.com-website-templates`)
-- preview: _(bu oturumda üretilecek — URL burada güncellenecek)_
-- production: _(bu oturumda deploy edilecek — URL burada güncellenecek)_
-- deployed SHA: _(…)_
+- preview: `https://esikcom-website-templates-iteb8p0vo-abdullah-c300.vercel.app`
+  (Deployment Protection ile korunuyor; `vercel curl` ile authenticated doğrulandı —
+  tüm route'lar 200, gerçek proje adları/linkleri mevcut, fake içerik yok)
+- production: `https://esikcom-website-templates-92zl5pilr-abdullah-c300.vercel.app`
+  → alias: `https://esikcom-website-templates.vercel.app` (public, unauthenticated
+  `curl` + Chrome ile doğrulandı — tüm route'lar 200)
+- deployed SHA: a181991
+- not: ilk `vercel deploy` denemesi geçici bir `"Not authorized"` hatasıyla başarısız
+  oldu; hemen tekrar denendiğinde (`vercel whoami` ile CLI oturumu doğrulandıktan
+  sonra) sorunsuz tamamlandı — kalıcı bir yapılandırma sorunu değildi.
 
 ## Rollback
 - `docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md` snapshot'ı

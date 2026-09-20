@@ -289,6 +289,7 @@ Next Metadata API (title template, OG, Twitter card), canonical `https://esik.co
 - REV-003 öncesi snapshot: `docs/history/2026-09-19_2119__before-rev-003-visual-typography__0d8ad81.md`
 - REV-003 hâli (Geist tipografi, görsel mimari, portfolio placeholder'ları): commit `2170283`
 - REV-004 öncesi snapshot: `docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md`
+- REV-004 hâli (gerçek proje case study'leri): commit `a181991`
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment
