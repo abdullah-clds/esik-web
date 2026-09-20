@@ -4,7 +4,7 @@
 - Status: Applied
 - Before snapshot: `docs/history/2026-09-20_1259__before-rev-005-live-portfolio-fix__eeab791.md`
 - Starting SHA: eeab791
-- Ending SHA: _(updated after commits)_
+- Ending SHA: 99c8f9f
 - Production URL: `https://esikcom-website-templates.vercel.app/`
 
 ## Requested
@@ -99,9 +99,15 @@ Of the 17 excluded, 6 have a verified original live demo referenced from `/lab`.
 
 ## Deployment
 - provider: Vercel (`esik.com-website-templates`)
-- preview: _(updated after deploy)_
-- production: _(updated after deploy)_
-- deployed SHA: _(updated after deploy)_
+- preview: `https://esikcom-website-templates-8zgkibkkh-abdullah-c300.vercel.app`
+  (Deployment Protection; verified via authenticated `vercel curl` — all 10 routes
+  200, `/lab` and `/isler/qr-menu` content spot-checked)
+- production: `https://esikcom-website-templates-gkobsbprv-abdullah-c300.vercel.app`
+  → alias `https://esikcom-website-templates.vercel.app` (public; verified with
+  unauthenticated `curl` AND a real Chrome browser visit with a cache-busting query
+  string — `/isler`, `/isler/qr-menu`, `/lab` all visually confirmed showing the
+  revision, including the click-to-load embed and the LAB reconciliation copy)
+- deployed SHA: 99c8f9f
 
 ## Rollback
 - `docs/history/2026-09-20_1259__before-rev-005-live-portfolio-fix__eeab791.md`

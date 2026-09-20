@@ -320,7 +320,7 @@ sahte rating/review şeması yok.
 - REV-004 öncesi snapshot: `docs/history/2026-09-20_0239__before-rev-004-real-works-lab__2170283.md`
 - REV-004 hâli (gerçek proje case study'leri): commit `a181991`
 - REV-005 öncesi snapshot: `docs/history/2026-09-20_1259__before-rev-005-live-portfolio-fix__eeab791.md`
-- REV-005 hâli (`/isler/[slug]`, `/lab`, embedMode politikası): commit _(bu oturumda güncellenecek)_
+- REV-005 hâli (`/isler/[slug]`, `/lab`, embedMode politikası): commit `99c8f9f`
 - `git reset --hard <sha>` veya `git revert` ile geri dönülebilir (yalnızca kullanıcı onayıyla)
 
 ## Deployment

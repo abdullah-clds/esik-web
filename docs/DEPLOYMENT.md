@@ -42,12 +42,18 @@ link veriliyor, her biri kendi bağımsız barınma ortamında çalışıyor:
 | QR Menü | `https://abdullah-clds.github.io/qr-menu/` | GitHub Pages (`gh-pages` branch, demo veri modu) | GitHub `abdullah-clds/qr-menu` (public) |
 | YBS Veri Analiz | _(yok — yalnızca yerel)_ | Kullanıcı kendi shinyapps.io/Posit hesabıyla deploy edecek | yok (git repo değil) |
 
+REV-005: bu üç proje artık EŞİK'te kendi `/isler/[slug]` sayfasında —
+`embedMode` alanı (`lib/data/work.ts`) her birinin gerçek `curl -I` başlık testine
+göre `"iframe"` (QR Menü) veya `"external"` (Grohe Stok, X-Frame-Options: DENY)
+olarak ayarlı. Detay: `docs/DECISIONS.md` ADR-016.
+
 ## Revision history
 | Revision | Deployed SHA | Date | Notes |
 |---|---|---|---|
 | REV-002 | _(dokümante edilmedi — bu ADR/dosya REV-003'te retroaktif olarak yazıldı)_ | 2026-09-19 | 4K hero + persistent nav |
 | REV-003 | b3b3738 | 2026-09-19 | Geist tipografi + görsel mimari + portfolio authenticity + hero image quality |
 | REV-004 | a181991 | 2026-09-20 | Gerçek proje case study'leri (Grohe Stok, QR Menü, YBS Veri Analiz) |
+| REV-005 | 99c8f9f | 2026-09-20 | `/isler/[slug]` dedicated case study route'ları, embedMode iframe/external politikası, `/lab` reconciliation sayfası |
 
 ## Deployment protection
 Preview deployment'lar Vercel Deployment Protection (SSO) ile korunuyor — anonim
