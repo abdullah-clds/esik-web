@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -156,12 +157,12 @@ export default function HeroThreshold() {
         </div>
 
         <div ref={actions} className={styles.actions}>
-          <a className={styles.primary} href="/iletisim">
+          <Link className={styles.primary} href="/iletisim">
             Bir proje konuşalım
-          </a>
-          <a className={styles.secondary} href="/isler">
+          </Link>
+          <Link className={styles.secondary} href="/isler">
             Çalışmaları gör
-          </a>
+          </Link>
         </div>
 
         <div ref={wash} className={styles.wash} aria-hidden="true" />

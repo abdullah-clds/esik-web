@@ -15,6 +15,16 @@ export type GalleryImage = {
   kind?: "desktop" | "mobile" | "detail";
 };
 
+/**
+ * embedMode (REV-005, docs/DECISIONS.md ADR-016): only meaningful when `liveUrl` is
+ * set. "iframe" means the live URL was actually tested (curl -I) and does not send
+ * X-Frame-Options/CSP frame-ancestors that block embedding — the case study renders
+ * a lazy, click-to-load embedded preview. "external" means embedding is blocked
+ * (tested and confirmed) or untested/not yet deployed — the case study shows a
+ * prominent "Canlı Uygulamayı Aç" CTA instead. Never assumed without a header check.
+ */
+export type EmbedMode = "iframe" | "external";
+
 export type WorkItem = {
   slug: string;
   title: string;
@@ -31,8 +41,13 @@ export type WorkItem = {
   image?: string;
   gallery?: GalleryImage[];
   liveUrl?: string;
+  embedMode?: EmbedMode;
   repoUrl?: string;
 };
+
+export function hasCaseStudy(item: WorkItem): boolean {
+  return Boolean(item.challenge || item.approach || (item.gallery && item.gallery.length));
+}
 
 export const work: WorkItem[] = [
   {
@@ -60,6 +75,7 @@ export const work: WorkItem[] = [
       { src: "/projects/grohe-stok/desktop-01.webp", alt: "Grohe Stok giriş ekranı", kind: "desktop" },
     ],
     liveUrl: "https://grohe-stok.vercel.app",
+    embedMode: "external",
   },
   {
     slug: "qr-menu",
@@ -93,6 +109,7 @@ export const work: WorkItem[] = [
       { src: "/projects/qr-menu/detail-01.webp", alt: "Yönetim paneli giriş ekranı", kind: "detail" },
     ],
     liveUrl: "https://abdullah-clds.github.io/qr-menu/",
+    embedMode: "iframe",
     repoUrl: "https://github.com/abdullah-clds/qr-menu",
   },
   {

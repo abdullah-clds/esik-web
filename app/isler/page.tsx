@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 import Reveal from "@/components/motion/Reveal";
 import WorkCard from "@/components/sections/WorkCard";
-import CaseStudy from "@/components/sections/CaseStudy";
 import { work } from "@/lib/data/work";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function IslerPage() {
   return (
     <>
       <main id="main-content" className="bg-ivory">
-        <div className="px-6 pb-24 pt-44 md:px-10 md:pt-56">
+        <div className="px-6 pb-28 pt-44 md:px-10 md:pt-56">
           <div className="mx-auto max-w-[1600px]">
             <div className="flex items-center gap-4">
               <span className="threshold-line h-[2px] w-14" aria-hidden="true" />
@@ -28,7 +28,8 @@ export default function IslerPage() {
             <p className="text-lead mt-6 max-w-xl text-anthracite/70">
               Bir projeyi değerlendirirken yalnızca nasıl göründüğüne değil; hangi
               problemi çözdüğüne, hangi kısıtlarla üretildiğine ve sonunda nasıl bir
-              sistem oluşturduğuna bakıyoruz.
+              sistem oluşturduğuna bakıyoruz. Her kartın kendi sayfasında gerçek
+              işlevi, canlı halini ve varsa kaynak kodunu bulabilirsiniz.
             </p>
 
             <div className="mt-20 grid gap-16 md:grid-cols-12 md:gap-10">
@@ -45,13 +46,18 @@ export default function IslerPage() {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="border-t border-ink/10">
-          {work.map((item, i) => (
-            <CaseStudy key={item.slug} item={item} dark={i % 2 === 1} />
-          ))}
+            <div className="mt-24 flex flex-col items-start gap-4 border-t border-ink/10 pt-10">
+              <p className="label text-anthracite/50">Kod, hareket ve etkileşim üzerine deneyler</p>
+              <Link
+                href="/lab"
+                className="ui-label inline-flex items-center gap-2 border border-ink px-6 py-3 text-ink transition-colors hover:bg-ink hover:text-ivory"
+              >
+                EŞİK LAB&apos;a git
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
         </div>
       </main>
       <Footer />

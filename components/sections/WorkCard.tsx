@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { WorkItem } from "@/lib/data/work";
+import { hasCaseStudy, type WorkItem } from "@/lib/data/work";
 
 export default function WorkCard({
   item,
@@ -9,7 +9,7 @@ export default function WorkCard({
   item: WorkItem;
   large?: boolean;
 }) {
-  const clickable = Boolean(item.challenge || item.approach || (item.gallery && item.gallery.length));
+  const clickable = hasCaseStudy(item);
 
   const body = (
     <>
@@ -50,7 +50,7 @@ export default function WorkCard({
 
   if (clickable) {
     return (
-      <Link href={`/isler#${item.slug}`} className="group block">
+      <Link href={`/isler/${item.slug}`} className="group block">
         {body}
       </Link>
     );
