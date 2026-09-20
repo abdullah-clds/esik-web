@@ -9,7 +9,7 @@ export default function WorkCard({
   item: WorkItem;
   large?: boolean;
 }) {
-  const clickable = item.status === "internal";
+  const clickable = Boolean(item.challenge || item.approach || (item.gallery && item.gallery.length));
 
   const body = (
     <>
